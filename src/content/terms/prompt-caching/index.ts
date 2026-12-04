@@ -104,7 +104,7 @@ export default defineTerm({
       text: "Inspect how we assemble our model requests: place the static system prompt, tool definitions, and long reference material at the start, and move timestamps, request IDs, and user input to the end. Then send two consecutive requests with different questions and log cached_tokens alongside total input tokens for verification.",
     },
   },
-  demo: '\n  <div class="ai-card-visual ai-card-prompt-caching">\n    <div class="aic-pc-prefix"><span class="hit">稳定前缀 · 规则 + 手册</span><span class="fresh">新问题</span></div>\n    <div class="aic-pc-meter"><small>第 2 轮请求</small><b class="ok">前缀命中缓存</b><em>只重算末尾增量</em></div>\n    <div class="aic-foot">稳定内容放开头，动态字段放末尾</div>\n  </div>',
+  demo: '\n  <div class="ai-card-visual ai-card-prompt-caching">\n    <div class="aic-pc-head"><small>第 2 轮 · 16,075 Token</small><b class="ok">命中 99.5%</b></div>\n    <div class="aic-pc-bar"><span class="sys">规则 1.2k</span><span class="manual">产品手册 14.8k · 复用缓存</span><span class="ask">75</span></div>\n    <div class="aic-pc-meter"><span>已缓存 <b>16,000</b></span><span>新算 <b>75</b></span><em class="ok">TTFT 0.5s</em></div>\n    <div class="aic-foot">稳定前缀放开头，时间戳与新问题放末尾</div>\n  </div>',
   modules: [
     {
       type: "concept-visual",
@@ -164,7 +164,7 @@ export default defineTerm({
         text: "{c:token-cost} tracks how input and output tokens add up across turns; {c:prompt-caching} explains why a repeated prefix can be billed at a discounted cache-read rate when order and lifetime rules match.",
       },
     ],
-    demo: '\n  <div class="ai-card-visual ai-card-prompt-caching">\n    <div class="aic-pc-prefix"><span class="hit">Stable prefix · Rules + Manual</span><span class="fresh">New ask</span></div>\n    <div class="aic-pc-meter"><small>Turn 2 request</small><b class="ok">Prefix cache hit</b><em>Compute tail only</em></div>\n    <div class="aic-foot">Static content first, dynamic values last</div>\n  </div>',
+    demo: '\n  <div class="ai-card-visual ai-card-prompt-caching">\n    <div class="aic-pc-head"><small>Turn 2 · 16,075 tokens</small><b class="ok">99.5% hit</b></div>\n    <div class="aic-pc-bar"><span class="sys">Rules 1.2k</span><span class="manual">Manual 14.8k · cached</span><span class="ask">75</span></div>\n    <div class="aic-pc-meter"><span>Cached <b>16,000</b></span><span>Fresh <b>75</b></span><em class="ok">TTFT 0.5s</em></div>\n    <div class="aic-foot">Static prefix first, timestamps & new asks last</div>\n  </div>',
     modules: [
       {
         type: "concept-visual",

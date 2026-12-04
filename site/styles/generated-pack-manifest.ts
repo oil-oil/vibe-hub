@@ -2,7 +2,7 @@
 export const PACK_STYLESHEETS = Object.freeze({
   "backend": "/styles/packs/backend.css?v=41aa9ed89be9",
   "technology": "/styles/packs/technology.css?v=bde749dbc0e0",
-  "ai": "/styles/packs/ai.css?v=17483b02bfe5",
+  "ai": "/styles/packs/ai.css?v=853fabcf31c7",
   "git": "/styles/packs/git.css?v=08ed0f3cdeb0",
   "design": "/styles/packs/design.css?v=dbd007f3f36c",
   "skill": "/styles/packs/skill.css?v=1506da7ba7e5",

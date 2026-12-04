@@ -106,7 +106,7 @@ export default defineTerm({
       text: "Compact the current context, and explicitly keep the current goal, the list of do-not-touch files, confirmed API fields, and remaining error locations in the summary. Show me the kept points to confirm before making further code edits.",
     },
   },
-  demo: '\n  <div class="ai-card-visual ai-card-context-compaction">\n    <div class="aic-cc-before"><small>压缩前 · 88%</small><span>32 轮对话 + 大段日志</span></div>\n    <div class="aic-cc-arrow"><i>↓</i><b>折叠为摘要</b></div>\n    <div class="aic-cc-after"><small class="ok">压缩后 · 34%</small><span>目标 · 决定 · 文件路径</span></div>\n    <div class="aic-foot">不删本地文件，但压缩后要核对遗漏细节</div>\n  </div>',
+  demo: '\n  <div class="ai-card-visual ai-card-context-compaction">\n    <div class="aic-cc-before"><div class="aic-cc-row"><small class="fail">压缩前 · 88%</small><span>32 轮对话 + 大段日志</span></div><div class="aic-cc-bar"><i class="fill-high"></i></div></div>\n    <div class="aic-cc-arrow"><i>↓</i><b>折叠旧日志为摘要</b></div>\n    <div class="aic-cc-after"><div class="aic-cc-row"><small class="ok">压缩后 · 34%</small><span>目标 · 决定 · 文件路径</span></div><div class="aic-cc-bar"><i class="fill-ok"></i></div></div>\n    <div class="aic-foot">不删本地文件，但压缩后要核对遗漏细节</div>\n  </div>',
   modules: [
     {
       type: "concept-visual",
@@ -165,7 +165,7 @@ export default defineTerm({
         text: "{c:context-engineering} is the broader practice of choosing and structuring context each turn; {c:context-compaction} is the specific operation that folds old history into a summary when the session grows large.",
       },
     ],
-    demo: '\n  <div class="ai-card-visual ai-card-context-compaction">\n    <div class="aic-cc-before"><small>Before · 88%</small><span>32 turns + raw tool logs</span></div>\n    <div class="aic-cc-arrow"><i>↓</i><b>Fold into summary</b></div>\n    <div class="aic-cc-after"><small class="ok">After · 34%</small><span>Goal · decisions · paths</span></div>\n    <div class="aic-foot">Local files stay intact; recheck key constraints</div>\n  </div>',
+    demo: '\n  <div class="ai-card-visual ai-card-context-compaction">\n    <div class="aic-cc-before"><div class="aic-cc-row"><small class="fail">Before · 88%</small><span>32 turns + raw logs</span></div><div class="aic-cc-bar"><i class="fill-high"></i></div></div>\n    <div class="aic-cc-arrow"><i>↓</i><b>Fold logs into summary</b></div>\n    <div class="aic-cc-after"><div class="aic-cc-row"><small class="ok">After · 34%</small><span>Goal · decisions · paths</span></div><div class="aic-cc-bar"><i class="fill-ok"></i></div></div>\n    <div class="aic-foot">Local files stay intact; recheck key constraints</div>\n  </div>',
     modules: [
       {
         type: "concept-visual",
