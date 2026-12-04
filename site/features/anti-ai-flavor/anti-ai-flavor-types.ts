@@ -93,6 +93,7 @@ export interface FlavorPageCopy {
   readonly prevEntry: string;
   readonly nextEntry: string;
   readonly copyPrompt: string;
+  readonly wordLintNav: string;
 }
 
 export type FlavorRelatedLabels = Readonly<Record<AppLocale, Readonly<Record<string, string>>>>;
