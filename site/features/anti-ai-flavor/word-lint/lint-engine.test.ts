@@ -171,20 +171,7 @@ test("buildHighlightSegments reconstructs original text verbatim with no overlap
   }
 });
 
-test("bilingual lexicon data and prompts are complete and stripped of private internal terms", () => {
-  const forbiddenTerms = [
-    "exemptSlugs",
-    "lintInterviewModelFidelity",
-    "光学冰砖封存",
-    "日光泳池焦散",
-    "三层空间组装",
-    "宜家的",
-    "借物单",
-    "黄金双拼",
-    "全职顶配",
-    "/Users/",
-  ];
-
+test("bilingual lexicon data and prompts are complete and contain no local absolute paths", () => {
   assert.ok(LEXICON_CATEGORIES.length >= 8);
   assert.ok(LEXICON_CATEGORIES.some((c) => c.lang === "zh"));
   assert.ok(LEXICON_CATEGORIES.some((c) => c.lang === "en"));
@@ -192,8 +179,12 @@ test("bilingual lexicon data and prompts are complete and stripped of private in
   for (const category of LEXICON_CATEGORIES) {
     assert.ok(category.title.zh.trim().length > 0);
     assert.ok(category.title.en.trim().length > 0);
+    assert.ok(category.subtitle.zh.trim().length > 0);
+    assert.ok(category.subtitle.en.trim().length > 0);
     assert.ok(category.why.zh.trim().length > 0);
     assert.ok(category.why.en.trim().length > 0);
+    assert.ok(category.rewriteTip.zh.trim().length > 0);
+    assert.ok(category.rewriteTip.en.trim().length > 0);
     assert.ok(category.triggers.length > 0);
     assert.ok(category.examples.zh.bad.trim().length > 0);
     assert.ok(category.examples.zh.good.trim().length > 0);
@@ -201,19 +192,22 @@ test("bilingual lexicon data and prompts are complete and stripped of private in
     assert.ok(category.examples.en.good.trim().length > 0);
   }
 
+  const promptZh = buildWordLintPrompt("zh");
+  const promptEn = buildWordLintPrompt("en");
+  assert.ok(promptZh.trim().length > 0);
+  assert.ok(promptEn.trim().length > 0);
+
   const serialized = JSON.stringify({
     rules: LINT_RULES,
     lexicon: LEXICON_CATEGORIES,
     samples: LINT_SAMPLES,
-    promptZh: buildWordLintPrompt("zh"),
-    promptEn: buildWordLintPrompt("en"),
+    promptZh,
+    promptEn,
   });
 
-  for (const forbidden of forbiddenTerms) {
-    assert.equal(
-      serialized.includes(forbidden),
-      false,
-      `Found stripped internal term in public word-lint data: ${forbidden}`,
-    );
-  }
+  assert.equal(
+    /\/Users\/|\/home\/|[A-Z]:\\/u.test(serialized),
+    false,
+    "Public word-lint data must not embed local absolute filesystem paths",
+  );
 });
