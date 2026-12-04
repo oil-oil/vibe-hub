@@ -3,6 +3,7 @@
 import { useState, type JSX } from "react";
 import type { BackendExpansionVisualId } from "./backend-expansion-visual-ids";
 import { SceneControls, VisualStage, type Locale } from "../shared-runtime";
+import { DatabaseIndexVisual } from "./backend-expansion-index-visual";
 import { ColdStartVisual, MiddlewareVisual, RbacVisual } from "./backend-expansion-runtime-visuals";
 
 function t(locale: Locale, zh: string, en: string): string {
@@ -32,6 +33,12 @@ function LoadBalancerVisual({ locale }: { locale: Locale }) {
     t(locale, "实例 B", "Node B"),
     t(locale, "实例 C", "Node C"),
   ];
+
+  const branchState = (idx: number) => {
+    if (idx === 1 && nodeBDown) return "is-down";
+    if (lastNode === idx) return sessionLost ? "is-warn" : "is-active";
+    return "is-idle";
+  };
 
   return (
     <VisualStage
@@ -76,36 +83,93 @@ function LoadBalancerVisual({ locale }: { locale: Locale }) {
           </strong>
         </header>
 
-        <div className="bk-exp-grid-3">
-          {nodeNames.map((name, idx) => {
-            const down = idx === 1 && nodeBDown;
-            const active = lastNode === idx && !down;
-            return (
-              <div
-                key={name}
-                className={`bk-exp-node${active ? " is-active" : ""}${down ? " is-error" : ""}`}
-              >
-                <div className="bk-exp-node-top">
-                  <strong>{name}</strong>
-                  <span className={`bk-exp-pill ${down ? "is-error" : "is-success"}`}>
+        <div className="bk-lb-topo">
+          <div className="bk-lb-entry-bar">
+            <div className="bk-lb-client">
+              <strong>{t(locale, "Client 客户端", "Client")}</strong>
+              <span>Cookie: sid=u_42</span>
+            </div>
+            <span className="bk-lb-entry-arrow" aria-hidden="true">
+              →
+            </span>
+            <div className="bk-lb-router">
+              <strong>Load Balancer</strong>
+              <span>{t(locale, "轮询分发 + /health 探测", "Round-robin + /health")}</span>
+            </div>
+          </div>
+
+          <svg className="bk-lb-svg" viewBox="0 0 600 54" aria-hidden="true">
+            <path d="M300 0 V18 H100 V50" className={`bk-lb-wire ${branchState(0)}`} />
+            <path d="M300 0 V50" className={`bk-lb-wire ${branchState(1)}`} />
+            <path d="M300 18 H500 V50" className={`bk-lb-wire ${branchState(2)}`} />
+            <polygon points="95,45 105,45 100,53" className={`bk-lb-tip ${branchState(0)}`} />
+            <polygon points="295,45 305,45 300,53" className={`bk-lb-tip ${branchState(1)}`} />
+            <polygon points="495,45 505,45 500,53" className={`bk-lb-tip ${branchState(2)}`} />
+            {nodeBDown ? (
+              <g className="bk-lb-cut">
+                <circle cx="300" cy="28" r="10" />
+                <path d="M296 24 L304 32 M304 24 L296 32" />
+              </g>
+            ) : null}
+          </svg>
+
+          <div className="bk-exp-grid-3 is-compact">
+            {nodeNames.map((name, idx) => {
+              const down = idx === 1 && nodeBDown;
+              const active = lastNode === idx && !down;
+              return (
+                <div
+                  key={name}
+                  className={`bk-exp-node${
+                    down ? " is-error" : active ? (sessionLost ? " is-error" : " is-active") : ""
+                  }`}
+                >
+                  <div className="bk-exp-node-top">
+                    <strong>{name}</strong>
+                    <span className={`bk-exp-pill ${down ? "is-error" : "is-success"}`}>
+                      {down ? t(locale, "已摘除", "Removed") : t(locale, "健康 200", "200 OK")}
+                    </span>
+                  </div>
+                  <div className="bk-exp-meta">
+                    {t(locale, `已承接 ${counts[idx]} 次请求`, `Handled ${counts[idx]} reqs`)}
+                  </div>
+                  <div className="bk-exp-sub">
                     {down
-                      ? t(locale, "健康检查失败", "Unhealthy")
-                      : t(locale, "健康 200", "200 OK")}
-                  </span>
+                      ? t(locale, "健康检查失败 · 已暂停转发", "Health check failed · skipped")
+                      : sharedSession
+                        ? t(locale, "读取共享 Redis · 识别登录", "Reads Redis · signed in")
+                        : idx === 0
+                          ? t(locale, "本机内存含登录态", "Has local login session")
+                          : t(locale, "本机内存无此登录态", "No local session copy")}
+                  </div>
                 </div>
-                <div className="bk-exp-meta">
-                  {t(locale, `已承接 ${counts[idx]} 次请求`, `Handled ${counts[idx]} reqs`)}
-                </div>
-                <div className="bk-exp-sub">
-                  {sharedSession
-                    ? t(locale, "读取共享会话 · 可识别登录", "Reads shared store · signed in")
-                    : idx === 0
-                      ? t(locale, "本机内存含登录态", "Has local login session")
-                      : t(locale, "本机内存无此登录态", "No local session copy")}
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
+
+          <div className={`bk-lb-redis-bar${sharedSession ? " is-connected" : ""}`}>
+            <div className="bk-lb-redis-title">
+              <strong>Shared Redis</strong>
+              <span className={`bk-exp-pill ${sharedSession ? "is-success" : "is-error"}`}>
+                {sharedSession
+                  ? t(locale, "已接入 · 全节点同步", "Connected · all nodes share")
+                  : t(locale, "未接入 · 仅实例 A 内存保存", "Disconnected · Node A memory only")}
+              </span>
+            </div>
+            <div className="bk-exp-sub">
+              {sharedSession
+                ? t(
+                    locale,
+                    "session:u_42 存在公共 Redis 中，无论请求落到实例 A、B 还是 C 都能校验通过并返回 200。",
+                    "session:u_42 lives in shared Redis, so Node A, B, or C can verify the user and return 200 OK.",
+                  )
+                : t(
+                    locale,
+                    "登录态留在实例 A 的单机内存里，一旦负载均衡把下次请求分到其他实例，就会返回 401 掉登录。",
+                    "Login state stays in Node A's local RAM; as soon as the load balancer routes to another node, the user gets 401.",
+                  )}
+            </div>
+          </div>
         </div>
 
         <div className="bk-exp-evidence" role="status" aria-live="polite">
@@ -180,7 +244,7 @@ function CursorPaginationVisual({ locale }: { locale: Locale }) {
 
       <div className="bk-exp-workbench">
         <header className="bk-exp-head">
-          <span>{mode === 0 ? "GET /feed?offset=3&limit=3" : "GET /feed?after=104&limit=3"}</span>
+          <code>{mode === 0 ? "GET /feed?offset=3&limit=3" : "GET /feed?after=104&limit=3"}</code>
           <strong>
             {t(locale, `顶部已新插入 ${inserted} 条`, `${inserted} new post(s) inserted at top`)}
           </strong>
@@ -192,31 +256,44 @@ function CursorPaginationVisual({ locale }: { locale: Locale }) {
             const inPage1 = page1.includes(id);
             const inPage2 = page2.includes(id);
             const isDup = inPage1 && inPage2;
+            const isCursorAnchor = id === 104;
             return (
-              <div
-                key={id}
-                className={`bk-exp-stream-row${isDup ? " is-error" : inPage2 ? " is-active" : ""}`}
-              >
-                <span className="bk-exp-pos">#{position + 1}</span>
-                <strong>
-                  post_{id}
-                  {id === 104 ? t(locale, " · 上页末尾游标", " · page-1 cursor") : ""}
-                </strong>
-                <span
-                  className={`bk-exp-pill${
-                    isDup ? " is-error" : isNew ? " is-brand" : inPage2 ? " is-success" : ""
-                  }`}
+              <div key={id} className="bk-exp-stream-item">
+                <div
+                  className={`bk-exp-stream-row${isDup ? " is-error" : inPage2 ? " is-active" : ""}`}
                 >
-                  {isDup
-                    ? t(locale, "第 2 页重复出现", "Repeated on page 2")
-                    : isNew
-                      ? t(locale, "刚插入顶部", "Newly inserted")
-                      : inPage2
-                        ? t(locale, "第 2 页返回", "Returned on page 2")
-                        : inPage1
-                          ? t(locale, "第 1 页已看", "Seen on page 1")
-                          : t(locale, "尚未拉取", "Not fetched yet")}
-                </span>
+                  <span className="bk-exp-pos">#{position + 1}</span>
+                  <strong>
+                    post_{id}
+                    {isCursorAnchor ? t(locale, " · 上页末尾游标", " · page-1 cursor") : ""}
+                  </strong>
+                  <span
+                    className={`bk-exp-pill${
+                      isDup ? " is-error" : isNew ? " is-brand" : inPage2 ? " is-success" : ""
+                    }`}
+                  >
+                    {isDup
+                      ? t(locale, "第 2 页重复出现", "Repeated on page 2")
+                      : isNew
+                        ? t(locale, "刚插入顶部", "Newly inserted")
+                        : inPage2
+                          ? t(locale, "第 2 页返回", "Returned on page 2")
+                          : inPage1
+                            ? t(locale, "第 1 页已看", "Seen on page 1")
+                            : t(locale, "尚未拉取", "Not fetched yet")}
+                  </span>
+                </div>
+                {mode === 1 && isCursorAnchor ? (
+                  <div className="bk-cur-anchor-line">
+                    <span>
+                      {t(
+                        locale,
+                        "游标锚线 after=104 · 严格从此往下续拉",
+                        "Cursor anchor after=104 · resumes strictly below",
+                      )}
+                    </span>
+                  </div>
+                ) : null}
               </div>
             );
           })}
@@ -243,111 +320,11 @@ function CursorPaginationVisual({ locale }: { locale: Locale }) {
   );
 }
 
-/* ---- 3. Database Index ---- */
-
-function DatabaseIndexVisual({ locale }: { locale: Locale }) {
-  const [step, setStep] = useState(0);
-
-  const modes = [
-    {
-      tab: t(locale, "无索引（全表扫描）", "No index (full scan)"),
-      query: "SELECT * FROM users WHERE email = 'lin@example.com'",
-      plan: "Seq Scan on users (rows=50,000)",
-      scanned: t(locale, "逐行检查 50,000 行", "Scanned 50,000 rows"),
-      readMs: "184 ms",
-      writeCost: t(locale, "写入只需写主表（1 次）", "Insert updates table only (1x)"),
-      fillPct: 100,
-      tone: "is-error" as const,
-      summary: t(
-        locale,
-        "没有目录时，数据库只能从第 1 行翻到第 50,000 行；表越大越慢。",
-        "Without a directory, the database checks every row from 1 to 50,000; latency grows with table size.",
-      ),
-    },
-    {
-      tab: t(locale, "按 email 建索引", "Index on email"),
-      query: "CREATE INDEX idx_users_email ON users(email)",
-      plan: "Index Scan using idx_users_email (rows=1)",
-      scanned: t(locale, "查有序目录 3 步直达行 #48,210", "3 directory hops -> row #48,210"),
-      readMs: "1.2 ms",
-      writeCost: t(locale, "写入同步更新主表 + 1 份索引", "Insert updates table + 1 index"),
-      fillPct: 6,
-      tone: "is-success" as const,
-      summary: t(
-        locale,
-        "查询直接走 B-Tree 目录命中目标行，写入只多维护 1 份索引，读写均衡。",
-        "Reads jump through the ordered directory in 3 hops while writes maintain just one index.",
-      ),
-    },
-    {
-      tab: t(locale, "全表 12 列都建索引", "Index all 12 columns"),
-      query: "INSERT INTO users (...) VALUES (...)",
-      plan: "Write amplification: 1 table + 12 index trees",
-      scanned: t(locale, "每次插入都要重排 12 份目录", "Every insert updates 12 directories"),
-      readMs: t(locale, "写入 4.8x 变慢", "Writes 4.8x slower"),
-      writeCost: t(locale, "索引体积超过原表本身", "Index storage exceeds table size"),
-      fillPct: 86,
-      tone: "is-error" as const,
-      summary: t(
-        locale,
-        "给低频列盲目加索引会拖慢所有插入与更新，并白白占用磁盘与内存。",
-        "Indexing rarely queried columns slows every insert and update while wasting disk and memory.",
-      ),
-    },
-  ];
-
-  const current = modes[step] ?? modes[0]!;
-
-  return (
-    <VisualStage
-      label={t(locale, "数据库索引读写权衡演示", "Database index read-write tradeoff")}
-      className="bk-exp-stage"
-      onPrevious={() => setStep((value) => Math.max(0, value - 1))}
-      onNext={() => setStep((value) => Math.min(modes.length - 1, value + 1))}
-    >
-      <SceneControls items={modes.map((item) => item.tab)} value={step} onChange={setStep} />
-
-      <div className="bk-exp-workbench">
-        <header className="bk-exp-head">
-          <code>{current.query}</code>
-          <strong className={current.tone}>{current.readMs}</strong>
-        </header>
-
-        <div className="bk-exp-metrics">
-          <div className="bk-exp-metric-row">
-            <span>{t(locale, "执行计划", "Query plan")}</span>
-            <code>{current.plan}</code>
-          </div>
-          <div className="bk-exp-metric-row">
-            <span>{t(locale, "查找 / 写入工作量", "Scan / write work")}</span>
-            <strong>{current.scanned}</strong>
-          </div>
-          <div className="bk-exp-bar-track" aria-hidden="true">
-            <i
-              className={`bk-exp-bar-fill ${current.tone}`}
-              style={{ width: `${current.fillPct}%` }}
-            />
-          </div>
-          <div className="bk-exp-metric-row">
-            <span>{t(locale, "写入代价", "Write overhead")}</span>
-            <strong>{current.writeCost}</strong>
-          </div>
-        </div>
-
-        <div className="bk-exp-evidence" role="status" aria-live="polite">
-          <span>{t(locale, "判断依据", "Takeaway")}</span>
-          <strong>{current.summary}</strong>
-        </div>
-      </div>
-    </VisualStage>
-  );
-}
-
 /* ---- 4. Connection Pool ---- */
 
 function ConnectionPoolVisual({ locale }: { locale: Locale }) {
   const [mode, setMode] = useState(0);
-  const [incoming, setIncoming] = useState(4);
+  const [incoming, setIncoming] = useState(5);
 
   const poolCap = 3;
   const dbMax = 5;
@@ -363,6 +340,7 @@ function ConnectionPoolVisual({ locale }: { locale: Locale }) {
     mode === 1 ? Math.max(0, incoming - dbMax) : mode === 2 ? Math.max(0, incoming - poolCap) : 0;
 
   const slotTotal = mode === 1 ? dbMax : poolCap;
+  const dbLoadPct = Math.min(100, Math.round((activeSlots / dbMax) * 100));
 
   return (
     <VisualStage
@@ -411,35 +389,118 @@ function ConnectionPoolVisual({ locale }: { locale: Locale }) {
           <span>
             {t(locale, `当前并发请求：${incoming} 个`, `Concurrent requests: ${incoming}`)}
           </span>
-          <strong>
+          <strong className={rejected > 0 ? "is-error" : "is-success"}>
             {t(
               locale,
-              `活跃连接 ${activeSlots} / ${slotTotal}`,
-              `Active slots ${activeSlots} / ${slotTotal}`,
+              `活跃连接 ${activeSlots} / ${slotTotal} · 排队 ${queued} · 失败 ${rejected}`,
+              `Active ${activeSlots} / ${slotTotal} · Queued ${queued} · Failed ${rejected}`,
             )}
           </strong>
         </header>
 
-        <div className="bk-exp-slot-row">
-          {Array.from({ length: slotTotal }, (_, idx) => {
-            const busy = idx < activeSlots;
-            const leaked = mode === 2 && busy;
-            return (
-              <div
-                key={idx}
-                className={`bk-exp-slot${leaked ? " is-error" : busy ? " is-active" : ""}`}
-              >
-                <span>{t(locale, `连接 #${idx + 1}`, `Conn #${idx + 1}`)}</span>
-                <strong>
-                  {leaked
-                    ? t(locale, "泄漏占用", "Leaked")
-                    : busy
-                      ? t(locale, "执行查询", "In use")
-                      : t(locale, "空闲待复用", "Idle")}
-                </strong>
-              </div>
-            );
-          })}
+        <div className="bk-pool-stage">
+          <div className="bk-pool-col">
+            <div className="bk-pool-col-head">
+              <strong>{t(locale, "1. 请求与等待队列", "1. Incoming & Queue")}</strong>
+              <span>{t(locale, `${incoming} 并发`, `${incoming} reqs`)}</span>
+            </div>
+            <div className="bk-pool-req-list">
+              {Array.from({ length: incoming }, (_, idx) => {
+                const inSlot = idx < activeSlots;
+                const isQueued = mode === 0 && !inSlot;
+                const isErr = !inSlot && !isQueued;
+                return (
+                  <span
+                    key={idx}
+                    className={`bk-pool-req-chip${
+                      isErr ? " is-error" : isQueued ? " is-wait" : " is-active"
+                    }`}
+                  >
+                    <b>Req #{idx + 1}</b>
+                    <em>
+                      {isErr
+                        ? t(locale, "报错", "Error")
+                        : isQueued
+                          ? t(locale, "排队", "Wait")
+                          : t(locale, "执行中", "Active")}
+                    </em>
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="bk-pool-link" aria-hidden="true">
+            →
+          </div>
+
+          <div className="bk-pool-col is-center">
+            <div className="bk-pool-col-head">
+              <strong>
+                {mode === 1
+                  ? t(locale, "2. 无池直连通道", "2. Direct Channels")
+                  : t(locale, "2. 连接池（3 槽位）", "2. Pool (3 Slots)")}
+              </strong>
+              <span>
+                {activeSlots}/{slotTotal}
+              </span>
+            </div>
+            <div className="bk-pool-slot-stack">
+              {Array.from({ length: slotTotal }, (_, idx) => {
+                const busy = idx < activeSlots;
+                const leaked = mode === 2 && busy;
+                return (
+                  <div
+                    key={idx}
+                    className={`bk-exp-slot${leaked ? " is-error" : busy ? " is-active" : ""}`}
+                  >
+                    <span>{t(locale, `连接 #${idx + 1}`, `Conn #${idx + 1}`)}</span>
+                    <strong>
+                      {leaked
+                        ? t(locale, "泄漏占用（未归还）", "Leaked (stuck)")
+                        : busy
+                          ? t(locale, `服务 Req #${idx + 1}`, `Serving Req #${idx + 1}`)
+                          : t(locale, "空闲待复用", "Idle")}
+                    </strong>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="bk-pool-link" aria-hidden="true">
+            →
+          </div>
+
+          <div className={`bk-pool-col is-db${rejected > 0 ? " is-error" : ""}`}>
+            <div className="bk-pool-col-head">
+              <strong>{t(locale, "3. 数据库", "3. Database")}</strong>
+              <span>max={dbMax}</span>
+            </div>
+            <svg viewBox="0 0 48 52" className="bk-pool-db-svg" aria-hidden="true">
+              <ellipse cx="24" cy="10" rx="18" ry="6" />
+              <path d="M6 10 V40 C6 44 14 47 24 47 C34 47 42 44 42 40 V10" />
+              <path d="M6 21 C6 25 14 28 24 28 C34 28 42 25 42 21" />
+              <path d="M6 31 C6 35 14 38 24 38 C34 38 42 35 42 31" />
+            </svg>
+            <div className="bk-exp-bar-track" aria-hidden="true">
+              <i
+                className={`bk-exp-bar-fill ${rejected > 0 ? "is-error" : "is-success"}`}
+                style={{ width: `${dbLoadPct}%` }}
+              />
+            </div>
+            <span className={`bk-exp-pill ${rejected > 0 ? "is-error" : "is-success"}`}>
+              {mode === 1 && rejected > 0
+                ? t(locale, "已打爆上限", "Maxed out")
+                : mode === 2 && rejected > 0
+                  ? t(locale, "池耗尽卡死", "Pool exhausted")
+                  : t(
+                      locale,
+                      `连接 ${activeSlots}/${dbMax} 平稳`,
+                      `${activeSlots}/${dbMax} healthy`,
+                    )}
+            </span>
+          </div>
         </div>
 
         <div className="bk-exp-evidence" role="status" aria-live="polite">

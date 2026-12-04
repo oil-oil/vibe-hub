@@ -105,7 +105,7 @@ export default defineTerm({
       text: "The first request to this deployed endpoint after sitting idle takes over 2 seconds, while the second takes under 100 ms—likely a slow cold start. Check whether the route imports unnecessary heavy packages at startup or opens extra connections during init, lazy-load optional modules and reuse the connection pool, then compare init duration vs warm duration in deployment logs.",
     },
   },
-  demo: '<div class="ai-card-visual bk-card-cold"><div class="bk-cold-bars"><div><span>冷启动</span><b class="fail">2,650 ms</b></div><div><span>热实例</span><b class="ok">85 ms</b></div></div><small>闲置后首次拉起环境产生额外初始化延迟</small></div>',
+  demo: '<div class="ai-card-visual bk-card bk-card-cold"><div class="bk-card-shell"><div class="bk-cold-head"><code>POST /api/order</code><span class="fail">3s 超时红线</span></div><div class="bk-cold-wf"><div class="bk-cold-row"><div class="bk-cold-label"><b>冷启动</b><em class="fail">2,650ms</em></div><div class="bk-cold-track"><i class="bk-cold-line"></i><i class="bk-cold-init" style="width:82%">Init 2.5s</i><i class="bk-cold-run" style="width:5%"></i></div></div><div class="bk-cold-row"><div class="bk-cold-label"><b>热实例</b><em class="ok">85ms</em></div><div class="bk-cold-track"><i class="bk-cold-line"></i><i class="bk-cold-run is-warm" style="width:6%"></i><span class="bk-cold-warm-tag">85ms</span></div></div></div></div><small class="bk-card-foot">首次拉起环境慢在初始化，热请求秒开</small></div>',
   modules: [
     {
       type: "concept-visual",
@@ -164,7 +164,7 @@ export default defineTerm({
         text: "A {c:timeout} is the maximum wait limit set by a caller; a {c:cold-start} is startup delay that can push a slow first call past that limit, not the limit itself.",
       },
     ],
-    demo: '<div class="ai-card-visual bk-card-cold"><div class="bk-cold-bars"><div><span>Cold Start</span><b class="fail">2,650 ms</b></div><div><span>Warm Hit</span><b class="ok">85 ms</b></div></div><small>Extra init delay when waking a fresh instance from idle</small></div>',
+    demo: '<div class="ai-card-visual bk-card bk-card-cold"><div class="bk-card-shell"><div class="bk-cold-head"><code>POST /api/order</code><span class="fail">3s limit</span></div><div class="bk-cold-wf"><div class="bk-cold-row"><div class="bk-cold-label"><b>Cold</b><em class="fail">2,650ms</em></div><div class="bk-cold-track"><i class="bk-cold-line"></i><i class="bk-cold-init" style="width:82%">Init 2.5s</i><i class="bk-cold-run" style="width:5%"></i></div></div><div class="bk-cold-row"><div class="bk-cold-label"><b>Warm</b><em class="ok">85ms</em></div><div class="bk-cold-track"><i class="bk-cold-line"></i><i class="bk-cold-run is-warm" style="width:6%"></i><span class="bk-cold-warm-tag">85ms</span></div></div></div></div><small class="bk-card-foot">Cold hit pays init cost; warm hit returns in 85ms</small></div>',
     modules: [
       {
         type: "concept-visual",
