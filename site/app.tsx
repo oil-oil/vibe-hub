@@ -7,6 +7,7 @@ import { STR } from "./i18n.ts";
 import { loadPracticeQuestions } from "./features/practice/practice-resources.ts";
 import { SiteFooter, ToastHost } from "./features/shell/feedback.tsx";
 import { OilBookPromo } from "./features/shell/oil-book-promo.tsx";
+import { OssAnnouncementBanner } from "./features/shell/oss-announcement-banner.tsx";
 import { DemoModal } from "./features/shell/demo-modal.tsx";
 import { SiteNavigation } from "./features/shell/site-navigation.tsx";
 import { useSeenEntries } from "./features/shell/use-seen-entries.ts";
@@ -344,6 +345,8 @@ export function SiteShellClient(props: SiteAppProps) {
           theme={theme}
         />
       )}
+
+      {!embedded && <OssAnnouncementBanner strings={S} />}
 
       {!embedded && !specialPage && !current && <OilBookPromo isEn={isEn} />}
 
