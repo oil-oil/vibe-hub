@@ -4,7 +4,6 @@ import { useId, useRef, useState } from "react";
 import type { InteractiveExample } from "../../src/content/model/types";
 import { renderMotionExpansionVisual } from "./expansion/motion-expansion-visuals";
 import { GitExpansionVisual, resolveGitExpansionVisualId } from "./expansion/git-expansion-visuals";
-import { renderDesignExpansionVisual } from "./expansion/design-expansion-visuals";
 
 export default function InteractiveExampleVisual({
   kind,
@@ -24,8 +23,6 @@ export default function InteractiveExampleVisual({
   if (gitExpansionId) {
     return <GitExpansionVisual kind={gitExpansionId} example={example} locale={locale} />;
   }
-  const designVisual = renderDesignExpansionVisual(example, locale);
-  if (designVisual) return designVisual;
   const step = example.steps[index];
   if (!step) return null;
   return (

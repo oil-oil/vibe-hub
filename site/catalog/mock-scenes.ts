@@ -9,6 +9,7 @@ import { gitWorkflowScenes } from "./mock-scenes/git-workflows.ts";
 import { applicationArchitectureScenes } from "./mock-scenes/application-architecture.ts";
 import { designStyleScenes } from "./mock-scenes/design-styles.ts";
 import { bauhausAndArtDecoScenes } from "./mock-scenes/bauhaus-and-art-deco.ts";
+import { designExpansionScenes } from "./mock-scenes/design-expansion.ts";
 import { masonryAndSplitLayoutScenes } from "./mock-scenes/masonry-and-split-layouts.ts";
 
 export const MOCK_SCENES = Object.freeze({
@@ -23,5 +24,6 @@ export const MOCK_SCENES = Object.freeze({
   ...applicationArchitectureScenes,
   ...designStyleScenes,
   ...bauhausAndArtDecoScenes,
+  ...designExpansionScenes,
   ...masonryAndSplitLayoutScenes,
 }) satisfies Readonly<Record<string, string>>;
