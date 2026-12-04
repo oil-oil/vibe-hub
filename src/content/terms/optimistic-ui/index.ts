@@ -107,7 +107,7 @@ export default defineTerm({
     },
   },
   detailKind: "foundation-concept",
-  demo: '<div class="fe-card"><div class="fe-card-head"><strong>点击立即亮起 · 失败回滚</strong><span class="fe-card-tag ok">0ms 响应</span></div><div class="fe-card-opt-steps"><div class="fe-card-opt-step"><span>1. 点击</span><b>★ 立即 +1</b></div><div class="fe-card-opt-step"><span>2. 同步</span><b>后台发请求</b></div><div class="fe-card-opt-step is-rollback"><span>3. 若报错</span><b>撤回并提示</b></div></div></div>',
+  demo: '<div class="fe-mini fe-opt-mini"><div class="fe-opt-mini-row is-on"><i class="fe-opt-mini-chk">✓</i><span>移动端安全区适配</span><b class="fe-opt-mini-star">★ 129</b><em class="fe-opt-mini-ms">0ms</em></div><div class="fe-opt-mini-row"><i class="fe-opt-mini-chk"></i><span>暗色模式对比度检查</span><b class="fe-opt-mini-star">☆ 84</b></div><div class="fe-opt-mini-alert"><span>✕ 500 失败</span><em>自动撤回 → ★ 128</em></div></div>',
   modules: [
     {
       type: "concept-visual",
@@ -145,7 +145,7 @@ export default defineTerm({
     tagline:
       "An interaction pattern that updates the interface immediately as if the server request succeeded, then rolls back and notifies the user if the background request fails.",
     desc: "When liking a post, bookmarking an item, or toggling a task, the UI switches state right away so it feels responsive; if the server returns an error 400ms later, the UI restores the previous state and count and shows an error toast. Optimistic UI fits frequent, reversible, low-risk actions—never payments, permanent deletion, or limited-stock purchases that require server confirmation first.",
-    demo: '<div class="fe-card"><div class="fe-card-head"><strong>Instant UI · Rollback on error</strong><span class="fe-card-tag ok">0ms feedback</span></div><div class="fe-card-opt-steps"><div class="fe-card-opt-step"><span>1. Click</span><b>★ +1 now</b></div><div class="fe-card-opt-step"><span>2. Sync</span><b>API call</b></div><div class="fe-card-opt-step is-rollback"><span>3. If 500</span><b>Roll back</b></div></div></div>',
+    demo: '<div class="fe-mini fe-opt-mini"><div class="fe-opt-mini-row is-on"><i class="fe-opt-mini-chk">✓</i><span>Mobile safe-area audit</span><b class="fe-opt-mini-star">★ 129</b><em class="fe-opt-mini-ms">0ms</em></div><div class="fe-opt-mini-row"><i class="fe-opt-mini-chk"></i><span>Dark-mode contrast check</span><b class="fe-opt-mini-star">☆ 84</b></div><div class="fe-opt-mini-alert"><span>✕ 500 error</span><em>Rolled back → ★ 128</em></div></div>',
     learning: {
       assumes: "You have clicked like, favorite, or checkbox controls in web apps.",
       outcome:

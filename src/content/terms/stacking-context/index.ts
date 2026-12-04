@@ -107,7 +107,7 @@ export default defineTerm({
     },
   },
   detailKind: "foundation-concept",
-  demo: '<div class="fe-card"><div class="fe-card-head"><strong>为什么 9999 输给了 2</strong><span class="fe-card-tag bad">父级锁住层级</span></div><div class="fe-card-stack-row"><div class="fe-card-stack-box"><strong>父分组 A · z: 1</strong><span>子菜单 z: 9999</span></div><div class="fe-card-stack-box is-top"><strong>同级 B · z: 2</strong><span>整体压过 A</span></div></div></div>',
+  demo: '<div class="fe-mini fe-sc-mini"><div class="fe-sc-mini-a"><div class="fe-sc-mini-head"><b>筛选区 A</b><code>z: 1</code></div><div class="fe-sc-mini-drop"><div class="fe-sc-mini-drop-h"><span>下拉菜单</span><code>z: 9999</code></div><i></i><i class="is-short"></i></div></div><div class="fe-sc-mini-b"><div class="fe-sc-mini-head"><b>内容卡 B</b><code>z: 2</code></div><span class="fe-sc-mini-badge">压住 A 的 9999 菜单</span></div></div>',
   modules: [
     {
       type: "concept-visual",
@@ -145,7 +145,7 @@ export default defineTerm({
     tagline:
       "A browser layering boundary that groups elements together so a child's z-index only competes inside its parent group and cannot jump above a higher sibling group.",
     desc: "When a filter bar's wrapper uses `z-index: 1`, `transform`, or `opacity: 0.99`, it forms a new stacking context; a dropdown inside it at `z-index: 9999` still renders behind a sibling card at `z-index: 2`. Many visual CSS properties create stacking contexts silently, so fixing overlap means locating the boundary rather than escalating numbers.",
-    demo: '<div class="fe-card"><div class="fe-card-head"><strong>Why 9999 loses to 2</strong><span class="fe-card-tag bad">Trapped in parent</span></div><div class="fe-card-stack-row"><div class="fe-card-stack-box"><strong>Parent A · z: 1</strong><span>Menu z: 9999</span></div><div class="fe-card-stack-box is-top"><strong>Sibling B · z: 2</strong><span>Covers all of A</span></div></div></div>',
+    demo: '<div class="fe-mini fe-sc-mini"><div class="fe-sc-mini-a"><div class="fe-sc-mini-head"><b>Filter A</b><code>z: 1</code></div><div class="fe-sc-mini-drop"><div class="fe-sc-mini-drop-h"><span>Dropdown</span><code>z: 9999</code></div><i></i><i class="is-short"></i></div></div><div class="fe-sc-mini-b"><div class="fe-sc-mini-head"><b>Card B</b><code>z: 2</code></div><span class="fe-sc-mini-badge">Covers A’s z:9999 menu</span></div></div>',
     learning: {
       assumes: "You have used z-index to place dropdowns or modals above other content.",
       outcome:

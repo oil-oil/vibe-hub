@@ -1,6 +1,21 @@
-/* 前端扩展术语：列表卡紧凑预览与详情页交互图解样式（中性克制、单主色、语义色仅用于状态）。 */
+/* 前端扩展术语：列表卡去套壳图解预览与详情页视口/安全区样式（中性克制、单主色、语义色仅用于状态）。 */
 
-/* === 列表卡片预览 === */
+/* === 列表卡片预览：通用基座与虚拟列表保留样式 === */
+
+.fe-mini {
+  width: 100%;
+  max-width: 316px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.35;
+}
+.fe-mini *,
+.fe-mini *::before,
+.fe-mini *::after {
+  box-sizing: border-box;
+}
 
 .fe-card {
   width: 100%;
@@ -48,161 +63,593 @@
   color: var(--red);
 }
 
-.fe-card-viewport-grid {
+/* 1. Viewport 列表缩略图：双迷你手机对比 100vh 遮挡 vs 100dvh 贴合 */
+
+.fe-vp-mini {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10px;
 }
-.fe-card-phone {
+.fe-vp-mini-phone {
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  overflow: hidden;
+  display: grid;
+}
+.fe-vp-mini-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 7px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-soft);
+  font:
+    700 10px/1.2 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.fe-vp-mini-top em {
+  font-style: normal;
+  font-family: inherit;
+  padding: 1px 5px;
+  border-radius: 999px;
+}
+.fe-vp-mini-phone.is-bad .fe-vp-mini-top em {
+  color: var(--red);
+  background: var(--red-light);
+}
+.fe-vp-mini-phone.is-ok .fe-vp-mini-top em {
+  color: var(--brand);
+  background: var(--brand-light);
+}
+.fe-vp-mini-scr {
   position: relative;
+  height: 76px;
+  padding: 7px 7px 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg-soft);
-  gap: 6px;
-}
-.fe-card-phone small {
-  font-size: 11px;
-  color: var(--text-2);
-  font-weight: 600;
-}
-.fe-card-phone .fe-mini-btn {
-  padding: 4px 6px;
-  border-radius: 5px;
-  text-align: center;
-  font-size: 11px;
-  font-weight: 600;
-  background: var(--brand);
-  color: var(--on-brand);
-}
-.fe-card-phone.is-bad .fe-mini-btn {
-  background: var(--red);
-  opacity: 0.72;
-}
-.fe-card-phone .fe-mini-bar {
-  padding: 3px 6px;
-  border-radius: 4px;
-  background: var(--border-light);
-  color: var(--text-3);
-  font-size: 10px;
-  text-align: center;
-}
-
-.fe-card-safe-box {
-  display: grid;
-  gap: 6px;
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--bg-soft);
-}
-.fe-card-safe-inset {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 8px;
-  border: 1px dashed var(--brand);
-  border-radius: 6px;
+  overflow: hidden;
   background: var(--bg);
-  font-size: 11px;
 }
-.fe-card-home-pill {
-  width: 44%;
-  height: 4px;
-  margin: 0 auto;
-  border-radius: 999px;
-  background: var(--text-3);
-}
-
-.fe-card-stack-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-.fe-card-stack-box {
-  padding: 7px 8px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--bg-soft);
-  display: grid;
-  gap: 3px;
-}
-.fe-card-stack-box.is-top {
-  background: var(--brand-light);
-  border-color: color-mix(in srgb, var(--brand) 40%, var(--border));
-}
-.fe-card-stack-box span {
-  font-size: 11px;
-  color: var(--text-2);
-}
-
-.fe-card-cq-slots {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 8px;
-}
-.fe-card-cq-box {
-  padding: 7px 8px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--bg-soft);
+.fe-vp-mini-lines {
   display: grid;
   gap: 4px;
-  font-size: 11px;
 }
-.fe-card-cq-box b {
-  color: var(--brand);
-  font-size: 11px;
+.fe-vp-mini-lines i {
+  display: block;
+  height: 6px;
+  width: 82%;
+  border-radius: 3px;
+  background: var(--border-light);
+}
+.fe-vp-mini-lines i.is-short {
+  width: 54%;
+}
+.fe-vp-mini-cta {
+  padding: 4px 6px;
+  margin-bottom: 22px;
+  border-radius: 5px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+.fe-vp-mini-cta.is-cut {
+  margin-bottom: 6px;
+  background: var(--red);
+  color: var(--on-status);
+}
+.fe-vp-mini-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-soft) 88%, var(--text) 12%);
+  color: var(--text-2);
+  font-size: 9px;
+  font-weight: 600;
 }
 
-.fe-card-ft-loop {
+/* 2. Safe Area 列表缩略图：全面屏手机底栏与安全区留白 */
+
+.fe-sa-mini {
+  display: flex;
+  justify-content: center;
+}
+.fe-sa-mini-phone {
+  width: min(100%, 232px);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  overflow: hidden;
+  display: grid;
+  gap: 4px;
+  padding-top: 5px;
+}
+.fe-sa-mini-island {
+  width: 42px;
+  height: 5px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: #111318;
+  border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+.fe-sa-mini-content {
+  display: grid;
+  gap: 4px;
+  padding: 0 9px;
+}
+.fe-sa-mini-row {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+}
+.fe-sa-mini-row i {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--brand-light);
+}
+.fe-sa-mini-row b {
+  display: block;
+  height: 5px;
+  width: 78%;
+  border-radius: 3px;
+  background: var(--border-light);
+}
+.fe-sa-mini-row b.is-short {
+  width: 56%;
+}
+.fe-sa-mini-row span {
+  font-size: 10px;
+  font-weight: 650;
+  color: var(--text-2);
+}
+.fe-sa-mini-bar {
+  display: grid;
+  gap: 3px;
+  padding: 5px 9px 4px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+.fe-sa-mini-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fe-sa-mini-bar-row b {
+  font-size: 11px;
+  color: var(--text);
+}
+.fe-sa-mini-bar-row em {
+  font-style: normal;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 10px;
+  font-weight: 700;
+}
+.fe-sa-mini-inset {
+  padding: 2px 6px;
+  border: 1px dashed color-mix(in srgb, var(--brand) 55%, var(--border));
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--brand-light) 70%, transparent);
+  text-align: center;
+}
+.fe-sa-mini-inset code {
+  font:
+    650 9px/1.2 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: var(--brand);
+}
+.fe-sa-mini-home {
+  width: 76px;
+  height: 4px;
+  margin: 1px auto 0;
+  border-radius: 999px;
+  background: var(--text);
+  opacity: 0.72;
+}
+
+/* 3. Stacking Context 列表缩略图：真实层叠交错遮挡 */
+
+.fe-sc-mini {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 6px;
+}
+.fe-sc-mini-a {
+  position: relative;
+  z-index: 1;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.fe-sc-mini-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg-soft);
 }
-.fe-card-ft-loop span {
-  padding: 3px 7px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--bg);
+.fe-sc-mini-head b {
   font-size: 11px;
+  color: var(--text);
 }
-.fe-card-ft-loop span.is-on {
-  border-color: var(--brand);
-  background: var(--brand-light);
+.fe-sc-mini-head code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-soft);
+  color: var(--text-2);
+  font:
+    650 10px/1.25 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.fe-sc-mini-drop {
+  position: relative;
+  z-index: 9999;
+  width: 76%;
+  margin: 5px 0 -24px 6px;
+  padding: 6px 8px;
+  border: 1px solid var(--brand);
+  border-radius: 7px;
+  background: var(--bg);
+  box-shadow: var(--shadow-float);
+  display: grid;
+  gap: 4px;
+}
+.fe-sc-mini-drop-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 650;
+}
+.fe-sc-mini-drop-h code {
   color: var(--brand);
-  font-weight: 600;
+  font:
+    700 10px/1.2 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.fe-sc-mini-drop i {
+  display: block;
+  height: 5px;
+  width: 80%;
+  border-radius: 3px;
+  background: var(--border-light);
+}
+.fe-sc-mini-drop i.is-short {
+  width: 55%;
+}
+.fe-sc-mini-b {
+  position: relative;
+  z-index: 2;
+  margin-left: 16%;
+  padding: 7px 9px;
+  border: 1px solid color-mix(in srgb, var(--red) 40%, var(--border));
+  border-radius: 8px;
+  background: var(--bg);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--text) 10%, transparent);
+  display: grid;
+  gap: 5px;
+}
+.fe-sc-mini-badge {
+  display: inline-flex;
+  width: fit-content;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--red-light);
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 700;
 }
 
-.fe-card-opt-steps {
+/* 4. Container Query 列表缩略图：左竖排小卡 vs 右横排宽卡 */
+
+.fe-cq-mini {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: 8px;
+  align-items: stretch;
+}
+.fe-cq-mini-slot {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  padding: 6px;
+  border: 1px dashed color-mix(in srgb, var(--brand) 38%, var(--border));
+  border-radius: 8px;
+  background: var(--bg);
+}
+.fe-cq-mini-slot small {
+  font:
+    650 10px/1.2 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: var(--text-2);
+}
+.fe-cq-mini-card {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-soft);
+}
+.fe-cq-mini-card.is-col {
+  flex-direction: column;
+}
+.fe-cq-mini-card.is-row {
+  flex-direction: row;
+  align-items: center;
+}
+.fe-cq-mini-pic {
+  display: block;
+  border-radius: 4px;
+  background: linear-gradient(
+    135deg,
+    var(--brand-light),
+    color-mix(in srgb, var(--brand) 24%, var(--bg))
+  );
+  border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent);
+}
+.fe-cq-mini-card.is-col .fe-cq-mini-pic {
+  width: 100%;
+  height: 28px;
+}
+.fe-cq-mini-card.is-row .fe-cq-mini-pic {
+  flex: 0 0 42px;
+  height: 46px;
+}
+.fe-cq-mini-txt {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.fe-cq-mini-txt b,
+.fe-cq-mini-txt span {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+}
+.fe-cq-mini-txt b {
+  width: 88%;
+  background: var(--text-2);
+  opacity: 0.45;
+}
+.fe-cq-mini-txt span {
+  width: 64%;
+  background: var(--border);
+}
+.fe-cq-mini-txt em {
+  justify-self: start;
+  margin-top: 1px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* 5. Focus Trap 列表缩略图：变暗遮罩 + 浮起弹窗焦点闭环 */
+
+.fe-ft-mini {
+  position: relative;
+  padding: 8px 10px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--text) 9%, var(--bg-soft));
+  overflow: hidden;
+}
+.fe-ft-mini-bg {
+  display: grid;
+  gap: 5px;
+  opacity: 0.34;
+}
+.fe-ft-mini-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fe-ft-mini-nav i {
+  display: block;
+  width: 44px;
+  height: 7px;
+  border-radius: 3px;
+  background: var(--text-3);
+}
+.fe-ft-mini-lines {
+  display: grid;
+  gap: 4px;
+}
+.fe-ft-mini-lines i {
+  display: block;
+  height: 5px;
+  width: 72%;
+  border-radius: 3px;
+  background: var(--text-3);
+}
+.fe-ft-mini-lines i.is-short {
+  width: 46%;
+}
+.fe-ft-mini-modal {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  margin: -18px auto 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  box-shadow: var(--shadow-float);
+  display: grid;
+  gap: 7px;
+}
+.fe-ft-mini-mhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 6px;
 }
-.fe-card-opt-step {
-  padding: 6px 7px;
+.fe-ft-mini-mhead b {
+  font-size: 11px;
+  color: var(--text);
+}
+.fe-ft-mini-mfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.fe-ft-mini-loop {
+  font-style: normal;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--brand-light);
+  color: var(--brand);
+  font-size: 10px;
+  font-weight: 700;
+}
+.fe-ft-mini-btns {
+  display: flex;
+  gap: 5px;
+}
+.fe-ft-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 650;
+}
+.fe-ft-mini-btn.is-ring {
+  border-color: var(--brand);
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+  background: var(--brand-light);
+  color: var(--brand);
+}
+.fe-ft-mini-btn.is-danger {
+  color: var(--red);
+  border-color: color-mix(in srgb, var(--red) 35%, var(--border));
+}
+
+/* 6. Optimistic UI 列表缩略图：即时点亮待办/收藏行 + 失败回滚警示条 */
+
+.fe-opt-mini {
+  display: grid;
+  gap: 5px;
+}
+.fe-opt-mini-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
   border: 1px solid var(--border);
   border-radius: 7px;
-  background: var(--bg-soft);
+  background: var(--bg);
+}
+.fe-opt-mini-row.is-on {
+  border-color: color-mix(in srgb, var(--brand) 38%, var(--border));
+  background: color-mix(in srgb, var(--brand-light) 48%, var(--bg));
+}
+.fe-opt-mini-chk {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
   display: grid;
-  gap: 2px;
-  font-size: 11px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--on-brand);
 }
-.fe-card-opt-step b {
+.fe-opt-mini-row.is-on .fe-opt-mini-chk {
+  border-color: var(--brand);
+  background: var(--brand);
+}
+.fe-opt-mini-row span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
   color: var(--text);
-  font-size: 11px;
 }
-.fe-card-opt-step.is-rollback b {
+.fe-opt-mini-star {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--text-2);
+  font-size: 10px;
+  font-weight: 700;
+}
+.fe-opt-mini-row.is-on .fe-opt-mini-star {
+  background: var(--brand-light);
+  color: var(--brand);
+}
+.fe-opt-mini-ms {
+  font-style: normal;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--green-light);
+  color: var(--green);
+  font:
+    700 10px/1.2 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.fe-opt-mini-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--red-light);
   color: var(--red);
+  font-size: 10px;
+  font-weight: 650;
 }
+.fe-opt-mini-alert em {
+  font-style: normal;
+}
+
+/* 7. Virtual List 列表缩略图（保持 C 级标杆） */
 
 .fe-card-vl-bars {
   display: grid;
@@ -229,7 +676,7 @@
   font-weight: 600;
 }
 
-/* === 详情页交互图解 === */
+/* === 详情页交互图解：通用骨架 === */
 
 .fe-stage {
   display: grid;
@@ -323,30 +770,39 @@
   line-height: 1.65;
 }
 
-/* 1. Viewport 手机模拟器 */
+/* 1. Viewport 手机模拟器（精致手机壳 + 迷你记账 App） */
 
 .fe-phone-shell {
   width: 100%;
-  max-width: 280px;
+  max-width: 286px;
   margin: 0 auto;
-  border: 2px solid var(--border);
-  border-radius: 22px;
+  border: 3px solid color-mix(in srgb, var(--text) 24%, var(--border));
+  border-radius: 26px;
   background: var(--bg);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--text) 10%, transparent);
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 .fe-phone-status {
-  height: 28px;
+  height: 32px;
   padding: 0 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
   color: var(--text-2);
   background: var(--bg-soft);
   border-bottom: 1px solid var(--border-light);
+}
+.fe-phone-notch {
+  display: block;
+  width: 64px;
+  height: 14px;
+  border-radius: 999px;
+  background: #111318;
+  border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
 }
 .fe-vp-window {
   position: relative;
@@ -357,21 +813,72 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 16px;
+  gap: 10px;
+  padding: 14px;
   box-sizing: border-box;
   transition: height 180ms ease;
 }
-.fe-vp-hero {
+.fe-vp-app-top {
   display: grid;
-  gap: 6px;
+  gap: 10px;
 }
-.fe-vp-hero strong {
-  font-size: 16px;
+.fe-vp-app-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fe-vp-app-head strong {
+  font-size: 15px;
   color: var(--text);
 }
-.fe-vp-hero span {
-  font-size: 14px;
+.fe-vp-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-soft);
   color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.fe-vp-summary {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+.fe-vp-summary-num {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--border-light);
+}
+.fe-vp-summary-num span {
+  font-size: 13px;
+  color: var(--text-2);
+}
+.fe-vp-summary-num strong {
+  font-size: 18px;
+  color: var(--text);
+}
+.fe-vp-entry-list {
+  display: grid;
+  gap: 5px;
+}
+.fe-vp-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.fe-vp-entry em {
+  font-style: normal;
+  font-weight: 650;
+  color: var(--text);
 }
 .fe-vp-cta-wrap {
   display: flex;
@@ -388,6 +895,7 @@
 }
 .fe-vp-cta.danger {
   background: var(--red);
+  color: var(--on-status);
 }
 .fe-vp-chrome {
   position: absolute;
@@ -397,50 +905,106 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0 14px;
   background: color-mix(in srgb, var(--bg-soft) 92%, var(--text) 8%);
   border-top: 1px solid var(--border);
-  color: var(--text-2);
-  font-size: 14px;
-  font-weight: 600;
   transition: height 180ms ease;
 }
+.fe-vp-url {
+  width: 100%;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border-light);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
 
-/* 2. Safe Area 模拟器 */
+/* 2. Safe Area 模拟器（真实订单骨架 + 横屏迷你视频播放器） */
 
 .fe-sa-portrait {
   position: relative;
-  padding-top: 10px;
-}
-.fe-sa-island {
-  width: 82px;
-  height: 18px;
-  margin: 0 auto 8px;
-  border-radius: 999px;
-  background: var(--text);
 }
 .fe-sa-screen-body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 248px;
+  min-height: 274px;
 }
-.fe-sa-safe-outline {
-  margin: 8px 12px;
-  padding: 20px 12px;
-  border: 1px dashed var(--border);
-  border-radius: 10px;
-  text-align: center;
+.fe-sa-app-body {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+}
+.fe-sa-app-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fe-sa-app-head strong {
+  font-size: 15px;
+  color: var(--text);
+}
+.fe-sa-app-head span {
+  font-size: 13px;
   color: var(--text-2);
-  font-size: 14px;
+}
+.fe-sa-order-list {
+  display: grid;
+  gap: 8px;
+}
+.fe-sa-order-item {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+.fe-sa-item-dot {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--brand-light);
+}
+.fe-sa-item-dot.is-alt {
+  background: var(--green-light);
+}
+.fe-sa-order-item > div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.fe-sa-order-item strong {
+  font-size: 13px;
+  color: var(--text);
+}
+.fe-sa-order-item span {
+  font-size: 12px;
+  color: var(--text-2);
+}
+.fe-sa-order-item em {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
 }
 .fe-sa-bottom-bar {
+  display: grid;
+  gap: 6px;
   background: var(--bg-soft);
   border-top: 1px solid var(--border);
   padding: 10px 14px 10px;
   transition: padding-bottom 180ms ease;
 }
 .fe-sa-bottom-bar.is-safe {
-  padding-bottom: 34px;
+  padding-bottom: 22px;
 }
 .fe-sa-bar-content {
   display: flex;
@@ -456,14 +1020,31 @@
   background: var(--brand);
   color: var(--on-brand);
   font-size: 14px;
+  font-weight: 700;
 }
 .fe-sa-bottom-bar.is-unsafe .fe-sa-cta {
   background: var(--red);
+  color: var(--on-status);
+}
+.fe-sa-inset-strip {
+  padding: 3px 8px;
+  border: 1px dashed color-mix(in srgb, var(--brand) 50%, var(--border));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--brand-light) 65%, transparent);
+  text-align: center;
+}
+.fe-sa-inset-strip code {
+  font:
+    650 11px/1.2 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: var(--brand);
 }
 .fe-sa-home-bar {
   position: absolute;
   left: 50%;
-  bottom: 8px;
+  bottom: 7px;
   transform: translateX(-50%);
   width: 108px;
   height: 5px;
@@ -474,11 +1055,12 @@
 
 .fe-sa-landscape {
   position: relative;
-  border: 2px solid var(--border);
-  border-radius: 22px;
+  border: 3px solid color-mix(in srgb, var(--text) 24%, var(--border));
+  border-radius: 24px;
   background: var(--bg);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--text) 10%, transparent);
   overflow: hidden;
-  min-height: 180px;
+  min-height: 204px;
   display: flex;
   flex-direction: column;
 }
@@ -490,20 +1072,36 @@
   width: 24px;
   height: 92px;
   border-radius: 0 12px 12px 0;
-  background: var(--text);
+  background: #111318;
+  border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  border-left: 0;
   z-index: 2;
 }
 .fe-sa-land-nav {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px 12px 14px;
+  gap: 10px;
+  padding: 11px 16px 11px 14px;
   border-bottom: 1px solid var(--border-light);
   background: var(--bg-soft);
   transition: padding-left 180ms ease;
 }
 .fe-sa-land-nav.is-safe {
   padding-left: 38px;
+}
+.fe-sa-land-nav strong {
+  font-size: 14px;
+  color: var(--text);
+}
+.fe-sa-land-tag {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border-light);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
 }
 .fe-sa-back-btn {
   padding: 4px 10px;
@@ -515,13 +1113,63 @@
 }
 .fe-sa-land-nav.is-unsafe .fe-sa-back-btn {
   background: var(--red);
+  color: var(--on-status);
 }
 .fe-sa-land-body {
   flex: 1;
   display: grid;
-  place-items: center;
-  padding: 20px 20px 20px 38px;
-  color: var(--text-2);
-  font-size: 15px;
+  align-items: center;
+  padding: 14px 16px 14px 38px;
 }
-
+.fe-sa-player {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+.fe-sa-player-screen {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.fe-sa-play-dot {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 12px;
+}
+.fe-sa-player-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    600 12px/1.2 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: var(--text-2);
+}
+.fe-sa-player-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border-light);
+  overflow: hidden;
+}
+.fe-sa-player-track i {
+  display: block;
+  width: 38%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--brand);
+}

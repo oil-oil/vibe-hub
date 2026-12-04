@@ -107,7 +107,7 @@ export default defineTerm({
     },
   },
   detailKind: "foundation-concept",
-  demo: '<div class="fe-card"><div class="fe-card-head"><strong>全面屏底部安全区</strong><span class="fe-card-tag ok">safe-area-inset</span></div><div class="fe-card-safe-box"><div class="fe-card-safe-inset"><span>立即结算按钮</span><code>+ env(bottom)</code></div><div class="fe-card-home-pill"></div></div></div>',
+  demo: '<div class="fe-mini fe-sa-mini"><div class="fe-sa-mini-phone"><div class="fe-sa-mini-island"></div><div class="fe-sa-mini-content"><div class="fe-sa-mini-row"><i></i><b></b><span>¥98</span></div><div class="fe-sa-mini-row"><i></i><b class="is-short"></b><span>¥30</span></div></div><div class="fe-sa-mini-bar"><div class="fe-sa-mini-bar-row"><b>¥128</b><em>立即结算</em></div><div class="fe-sa-mini-inset"><code>env(safe-area-inset-bottom)</code></div><div class="fe-sa-mini-home"></div></div></div></div>',
   modules: [
     {
       type: "concept-visual",
@@ -145,7 +145,7 @@ export default defineTerm({
     tagline:
       "The inset region of a mobile screen that stays clear of notches, Dynamic Island, rounded corners, and the home indicator bar.",
     desc: "Fixed bottom bars in mobile web apps, PWAs, or mini programs use `env(safe-area-inset-bottom)` so backgrounds extend to the screen edge while buttons remain above the home indicator. On the web, non-zero inset values require `viewport-fit=cover` in the viewport meta tag; hardcoding a fixed pixel offset breaks on phones with different notch or gesture-bar dimensions.",
-    demo: '<div class="fe-card"><div class="fe-card-head"><strong>Bottom safe area</strong><span class="fe-card-tag ok">safe-area-inset</span></div><div class="fe-card-safe-box"><div class="fe-card-safe-inset"><span>Checkout CTA</span><code>+ env(bottom)</code></div><div class="fe-card-home-pill"></div></div></div>',
+    demo: '<div class="fe-mini fe-sa-mini"><div class="fe-sa-mini-phone"><div class="fe-sa-mini-island"></div><div class="fe-sa-mini-content"><div class="fe-sa-mini-row"><i></i><b></b><span>$98</span></div><div class="fe-sa-mini-row"><i></i><b class="is-short"></b><span>$30</span></div></div><div class="fe-sa-mini-bar"><div class="fe-sa-mini-bar-row"><b>$128</b><em>Checkout</em></div><div class="fe-sa-mini-inset"><code>env(safe-area-inset-bottom)</code></div><div class="fe-sa-mini-home"></div></div></div></div>',
     learning: {
       assumes:
         "You have used full-screen web apps or mini programs with fixed bottom bars on modern phones.",

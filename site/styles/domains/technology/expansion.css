@@ -3,7 +3,8 @@
 /* Lockfile */
 .tc-lockfile {
   display: grid;
-  gap: 7px;
+  align-content: center;
+  gap: 8px;
 }
 .tc-lock-row {
   display: grid;
@@ -14,24 +15,27 @@
 .tc-lock-row > i {
   color: var(--brand);
   font-style: normal;
+  font-weight: 700;
 }
 .tc-lock-spec,
 .tc-lock-pin {
   display: grid;
   gap: 3px;
   min-width: 0;
-  padding: 8px;
+  padding: 8px 9px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--bg);
 }
 .tc-lock-pin {
+  border-color: color-mix(in srgb, var(--brand) 30%, var(--border));
   background: var(--brand-light);
 }
 .tc-lock-spec small,
 .tc-lock-pin small {
   color: var(--text-3);
   font-size: 9px;
+  font-weight: 600;
 }
 .tc-lock-spec code,
 .tc-lock-pin code {
@@ -50,18 +54,22 @@
   font-style: normal;
 }
 .tc-lock-machines {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
 }
 .tc-lock-machines span {
-  padding: 3px 8px;
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--green) 26%, transparent);
   border-radius: 6px;
   color: var(--green);
   background: var(--green-light);
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
 }
 
 /* Monorepo */
