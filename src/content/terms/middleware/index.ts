@@ -104,7 +104,7 @@ export default defineTerm({
       text: "Extract a request-logging middleware and an auth middleware: run logging before auth, scope auth only to protected paths like `/api/orders` and `/dashboard`, and exclude `/login`, `/health`, and static assets. Verify that unauthenticated `/api/orders` returns 401, `/login` returns 200 without a redirect loop, and blocked requests still appear in logs.",
     },
   },
-  demo: '<div class="ai-card-visual bk-card-mw"><div class="bk-mw-pipe"><span>日志</span><i>→</i><b class="on">鉴权拦截</b><i>→</i><span>业务接口</span></div><small>统一在入口串起公共检查，注意顺序与排除公开路径</small></div>',
+  demo: '<div class="ai-card-visual bk-card bk-card-mw"><div class="bk-card-shell"><div class="bk-mw-flow"><span class="bk-mw-req">请求</span><i class="bk-arrow">→</i><div class="bk-mw-step is-log"><em>1</em><b>日志</b></div><i class="bk-arrow">→</i><div class="bk-mw-step is-gate"><em>2</em><b>鉴权</b></div><i class="bk-arrow">→</i><div class="bk-mw-step is-route"><em>3</em><b>业务路由</b></div></div><div class="bk-mw-branch"><span class="bk-mw-elbow">↳ 拦截短路</span><b class="bk-mw-401">401 直接返回</b><span class="bk-mw-skip">路由跳过</span></div></div><small class="bk-card-foot">入口串起日志与鉴权，未登录提前短路拦截</small></div>',
   modules: [
     {
       type: "concept-visual",
@@ -163,7 +163,7 @@ export default defineTerm({
         text: "A {c:message-queue} is a separate broker service for async jobs; web framework {c:middleware} is a chain of in-app functions wrapping incoming HTTP requests.",
       },
     ],
-    demo: '<div class="ai-card-visual bk-card-mw"><div class="bk-mw-pipe"><span>Logger</span><i>→</i><b class="on">Auth Guard</b><i>→</i><span>Handler</span></div><small>Runs shared checks in order; watch matcher exclusions</small></div>',
+    demo: '<div class="ai-card-visual bk-card bk-card-mw"><div class="bk-card-shell"><div class="bk-mw-flow"><span class="bk-mw-req">Req</span><i class="bk-arrow">→</i><div class="bk-mw-step is-log"><em>1</em><b>Log</b></div><i class="bk-arrow">→</i><div class="bk-mw-step is-gate"><em>2</em><b>Auth</b></div><i class="bk-arrow">→</i><div class="bk-mw-step is-route"><em>3</em><b>Route</b></div></div><div class="bk-mw-branch"><span class="bk-mw-elbow">↳ Short-circuit</span><b class="bk-mw-401">401 Return</b><span class="bk-mw-skip">Skipped</span></div></div><small class="bk-card-foot">Chains shared checks; short-circuits 401 before handler</small></div>',
     modules: [
       {
         type: "concept-visual",

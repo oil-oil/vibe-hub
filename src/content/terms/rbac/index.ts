@@ -103,7 +103,7 @@ export default defineTerm({
       text: "Structure admin permissions with RBAC: define `admin`, `editor`, and `viewer` roles mapped to explicit permissions on the server, check permissions rather than scattered `role === 'admin'` branches, and add an ownership check for editing or deleting private drafts. Test direct API calls with a viewer account and another editor's account to confirm both return 403 and leave data untouched.",
     },
   },
-  demo: '<div class="ai-card-visual bk-card-rbac"><div class="bk-rbac-chain"><span>成员 · 小林</span><i>→</i><b class="on">editor</b><i>→</i><span>发布文章 · 允许</span></div><small>用户 → 角色 → 权限点；私密记录再补归属校验</small></div>',
+  demo: '<div class="ai-card-visual bk-card bk-card-rbac"><div class="bk-card-shell"><div class="bk-rbac-head"><span>角色</span><span>查看</span><span>发布</span><span>成员</span></div><div class="bk-rbac-rows"><div class="bk-rbac-row"><b class="is-admin">admin</b><em class="ok">✓</em><em class="ok">✓</em><em class="ok">✓</em></div><div class="bk-rbac-row"><b class="is-editor">editor</b><em class="ok">✓</em><em class="ok">✓</em><em class="no">×</em></div><div class="bk-rbac-row"><b class="is-viewer">viewer</b><em class="ok">✓</em><em class="no">×</em><em class="no">×</em></div></div></div><small class="bk-card-foot">角色打包权限点；私密记录再补归属校验</small></div>',
   modules: [
     {
       type: "concept-visual",
@@ -162,7 +162,7 @@ export default defineTerm({
         text: "{c:entitlement} governs which paid features or quotas an account's plan unlocks; {c:rbac} governs which operational actions a member's team role permits, and both are often checked together.",
       },
     ],
-    demo: '<div class="ai-card-visual bk-card-rbac"><div class="bk-rbac-chain"><span>Alex</span><i>→</i><b class="on">editor</b><i>→</i><span>Publish · Allow</span></div><small>User → Role → Permissions; add ownership checks for private items</small></div>',
+    demo: '<div class="ai-card-visual bk-card bk-card-rbac"><div class="bk-card-shell"><div class="bk-rbac-head"><span>Role</span><span>Read</span><span>Publish</span><span>Team</span></div><div class="bk-rbac-rows"><div class="bk-rbac-row"><b class="is-admin">admin</b><em class="ok">✓</em><em class="ok">✓</em><em class="ok">✓</em></div><div class="bk-rbac-row"><b class="is-editor">editor</b><em class="ok">✓</em><em class="ok">✓</em><em class="no">×</em></div><div class="bk-rbac-row"><b class="is-viewer">viewer</b><em class="ok">✓</em><em class="no">×</em><em class="no">×</em></div></div></div><small class="bk-card-foot">Bundles permissions into roles; add ownership checks</small></div>',
     modules: [
       {
         type: "concept-visual",
