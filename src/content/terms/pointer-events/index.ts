@@ -114,7 +114,7 @@ export default defineTerm({
     },
   },
   detailKind: "foundation-concept",
-  demo: '<div class="mex-card mex-pe"><div class="mex-pe-stack"><span class="mex-pe-layer">透明装饰层 · none</span><span class="mex-pe-btn">下层按钮 · 可点 ✓</span></div><div class="mex-card-note">放行点击穿透覆盖层命中下层</div></div>',
+  demo: '<div class="mex-card mex-pe"><div class="mex-pe-card"><div class="mex-pe-video"><span class="mex-pe-badge-hd">HD</span><span class="mex-pe-play-btn" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5.5 3.6 12.6 8 5.5 12.4Z" fill="currentColor"/></svg></span><span class="mex-pe-dur">01:42</span><span class="mex-pe-prog"><i></i></span></div><div class="mex-pe-mask"><span class="mex-pe-mask-tag">遮罩 · none</span></div><svg class="mex-pe-pierce" viewBox="0 0 280 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M222 22 C194 26 168 38 147 50" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/><circle cx="140" cy="52" r="22" fill="none" stroke="#60a5fa" stroke-width="1.8" class="mex-pe-pulse"/><path d="M222 14 L236 23 L228 25 L226 32 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" stroke-linejoin="round"/></svg></div></div>',
   modules: [
     {
       type: "concept-visual",
@@ -190,7 +190,7 @@ export default defineTerm({
     tagline:
       "A CSS property that controls whether an element participates in mouse, touch, and hover hit-testing—commonly set to `none` so overlays let clicks pass through.",
     desc: "Decorative gradients, watermarks, or fading toasts stacked over a button intercept clicks by default (`pointer-events: auto`); setting `pointer-events: none` lets hits pass straight through to the control beneath. It only affects pointer hit-testing and never replaces native `disabled`—keyboard Tab and Enter can still activate a button styled with `pointer-events: none`.",
-    demo: '<div class="mex-card mex-pe"><div class="mex-pe-stack"><span class="mex-pe-layer">Overlay · none</span><span class="mex-pe-btn">Button below · Clickable ✓</span></div><div class="mex-card-note">Let clicks pass through overlays</div></div>',
+    demo: '<div class="mex-card mex-pe"><div class="mex-pe-card"><div class="mex-pe-video"><span class="mex-pe-badge-hd">HD</span><span class="mex-pe-play-btn" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5.5 3.6 12.6 8 5.5 12.4Z" fill="currentColor"/></svg></span><span class="mex-pe-dur">01:42</span><span class="mex-pe-prog"><i></i></span></div><div class="mex-pe-mask"><span class="mex-pe-mask-tag">Overlay · none</span></div><svg class="mex-pe-pierce" viewBox="0 0 280 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M222 22 C194 26 168 38 147 50" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/><circle cx="140" cy="52" r="22" fill="none" stroke="#60a5fa" stroke-width="1.8" class="mex-pe-pulse"/><path d="M222 14 L236 23 L228 25 L226 32 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" stroke-linejoin="round"/></svg></div></div>',
     learning: {
       assumes:
         "You have seen a visible button fail to respond to clicks or worked with overlapping UI layers.",

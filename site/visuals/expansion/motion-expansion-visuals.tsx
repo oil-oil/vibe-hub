@@ -3,18 +3,12 @@
 import type { ComponentType } from "react";
 import type { InteractiveExample } from "../../../src/content/model/types";
 import { VisualLocaleContext, type Locale } from "../shared-runtime";
-import {
-  MicroInteractionVisual,
-  PointerEventsVisual,
-  StaggerVisual,
-} from "./motion-rhythm-visuals";
-import {
-  LayoutAnimationVisual,
-  ParallaxVisual,
-  ScrollDrivenVisual,
-  ViewTransitionVisual,
-} from "./motion-spatial-visuals";
+import { PointerEventsVisual } from "./motion-pointer-visual";
+import { MicroInteractionVisual, StaggerVisual } from "./motion-rhythm-visuals";
+import { ParallaxVisual, ScrollDrivenVisual } from "./motion-spatial-visuals";
+import { LayoutAnimationVisual, ViewTransitionVisual } from "./motion-transition-visuals";
 import "./motion-expansion-visuals.css";
+import "./motion-spatial-visuals.css";
 
 export const MOTION_EXPANSION_VISUAL_IDS = [
   "stagger",

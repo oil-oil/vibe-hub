@@ -108,7 +108,7 @@ export default defineTerm({
     },
   },
   detailKind: "foundation-concept",
-  demo: '<div class="mex-card mex-flip"><div class="mex-flip-grid"><span class="mex-flip-item is-lead">A</span><span class="mex-flip-item is-move">B ↗</span><span class="mex-flip-item">C</span></div><div class="mex-card-note">重排与筛选时平滑滑到新槽位</div></div>',
+  demo: '<div class="mex-card mex-flip"><div class="mex-flip-shell"><div class="mex-flip-head"><span class="mex-flip-pill is-on">2×2 网格</span><span class="mex-flip-pill">置顶重排 ↗</span></div><div class="mex-flip-canvas"><span class="mex-flip-ghost" aria-hidden="true"></span><svg class="mex-flip-arc" viewBox="0 0 240 66" aria-hidden="true"><path d="M180 50 C140 50 105 16 62 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round"/><path d="M68 12 L60 16 L67 21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="mex-flip-tile is-t1"><i class="mex-dot d-blue"></i><span>视觉走查</span><em>UI</em></div><div class="mex-flip-tile is-t2"><i class="mex-dot d-teal"></i><span>接口联调</span><em>API</em></div><div class="mex-flip-tile is-t3"><i class="mex-dot d-amber"></i><span>深色配色</span><em>Token</em></div><div class="mex-flip-tile is-t4"><i class="mex-dot d-violet"></i><span>置顶任务</span><em>FLIP</em></div></div></div></div>',
   modules: [
     {
       type: "concept-visual",
@@ -184,7 +184,7 @@ export default defineTerm({
     tagline:
       "Smoothly moving elements from their old position and size to a new layout after sorting, filtering, or container reflow—commonly via FLIP.",
     desc: "When you pin a card, delete a task, or toggle between grid and list views, plain CSS transitions cannot animate DOM reordering or track switches. Layout animation measures old bounds (First), applies the new layout (Last), pulls elements back with `transform` (Invert), and animates them smoothly to zero (Play). Always check that inner text and border-radius do not squash or stretch during resize.",
-    demo: '<div class="mex-card mex-flip"><div class="mex-flip-grid"><span class="mex-flip-item is-lead">A</span><span class="mex-flip-item is-move">B ↗</span><span class="mex-flip-item">C</span></div><div class="mex-card-note">Smooth glide on filter &amp; reorder</div></div>',
+    demo: '<div class="mex-card mex-flip"><div class="mex-flip-shell"><div class="mex-flip-head"><span class="mex-flip-pill is-on">2x2 Grid</span><span class="mex-flip-pill">Pin reorder ↗</span></div><div class="mex-flip-canvas"><span class="mex-flip-ghost" aria-hidden="true"></span><svg class="mex-flip-arc" viewBox="0 0 240 66" aria-hidden="true"><path d="M180 50 C140 50 105 16 62 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round"/><path d="M68 12 L60 16 L67 21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="mex-flip-tile is-t1"><i class="mex-dot d-blue"></i><span>Visual QA</span><em>UI</em></div><div class="mex-flip-tile is-t2"><i class="mex-dot d-teal"></i><span>API sync</span><em>API</em></div><div class="mex-flip-tile is-t3"><i class="mex-dot d-amber"></i><span>Dark mode</span><em>Theme</em></div><div class="mex-flip-tile is-t4"><i class="mex-dot d-violet"></i><span>Pinned</span><em>FLIP</em></div></div></div></div>',
     learning: {
       assumes:
         "You have seen cards jump abruptly when a list is filtered, sorted, or switched between layouts.",
