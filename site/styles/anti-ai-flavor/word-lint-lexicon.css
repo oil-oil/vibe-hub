@@ -1,0 +1,314 @@
+/* 3. Categorized Lexicon */
+.aif-lexicon-block {
+  display: grid;
+  gap: 16px;
+}
+
+.aif-lexicon-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+
+.aif-lexicon-head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.aif-lexicon-head p {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.aif-lexicon-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.aif-lexicon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.aif-lexicon-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.aif-lexicon-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.aif-lexicon-card-head h4 {
+  margin: 10px 0 0;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.aif-lexicon-subtitle {
+  margin: 4px 0 0;
+  color: var(--text-3);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.aif-lexicon-triggers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.aif-lexicon-triggers code {
+  max-width: 100%;
+  padding: 3px 8px;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.aif-lexicon-why {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.aif-lexicon-compare {
+  margin-top: auto;
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+}
+
+.aif-lexicon-row {
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+}
+
+.aif-lexicon-row > span {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.aif-lexicon-row.is-bad > span {
+  color: var(--red);
+}
+
+.aif-lexicon-row.is-good > span {
+  color: var(--green);
+}
+
+.aif-lexicon-row > p {
+  margin: 4px 0 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* 4. Copyable Lint Rules Prompt */
+.aif-lint-prompt-card {
+  min-width: 0;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-soft);
+}
+
+.aif-lint-prompt-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+
+.aif-lint-prompt-head h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.aif-lint-prompt-head p {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.aif-lint-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.aif-lint-lang-switch {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.aif-lint-lang-switch button {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.aif-lint-lang-switch button.is-active {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.aif-lint-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--brand);
+  border-radius: var(--radius);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease);
+}
+
+.aif-lint-copy-btn:hover {
+  background: var(--brand-hover);
+}
+
+.aif-lint-copy-btn.is-copied {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--on-status);
+}
+
+.aif-lint-copy-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.aif-lint-prompt-pre {
+  margin: 14px 0 0;
+  padding: 14px 16px;
+  max-height: 220px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 12.5px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.aif-lint-prompt-pre.is-expanded {
+  max-height: none;
+}
+
+.aif-lint-expand-btn {
+  margin-top: 10px;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--brand);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.aif-lint-expand-btn:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .aif-lint-tiers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aif-lint-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aif-lint-pane:first-child {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .aif-lint-finding-list,
+  .aif-lexicon-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .aif-catalog-page .cat-section {
+    scroll-margin-top: 120px;
+  }
+
+  .aif-lint-checker-head,
+  .aif-lint-toolbar,
+  .aif-lint-findings,
+  .aif-lint-prompt-card {
+    padding-inline: 16px;
+  }
+
+  .aif-lint-pane-bar,
+  .aif-lint-pane-foot,
+  .aif-lint-textarea,
+  .aif-lint-preview {
+    padding-inline: 14px;
+  }
+
+  .aif-lint-textarea,
+  .aif-lint-preview {
+    min-height: 170px;
+  }
+
+  .aif-lexicon-card {
+    padding: 16px;
+  }
+
+  .aif-lint-finding-loc {
+    margin-left: 0;
+  }
+}
