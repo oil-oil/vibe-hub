@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: "weekly"
     groups:
+      next:
+        patterns:
+          - "next"
+          - "eslint-config-next"
+          - "@next/eslint-plugin-next"
       react:
         patterns:
           - "react"
