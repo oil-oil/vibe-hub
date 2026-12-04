@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { SceneControls, VisualStage } from "../shared-runtime";
 import type { Locale } from "../shared-runtime";
 
@@ -11,15 +11,18 @@ function t(locale: Locale, zh: string, en: string): string {
 /* ---- 1. Stagger (交错入场) ---- */
 
 const STAGGER_ITEMS = [
-  { zh: "访问量", en: "Visits", value: "12,480" },
-  { zh: "新用户", en: "New users", value: "326" },
-  { zh: "转化率", en: "Conversion", value: "4.6%" },
-  { zh: "留存率", en: "Retention", value: "68%" },
-  { zh: "工单数", en: "Tickets", value: "19" },
-  { zh: "响应时长", en: "Latency", value: "140ms" },
-  { zh: "活跃团队", en: "Teams", value: "84" },
-  { zh: "付费升级", en: "Upgrades", value: "12" },
+  { zh: "访问量", en: "Visits", value: "12,480", delta: "+12.4%", tone: "tone-blue" },
+  { zh: "新用户", en: "New users", value: "326", delta: "+8.1%", tone: "tone-green" },
+  { zh: "转化率", en: "Conversion", value: "4.6%", delta: "+0.6%", tone: "tone-indigo" },
+  { zh: "留存率", en: "Retention", value: "68%", delta: "+3.2%", tone: "tone-amber" },
+  { zh: "工单数", en: "Tickets", value: "19", delta: "-14%", tone: "tone-blue" },
+  { zh: "响应时长", en: "Latency", value: "140ms", delta: "-18ms", tone: "tone-green" },
+  { zh: "活跃团队", en: "Teams", value: "84", delta: "+6", tone: "tone-indigo" },
+  { zh: "付费升级", en: "Upgrades", value: "12", delta: "+25%", tone: "tone-amber" },
 ] as const;
+
+const STAGGER_DURATION_MS = 320;
+const STAGGER_CAP_MS = 300;
 
 export function StaggerVisual({ locale }: { locale: Locale }) {
   const [mode, setMode] = useState(1); // 0: simultaneous, 1: balanced 55ms, 2: overlong 220ms
@@ -39,7 +42,9 @@ export function StaggerVisual({ locale }: { locale: Locale }) {
   };
 
   const maxDelay = Math.max(0, ...items.map((_, idx) => getDelay(idx)));
-  const totalMs = reduced ? 0 : maxDelay + 320;
+  const totalMs = reduced ? 0 : maxDelay + STAGGER_DURATION_MS;
+  const timelineScaleMs = Math.max(600, totalMs + 60);
+  const capPercent = Math.min(96, (STAGGER_CAP_MS / timelineScaleMs) * 100);
 
   const replayWith = (nextMode: number) => {
     setMode(nextMode);
@@ -124,19 +129,77 @@ export function StaggerVisual({ locale }: { locale: Locale }) {
             const delay = getDelay(index);
             const isCappedItem =
               mode === 1 && longList && capped && index > maxAnimatedIndex && !reduced;
+            const isOverCap = !reduced && delay > STAGGER_CAP_MS;
             return (
               <div
                 key={item.zh}
-                className={`mex-stagger-item${reduced || isCappedItem ? " is-reduced" : ""}${isCappedItem ? " is-capped" : ""}`}
+                className={`mex-stagger-item ${item.tone}${reduced || isCappedItem ? " is-reduced" : ""}${isCappedItem ? " is-capped" : ""}`}
                 style={reduced || isCappedItem ? undefined : { animationDelay: `${delay}ms` }}
               >
-                <strong>{t(locale, item.zh, item.en)}</strong>
-                <span>
-                  {isCappedItem ? t(locale, "超出封顶 · 即时", "Capped · 0ms") : `+${delay}ms`}
+                <span className="mex-stagger-accent" aria-hidden="true" />
+                <div className="mex-stagger-head">
+                  <strong className="mex-stagger-name">{t(locale, item.zh, item.en)}</strong>
+                  <span className="mex-stagger-trend">{`▲ ${item.delta}`}</span>
+                </div>
+                <div className="mex-stagger-value">{item.value}</div>
+                <span
+                  className={`mex-stagger-delay${isOverCap ? " is-warn" : isCappedItem ? " is-cap" : ""}`}
+                >
+                  {isCappedItem ? t(locale, "封顶 · 0ms", "Capped · 0ms") : `+${delay}ms`}
                 </span>
               </div>
             );
           })}
+        </div>
+
+        <div className="mex-waterfall" aria-label={t(locale, "交错延迟时间轴", "Stagger timeline")}>
+          <div className="mex-waterfall-head">
+            <span>{t(locale, "入场时间轴瀑布图", "Entrance delay waterfall")}</span>
+            <span className="mex-waterfall-cap-legend">
+              {t(
+                locale,
+                `红虚线：${STAGGER_CAP_MS}ms 启动封顶参考`,
+                `Red line: ${STAGGER_CAP_MS}ms delay cap`,
+              )}
+            </span>
+          </div>
+          <div className="mex-waterfall-rows">
+            <span
+              className="mex-waterfall-cap-line"
+              style={
+                {
+                  "--mex-cap-ratio": (capPercent / 100).toFixed(4),
+                } as CSSProperties
+              }
+              aria-hidden="true"
+            />
+            {items.map((item, index) => {
+              const delay = getDelay(index);
+              const isCappedItem =
+                mode === 1 && longList && capped && index > maxAnimatedIndex && !reduced;
+              const startPct = (delay / timelineScaleMs) * 100;
+              const widthPct = reduced
+                ? 4
+                : Math.max(8, (STAGGER_DURATION_MS / timelineScaleMs) * 100);
+              const isOverCap = !reduced && delay > STAGGER_CAP_MS;
+              return (
+                <div key={item.zh} className="mex-waterfall-row">
+                  <span className="mex-waterfall-label">{t(locale, item.zh, item.en)}</span>
+                  <div className="mex-waterfall-track">
+                    <span
+                      className={`mex-waterfall-bar ${item.tone}${isOverCap ? " is-over" : ""}${isCappedItem ? " is-capped" : ""}`}
+                      style={{
+                        left: `${startPct.toFixed(1)}%`,
+                        width: `${Math.min(100 - startPct, widthPct).toFixed(1)}%`,
+                      }}
+                    >
+                      {isCappedItem ? "0ms" : `+${delay}ms`}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -156,13 +219,13 @@ export function StaggerVisual({ locale }: { locale: Locale }) {
             : mode === 1
               ? t(
                   locale,
-                  "55ms 克制交错：相邻卡片接力出现，整组在半秒内收尾；切换 8 张卡片可验证“首屏封顶”怎样避免尾部久等。",
-                  "55ms balanced stagger: neighbors overlap in a crisp wave; switch to 8 cards to see how capping prevents slow trailing items.",
+                  "55ms 克制交错：相邻卡片接力出现，所有起点都落在 300ms 封顶红线内；切到 8 张卡片可看“首屏封顶”如何避免尾部久等。",
+                  "55ms balanced stagger: neighbors overlap inside the 300ms cap line; switch to 8 cards to see how capping prevents slow trailing items.",
                 )
               : t(
                   locale,
-                  "220ms 延迟过长：尾部卡片要等超过 1 秒才开始显现，用户会误以为内容没加载出来。",
-                  "220ms overlong step: trailing cards sit blank for over a second, making the page feel stuck.",
+                  "220ms 延迟过长：多张卡片起点越过 300ms 封顶红线，尾部要等超过 1 秒才显现，用户会误以为内容没加载出来。",
+                  "220ms overlong step: starts spill far past the 300ms cap line, leaving trailing cards blank long enough to feel stuck.",
                 )}
       </p>
     </VisualStage>
@@ -178,13 +241,14 @@ export function MicroInteractionVisual({ locale }: { locale: Locale }) {
   const [copied, setCopied] = useState(false);
   const [copyCount, setCopyCount] = useState(0);
   const [copyBusy, setCopyBusy] = useState(false);
+  const [copyTick, setCopyTick] = useState(0);
 
   const [liked, setLiked] = useState(false);
   const [likePulse, setLikePulse] = useState(0);
   const [likeBusy, setLikeBusy] = useState(false);
 
   const [codeValue, setCodeValue] = useState("");
-  const [inputErr, setInputErr] = useState(false);
+  const [codeState, setCodeState] = useState<"idle" | "error" | "ok">("idle");
   const [shakeTick, setShakeTick] = useState(0);
   const [submitBusy, setSubmitBusy] = useState(false);
 
@@ -207,6 +271,7 @@ export function MicroInteractionVisual({ locale }: { locale: Locale }) {
     setCopyCount((n) => n + 1);
     if (pacing === 1) return;
     setCopied(true);
+    setCopyTick((n) => n + 1);
     if (pacing === 2) {
       setCopyBusy(true);
       schedule(() => {
@@ -214,15 +279,16 @@ export function MicroInteractionVisual({ locale }: { locale: Locale }) {
         setCopied(false);
       }, 950);
     } else {
-      schedule(() => setCopied(false), 1400);
+      schedule(() => setCopied(false), 1500);
     }
   };
 
   const handleLike = () => {
     if (likeBusy) return;
-    setLiked((v) => !v);
+    const nextLiked = !liked;
+    setLiked(nextLiked);
     if (pacing === 1) return;
-    setLikePulse((n) => n + 1);
+    if (nextLiked) setLikePulse((n) => n + 1);
     if (pacing === 2) {
       setLikeBusy(true);
       schedule(() => setLikeBusy(false), 900);
@@ -231,18 +297,21 @@ export function MicroInteractionVisual({ locale }: { locale: Locale }) {
 
   const handleSubmit = () => {
     if (submitBusy) return;
-    if (codeValue.trim().length > 0) {
-      setInputErr(false);
+    const trimmed = codeValue.trim();
+    if (trimmed.length >= 4) {
+      if (pacing !== 1) setCodeState("ok");
       return;
     }
     if (pacing === 1) return;
-    setInputErr(true);
+    setCodeState("error");
     setShakeTick((n) => n + 1);
     if (pacing === 2) {
       setSubmitBusy(true);
       schedule(() => setSubmitBusy(false), 900);
     }
   };
+
+  const showBurst = likePulse > 0 && liked && !reduced && pacing === 0;
 
   return (
     <VisualStage
@@ -262,7 +331,7 @@ export function MicroInteractionVisual({ locale }: { locale: Locale }) {
           onChange={(next) => {
             setPacing(next);
             setCopied(false);
-            setInputErr(false);
+            setCodeState("idle");
             setCopyBusy(false);
             setLikeBusy(false);
             setSubmitBusy(false);
@@ -284,16 +353,60 @@ export function MicroInteractionVisual({ locale }: { locale: Locale }) {
 
       <div className="mex-canvas">
         <div className="mex-micro-grid">
+          {/* 1. Copy Link */}
           <div className="mex-micro-cell">
-            <h4>{t(locale, "1. 复制链接", "1. Copy link")}</h4>
-            <button
-              type="button"
-              className={`mex-micro-btn${copied ? " is-copied" : ""}`}
-              disabled={copyBusy}
-              onClick={handleCopy}
-            >
-              {copied ? t(locale, "✓ 已复制", "✓ Copied") : t(locale, "复制链接", "Copy link")}
-            </button>
+            <div className="mex-micro-cell-head">
+              <h4>{t(locale, "1. 复制链接", "1. Copy link")}</h4>
+              <span className="mex-micro-tag">{t(locale, "图标变身", "Icon morph")}</span>
+            </div>
+            <div className="mex-copy-bar">
+              <span className="mex-copy-url">vibe-hub.org/micro</span>
+              <button
+                key={copyTick}
+                type="button"
+                className={`mex-micro-btn mex-copy-btn${copied ? " is-copied" : ""}${
+                  copied && !reduced && pacing === 0 ? " is-morph" : ""
+                }${copyBusy && !reduced ? " is-sluggish" : ""}`}
+                disabled={copyBusy}
+                onClick={handleCopy}
+              >
+                <span className="mex-copy-icon" aria-hidden="true">
+                  {copied ? (
+                    <svg viewBox="0 0 18 18" className="mex-check-svg">
+                      <path
+                        d="M3.8 9.4 7.3 12.8 14.4 5.4"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.1"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 18 18">
+                      <rect
+                        x="6"
+                        y="6"
+                        width="8.5"
+                        height="8.5"
+                        rx="2"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                      />
+                      <path
+                        d="M4 11.5V5.2A1.7 1.7 0 0 1 5.7 3.5H12"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  )}
+                </span>
+                <span>{copied ? t(locale, "已复制", "Copied") : t(locale, "复制", "Copy")}</span>
+              </button>
+            </div>
             <p className={`mex-micro-status${copied ? " is-ok" : ""}`}>
               {pacing === 1 && copyCount > 0
                 ? t(
@@ -302,71 +415,169 @@ export function MicroInteractionVisual({ locale }: { locale: Locale }) {
                     `Clicked ${copyCount}x, no visible cue`,
                   )
                 : copyBusy
-                  ? t(locale, "动画未完，按钮被锁住…", "Locked while animating...")
+                  ? t(locale, "动画未完，按钮被锁住 950ms…", "Locked for 950ms while animating...")
                   : copied
-                    ? t(locale, "原地确认，1.4 秒后自动复原", "Confirmed inline; auto-resets")
-                    : t(locale, "点一下看原地确认与连点响应", "Click to test inline receipt")}
+                    ? t(
+                        locale,
+                        "对勾原地绘入，1.5 秒自动复原",
+                        "Checkmark draws inline; auto-resets",
+                      )
+                    : t(locale, "点复制感受图标切换与按压手感", "Click Copy to test icon morph")}
             </p>
           </div>
 
+          {/* 2. Like / Bookmark */}
           <div className="mex-micro-cell">
-            <h4>{t(locale, "2. 收藏点赞", "2. Favorite")}</h4>
-            <button
-              key={likePulse}
-              type="button"
-              className={`mex-micro-btn${liked && pacing !== 1 ? " is-liked" : ""}${
-                likePulse > 0 && !reduced && pacing === 0 ? " is-pop" : ""
-              }${likePulse > 0 && !reduced && pacing === 2 ? " is-pop-slow" : ""}`}
-              disabled={likeBusy}
-              aria-pressed={liked}
-              onClick={handleLike}
-            >
-              <span>{liked && pacing !== 1 ? "★" : "☆"}</span>
-              <span>{liked ? 25 : 24}</span>
-            </button>
-            <p className="mex-micro-status">
+            <div className="mex-micro-cell-head">
+              <h4>{t(locale, "2. 点赞收藏", "2. Like & Save")}</h4>
+              <span className="mex-micro-tag">{t(locale, "弹性粒子", "Burst pop")}</span>
+            </div>
+            <div className="mex-like-row">
+              <div className="mex-like-subject">
+                <strong>{t(locale, "动效设计清单", "Motion Checklist")}</strong>
+                <span>{t(locale, "设计规范 · 收藏夹", "Design spec")}</span>
+              </div>
+              <div className="mex-heart-wrap">
+                {showBurst && (
+                  <span key={`burst-${likePulse}`} className="mex-heart-burst" aria-hidden="true">
+                    <i className="p1" />
+                    <i className="p2" />
+                    <i className="p3" />
+                    <i className="p4" />
+                    <i className="p5" />
+                    <i className="p6" />
+                    <span className="mex-heart-ring" />
+                  </span>
+                )}
+                <button
+                  key={likePulse}
+                  type="button"
+                  className={`mex-micro-btn mex-heart-btn${liked && pacing !== 1 ? " is-liked" : ""}${
+                    likePulse > 0 && liked && !reduced && pacing === 0 ? " is-pop" : ""
+                  }${likePulse > 0 && !reduced && pacing === 2 ? " is-pop-slow" : ""}`}
+                  disabled={likeBusy}
+                  aria-pressed={liked}
+                  onClick={handleLike}
+                >
+                  <svg viewBox="0 0 20 20" className="mex-heart-svg" aria-hidden="true">
+                    <path
+                      d="M10 17.1s-6.3-4-7.6-7.6C1.4 6.6 3.2 4 5.9 4c1.6 0 3 .8 4.1 2.2C11.1 4.8 12.5 4 14.1 4c2.7 0 4.5 2.6 3.5 5.5-1.3 3.6-7.6 7.6-7.6 7.6Z"
+                      fill={liked && pacing !== 1 ? "currentColor" : "none"}
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <span className="mex-like-num">{liked ? 25 : 24}</span>
+                </button>
+              </div>
+            </div>
+            <p className={`mex-micro-status${liked && pacing !== 1 ? " is-ok" : ""}`}>
               {pacing === 1
-                ? t(locale, "计数变了但没有高亮和手感", "Number shifts with no emphasis")
+                ? t(locale, "数字变了但毫无高亮和弹性反馈", "Count shifts with no emphasis")
                 : reduced
-                  ? t(locale, "保留高亮状态，去掉弹跳缩放", "Keeps state tint, removes bounce")
+                  ? t(
+                      locale,
+                      "保留红心高亮，去掉弹跳与粒子",
+                      "Keeps tinted heart, removes particles",
+                    )
                   : likeBusy
-                    ? t(locale, "拖延 900ms 且阻断下一次点击", "900ms drag blocking next click")
-                    : t(locale, "180ms 轻弹，支持随时打断连点", "180ms pop, safely interruptible")}
+                    ? t(locale, "拖延 900ms 且锁死下一次点击", "900ms drag blocking next click")
+                    : liked
+                      ? t(
+                          locale,
+                          "心形弹性放大 + 放射微粒子，可随时再点取消",
+                          "Spring heart pop + radial sparks",
+                        )
+                      : t(locale, "点红心看弹性缩放与粒子放射", "Click heart for spring & sparks")}
             </p>
           </div>
 
+          {/* 3. Invite Code Validation */}
           <div className="mex-micro-cell">
-            <h4>{t(locale, "3. 空值提交校验", "3. Empty submit check")}</h4>
-            <div className="mex-micro-input-row">
+            <div className="mex-micro-cell-head">
+              <h4>{t(locale, "3. 邀请码校验", "3. Invite code")}</h4>
+              <button
+                type="button"
+                className="mex-micro-fill-btn"
+                onClick={() => {
+                  setCodeValue("VIBE26");
+                  setCodeState("idle");
+                }}
+              >
+                {t(locale, "填入示例", "Fill sample")}
+              </button>
+            </div>
+            <div
+              key={shakeTick}
+              className={`mex-invite-box${codeState === "error" ? " is-error" : ""}${
+                codeState === "ok" ? " is-ok" : ""
+              }${shakeTick > 0 && codeState === "error" && !reduced && pacing === 0 ? " is-shake" : ""}${
+                shakeTick > 0 && codeState === "error" && !reduced && pacing === 2
+                  ? " is-shake-slow"
+                  : ""
+              }`}
+            >
+              <svg viewBox="0 0 18 18" className="mex-key-svg" aria-hidden="true">
+                <circle
+                  cx="6.2"
+                  cy="9"
+                  r="3.2"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                />
+                <path
+                  d="M9.4 9h6.2m-2 0v2.3m-2-2.3v1.6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+              </svg>
               <input
-                key={shakeTick}
                 type="text"
-                className={`mex-micro-input${inputErr ? " is-error" : ""}${
-                  shakeTick > 0 && inputErr && !reduced && pacing === 0 ? " is-shake" : ""
-                }${shakeTick > 0 && inputErr && !reduced && pacing === 2 ? " is-shake-slow" : ""}`}
+                className="mex-micro-input"
                 value={codeValue}
                 onChange={(event) => {
-                  setCodeValue(event.target.value);
-                  if (event.target.value.trim()) setInputErr(false);
+                  setCodeValue(event.target.value.toUpperCase());
+                  if (codeState !== "idle") setCodeState("idle");
                 }}
-                placeholder={t(locale, "留空后点提交", "Leave empty & submit")}
-                aria-label={t(locale, "测试输入框", "Test input")}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") handleSubmit();
+                }}
+                placeholder={t(locale, "留空点校验", "Empty & verify")}
+                aria-label={t(locale, "邀请码输入框", "Invite code input")}
               />
               <button
                 type="button"
-                className="mex-action-btn"
+                className="mex-invite-go"
                 disabled={submitBusy}
                 onClick={handleSubmit}
               >
-                {t(locale, "提交", "Go")}
+                {t(locale, "校验", "Verify")}
               </button>
             </div>
-            <p className={`mex-micro-status${inputErr ? " is-error" : ""}`}>
-              {inputErr
-                ? t(locale, "请先输入邀请码再提交", "Enter a code before submitting")
-                : pacing === 1
-                  ? t(locale, "点提交没提示，不知道卡在哪", "No cue explaining why it failed")
-                  : t(locale, "留空点击提交，观察轻抖和报错", "Submit empty to see cue")}
+            <p
+              className={`mex-micro-status${
+                codeState === "error" ? " is-error" : codeState === "ok" ? " is-ok" : ""
+              }`}
+            >
+              {codeState === "error"
+                ? t(
+                    locale,
+                    "请输入至少 4 位邀请码（如 VIBE26）",
+                    "Enter at least 4 characters (e.g. VIBE26)",
+                  )
+                : codeState === "ok"
+                  ? t(locale, "✓ 邀请码有效，已原地确认", "✓ Code verified inline")
+                  : pacing === 1
+                    ? t(locale, "点校验没提示，不知道卡在哪", "No cue explaining why it failed")
+                    : t(
+                        locale,
+                        "留空点校验看红框轻抖；填入后验证成功",
+                        "Submit empty to shake, or fill sample",
+                      )}
             </p>
           </div>
         </div>
@@ -389,199 +600,6 @@ export function MicroInteractionVisual({ locale }: { locale: Locale }) {
                 locale,
                 "过长阻断（反例）：把 180ms 反馈拖成 900ms 甚至禁用按钮，会让高频操作明显发黏。",
                 "Sluggish blocking (pitfall): stretching feedback to 900ms and locking buttons makes routine actions feel slow.",
-              )}
-      </p>
-    </VisualStage>
-  );
-}
-
-/* ---- 3. CSS pointer-events (指针穿透) ---- */
-
-export function PointerEventsVisual({ locale }: { locale: Locale }) {
-  const [mode, setMode] = useState(0); // 0: auto blocking, 1: none pass-through, 2: fake disabled trap
-  const [overlayHits, setOverlayHits] = useState(0);
-  const [buttonHits, setButtonHits] = useState(0);
-  const [overlayFlash, setOverlayFlash] = useState(false);
-  const [fakeSubmits, setFakeSubmits] = useState(0);
-  const [realSubmits, setRealSubmits] = useState(0);
-  const fakeBtnRef = useRef<HTMLButtonElement>(null);
-  const flashTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
-    };
-  }, []);
-
-  const flashOverlay = () => {
-    setOverlayHits((n) => n + 1);
-    setOverlayFlash(true);
-    if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
-    flashTimerRef.current = window.setTimeout(() => setOverlayFlash(false), 260);
-  };
-
-  return (
-    <VisualStage
-      label={t(locale, "CSS pointer-events 命中测试实验", "CSS pointer-events hit-testing sandbox")}
-      className="mex-stage"
-      onPrevious={() => setMode((v) => Math.max(0, v - 1))}
-      onNext={() => setMode((v) => Math.min(2, v + 1))}
-    >
-      <div className="mex-toolbar">
-        <SceneControls
-          items={[
-            t(locale, "默认 auto（挡住点击）", "auto (blocks clicks)"),
-            t(locale, "穿透 none（放行点击）", "none (pass-through)"),
-            t(locale, "假禁用陷阱（键盘仍触发）", "Fake-disabled trap"),
-          ]}
-          value={mode}
-          onChange={setMode}
-        />
-        <div className="mex-toolbar-actions">
-          <button
-            type="button"
-            className="mex-action-btn"
-            onClick={() => {
-              setOverlayHits(0);
-              setButtonHits(0);
-              setFakeSubmits(0);
-              setRealSubmits(0);
-            }}
-          >
-            {t(locale, "清零计数", "Reset counts")}
-          </button>
-        </div>
-      </div>
-
-      <div className="mex-canvas">
-        {mode !== 2 ? (
-          <>
-            <div className="mex-pe-sandbox">
-              <div className="mex-pe-under">
-                <button
-                  type="button"
-                  className="mex-pe-target"
-                  onClick={() => setButtonHits((n) => n + 1)}
-                >
-                  {t(locale, "点我：播放预告片", "Click me: Play trailer")}
-                </button>
-                <span className="mex-meta-pill">
-                  {t(locale, "下层按钮（真实可点控件）", "Button underneath")}
-                </span>
-              </div>
-              <div
-                className={`mex-pe-overlay${mode === 1 ? " is-passthrough" : ""}${
-                  overlayFlash ? " is-hit" : ""
-                }`}
-                onClick={mode === 0 ? flashOverlay : undefined}
-                aria-hidden={mode === 1}
-              >
-                <span>
-                  {mode === 0
-                    ? t(
-                        locale,
-                        "上层装饰遮罩 · pointer-events: auto",
-                        "Top overlay · pointer-events: auto",
-                      )
-                    : t(
-                        locale,
-                        "上层装饰遮罩 · pointer-events: none",
-                        "Top overlay · pointer-events: none",
-                      )}
-                </span>
-                <span>
-                  {mode === 0
-                    ? t(locale, "拦截点击", "Blocks hits")
-                    : t(locale, "放行穿透", "Lets hits pass")}
-                </span>
-              </div>
-            </div>
-
-            <div className="mex-pe-counters">
-              <span className={`mex-meta-pill${overlayHits > 0 && mode === 0 ? " is-warn" : ""}`}>
-                {t(locale, `遮罩截走：${overlayHits} 次`, `Intercepted by overlay: ${overlayHits}`)}
-              </span>
-              <span className={`mex-meta-pill${buttonHits > 0 ? " is-ok" : ""}`}>
-                {t(locale, `按钮命中：${buttonHits} 次`, `Button clicked: ${buttonHits}`)}
-              </span>
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="mex-pe-trap-grid">
-              <div className="mex-pe-trap-card">
-                <strong>
-                  {t(locale, "错误：只加 pointer-events: none", "Wrong: pointer-events: none only")}
-                </strong>
-                <button
-                  ref={fakeBtnRef}
-                  type="button"
-                  className="mex-pe-fake-btn"
-                  onClick={() => setFakeSubmits((n) => n + 1)}
-                >
-                  {t(locale, "提交订单（假禁用）", "Submit order (fake disabled)")}
-                </button>
-                <button
-                  type="button"
-                  className="mex-action-btn"
-                  onClick={() => {
-                    fakeBtnRef.current?.focus();
-                    setFakeSubmits((n) => n + 1);
-                  }}
-                >
-                  {t(locale, "模拟键盘 Tab + 回车", "Simulate Tab + Enter")}
-                </button>
-                <span className={`mex-meta-pill${fakeSubmits > 0 ? " is-warn" : ""}`}>
-                  {t(
-                    locale,
-                    `被键盘误触发：${fakeSubmits} 次`,
-                    `Keyboard triggers: ${fakeSubmits}`,
-                  )}
-                </span>
-              </div>
-
-              <div className="mex-pe-trap-card">
-                <strong>
-                  {t(locale, "正确：使用原生 disabled 属性", "Right: native disabled attribute")}
-                </strong>
-                <button
-                  type="button"
-                  className="mex-pe-real-btn"
-                  disabled
-                  onClick={() => setRealSubmits((n) => n + 1)}
-                >
-                  {t(locale, "提交订单（原生禁用）", "Submit order (native disabled)")}
-                </button>
-                <span className="mex-meta-pill is-ok">
-                  {t(
-                    locale,
-                    `鼠标与键盘均拦截（触发 ${realSubmits} 次）`,
-                    `Blocks mouse & keyboard (${realSubmits})`,
-                  )}
-                </span>
-              </div>
-            </div>
-          </>
-        )}
-      </div>
-
-      <p className="mex-caption">
-        {mode === 0
-          ? t(
-              locale,
-              "点击中间按钮试试：即使遮罩是半透明的，默认 pointer-events: auto 也会把点击截走，按钮计数始终为 0。",
-              "Try clicking the button: even though the overlay is translucent, default pointer-events: auto intercepts every click.",
-            )
-          : mode === 1
-            ? t(
-                locale,
-                "切换为 pointer-events: none 后，再点中间按钮：指针直接穿过遮罩命中下层按钮，悬停与点击恢复正常。",
-                "With pointer-events: none on the overlay, clicks pass straight through to the button underneath.",
-              )
-            : t(
-                locale,
-                "假禁用陷阱：只靠 pointer-events: none 挡得住鼠标，却挡不住键盘 Tab 聚焦后按回车提交；真正禁用必须用原生 disabled。",
-                "Fake-disabled trap: pointer-events: none blocks mouse clicks, but keyboard Tab + Enter still triggers the button; always use native disabled.",
               )}
       </p>
     </VisualStage>
