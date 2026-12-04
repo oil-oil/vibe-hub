@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { MACRO_GROUPS } from "../../catalog/config.ts";
+import { prefetchStylePacks } from "../shell/style-resources.ts";
 
 interface CatalogFinderProps {
   readonly activeMacro: string;
@@ -83,6 +84,14 @@ export function CatalogFinder({
                 type="button"
                 className="catalog-filter-chip"
                 aria-pressed={!favoritesActive && macro.zh === activeMacro}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === "mouse" || event.pointerType === "pen") {
+                    prefetchStylePacks([macro.id]);
+                  }
+                }}
+                onFocus={() => {
+                  prefetchStylePacks([macro.id]);
+                }}
                 onClick={() => {
                   void onSelectMacro(macro.zh);
                 }}

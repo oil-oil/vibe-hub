@@ -296,11 +296,96 @@ const PREVIEW_CATEGORY_PROFILES = new Map([
 const PREVIEW_PROFILE_WIDTHS = { style: 640, site: 560, diagram: 400 };
 type PrefetchEntry = (entry: AppEntry) => void | Promise<unknown>;
 
+/**
+ * Shared ResizeObserver for scaled list previews.
+ * Reading `entry.contentRect` avoids per-card observers, `getComputedStyle()`,
+ * and forced synchronous layout reflows during fast scrolling.
+ */
+const scaledPreviewSizer = {
+  observer: null as ResizeObserver | null,
+  targets: new Map<
+    HTMLElement,
+    { readonly canvas: HTMLElement; readonly logicalWidth: number; lastScale: string }
+  >(),
+
+  ensure() {
+    if (this.observer || typeof ResizeObserver === "undefined") return;
+    this.observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const frame = entry.target as HTMLElement;
+        const meta = this.targets.get(frame);
+        if (!meta) continue;
+        const width = entry.contentRect.width;
+        const height = entry.contentRect.height;
+        if (width <= 0 || height <= 0) continue;
+        const logicalHeight = (meta.logicalWidth * 9) / 16;
+        const scale = String(Math.min(1, width / meta.logicalWidth, height / logicalHeight));
+        if (scale !== meta.lastScale) {
+          meta.lastScale = scale;
+          meta.canvas.style.setProperty("--preview-scale", scale);
+        }
+      }
+    });
+  },
+
+  observe(frame: HTMLElement, canvas: HTMLElement, logicalWidth: number): () => void {
+    this.ensure();
+    this.targets.set(frame, { canvas, logicalWidth, lastScale: "" });
+    this.observer?.observe(frame);
+    return () => {
+      this.observer?.unobserve(frame);
+      this.targets.delete(frame);
+      if (!this.targets.size && this.observer) {
+        this.observer.disconnect();
+        this.observer = null;
+      }
+    };
+  },
+};
+
+/** Shared ResizeObserver for natural-height list previews (remembers height on return). */
+const naturalPreviewSizer = {
+  observer: null as ResizeObserver | null,
+  targets: new Map<HTMLElement, string>(),
+
+  ensure() {
+    if (this.observer || typeof ResizeObserver === "undefined") return;
+    this.observer = new ResizeObserver((entries) => {
+      const viewportWidth = typeof window === "undefined" ? 0 : window.innerWidth;
+      for (const entry of entries) {
+        const frame = entry.target as HTMLElement;
+        const id = this.targets.get(frame);
+        if (!id) continue;
+        const borderBox = entry.borderBoxSize?.[0];
+        const height = borderBox ? borderBox.blockSize : entry.contentRect.height;
+        if (height > 0) {
+          listPreviewFrameSizes.set(id, { height, viewportWidth });
+        }
+      }
+    });
+  },
+
+  observe(frame: HTMLElement, id: string): () => void {
+    this.ensure();
+    this.targets.set(frame, id);
+    this.observer?.observe(frame);
+    return () => {
+      this.observer?.unobserve(frame);
+      this.targets.delete(frame);
+      if (!this.targets.size && this.observer) {
+        this.observer.disconnect();
+        this.observer = null;
+      }
+    };
+  },
+};
+
 /* 复杂界面预览保留固定逻辑画布，再按卡片宽度等比缩放；
    普通控件预览仍使用自然流式布局，避免按钮和表单被无谓缩小。
    视口外的 demo 延后挂载：卡片壳层保留占位高度，展示与交互不变。 */
 function CatalogCardPreview({ entry, html }: { entry: AppEntry; html: string }) {
   const frameRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLDivElement | null>(null);
   const compact = COMPACT_LIST_PREVIEW_IDS.has(entry.id);
   const profile =
     compact || NATURAL_LIST_PREVIEW_IDS.has(entry.id)
@@ -336,50 +421,15 @@ function CatalogCardPreview({ entry, html }: { entry: AppEntry; html: string }) 
   useLayoutEffect(() => {
     const frame = frameRef.current;
     if (!active || scaled || compact || !frame) return undefined;
-
-    const rememberFrameSize = () => {
-      const height = frame.getBoundingClientRect().height;
-      if (height > 0) {
-        listPreviewFrameSizes.set(entry.id, {
-          height,
-          viewportWidth: window.innerWidth,
-        });
-      }
-    };
-
-    rememberFrameSize();
-    const observer = new ResizeObserver(rememberFrameSize);
-    observer.observe(frame);
-    return () => observer.disconnect();
+    return naturalPreviewSizer.observe(frame, entry.id);
   }, [active, compact, entry.id, scaled]);
 
   useLayoutEffect(() => {
     const frame = frameRef.current;
-    if (!active || !scaled || !frame) return;
-
-    const syncScale = () => {
-      const width = frame.clientWidth;
-      const height = frame.clientHeight;
-      if (!width || !height) return;
-
-      const styles = window.getComputedStyle(frame);
-      const availableWidth =
-        width - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight);
-      const availableHeight =
-        height - parseFloat(styles.paddingTop) - parseFloat(styles.paddingBottom);
-      const logicalWidth = PREVIEW_PROFILE_WIDTHS[profile as keyof typeof PREVIEW_PROFILE_WIDTHS];
-      const logicalHeight = (logicalWidth * 9) / 16;
-
-      frame.style.setProperty(
-        "--preview-scale",
-        String(Math.min(1, availableWidth / logicalWidth, availableHeight / logicalHeight)),
-      );
-    };
-
-    syncScale();
-    const observer = new ResizeObserver(syncScale);
-    observer.observe(frame);
-    return () => observer.disconnect();
+    const canvas = canvasRef.current;
+    if (!active || !scaled || !frame || !canvas || !profile) return undefined;
+    const logicalWidth = PREVIEW_PROFILE_WIDTHS[profile as keyof typeof PREVIEW_PROFILE_WIDTHS];
+    return scaledPreviewSizer.observe(frame, canvas, logicalWidth);
   }, [active, entry.id, profile, scaled]);
 
   if (!scaled) {
@@ -409,6 +459,7 @@ function CatalogCardPreview({ entry, html }: { entry: AppEntry; html: string }) 
     >
       {active ? (
         <div
+          ref={canvasRef}
           className={`scaled-preview-canvas ${profile}-preview-canvas`}
           dangerouslySetInnerHTML={{ __html: html }}
         />

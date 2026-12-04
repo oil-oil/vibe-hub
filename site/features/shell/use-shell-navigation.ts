@@ -146,10 +146,8 @@ export function useShellNavigation({
       embedded: false,
     });
     syncUrl(nextRoute);
-    runViewTransition(() => {
-      dispatchRoute({ type: "navigate", view: nextRoute });
-      setActiveCat(null);
-    }, "soft");
+    dispatchRoute({ type: "navigate", view: nextRoute });
+    setActiveCat(null);
   }
 
   function goCatalog(nextQuery: string = query): void {

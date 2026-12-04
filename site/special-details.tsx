@@ -1,9 +1,10 @@
-import type { ReactNode } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import type { EntryNameResolver } from "./app-types";
 import ConceptVisual from "./concept-visuals";
-import AgentSkillGuide from "./agent-skill-guide";
 import LessonExtras from "./lesson-extras";
 import { entryPath } from "./routes";
+
+const AgentSkillGuide = lazy(() => import("./agent-skill-guide"));
 import type {
   AgentSkillGuideModule,
   BoundaryNoteModule,
@@ -169,7 +170,11 @@ export default function SpecialDetails({
     <div className={`special-detail special-detail-${entry.detailKind}`}>
       {visual && <ConceptVisualSection module={visual} locale={locale} />}
       {explanation && <PlainExplanation module={explanation} richText={richText} locale={locale} />}
-      {skillGuide && <AgentSkillGuide module={skillGuide} locale={locale} />}
+      {skillGuide && (
+        <Suspense fallback={null}>
+          <AgentSkillGuide module={skillGuide} locale={locale} />
+        </Suspense>
+      )}
       {boundary && <BoundaryNote module={boundary} richText={richText} locale={locale} />}
       <LessonExtras entry={entry} isEn={locale === "en"} showPractice={showLessonPractice} />
       {learningPath && (

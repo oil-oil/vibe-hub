@@ -1,10 +1,74 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { lazy, Suspense, useId, useRef, useState } from "react";
 import type { InteractiveExample } from "../../src/content/model/types";
-import { renderMotionExpansionVisual } from "./expansion/motion-expansion-visuals";
-import { GitExpansionVisual, resolveGitExpansionVisualId } from "./expansion/git-expansion-visuals";
-import { renderDesignExpansionVisual } from "./expansion/design-expansion-visuals";
+import {
+  DESIGN_EXPANSION_VISUAL_ID_SET,
+  GIT_EXPANSION_STEP_PREFIX_TO_ID,
+  GIT_EXPANSION_VISUAL_ID_SET,
+  MOTION_EXPANSION_VISUAL_ID_SET,
+  type GitExpansionVisualId,
+} from "./concept-visual-ids";
+
+const MotionExpansionVisual = lazy(() =>
+  import("./expansion/motion-expansion-visuals").then((mod) => ({
+    default: function MotionExpansionWrapper({
+      example,
+      locale,
+    }: {
+      example: InteractiveExample;
+      locale: "zh" | "en";
+    }) {
+      return mod.renderMotionExpansionVisual(example, locale);
+    },
+  })),
+);
+
+const GitExpansionVisual = lazy(() =>
+  import("./expansion/git-expansion-visuals").then((mod) => ({
+    default: mod.GitExpansionVisual,
+  })),
+);
+
+const DesignExpansionVisual = lazy(() =>
+  import("./expansion/design-expansion-visuals").then((mod) => ({
+    default: function DesignExpansionWrapper({
+      example,
+      locale,
+    }: {
+      example: InteractiveExample;
+      locale: "zh" | "en";
+    }) {
+      return mod.renderDesignExpansionVisual(example, locale);
+    },
+  })),
+);
+
+function isMotionExpansionExample(example: InteractiveExample): boolean {
+  const firstStepId = example.steps[0]?.id ?? "";
+  const separatorIndex = firstStepId.indexOf("__");
+  if (separatorIndex <= 0) return false;
+  return MOTION_EXPANSION_VISUAL_ID_SET.has(firstStepId.slice(0, separatorIndex));
+}
+
+function resolveGitVisualId(
+  kind: string | undefined,
+  example: InteractiveExample,
+): GitExpansionVisualId | null {
+  if (kind && GIT_EXPANSION_VISUAL_ID_SET.has(kind)) return kind as GitExpansionVisualId;
+  const firstStepId = example.steps[0]?.id ?? "";
+  if (!firstStepId) return null;
+  for (const [prefix, id] of GIT_EXPANSION_STEP_PREFIX_TO_ID) {
+    if (firstStepId.startsWith(prefix)) return id;
+  }
+  return null;
+}
+
+function isDesignExpansionExample(example: InteractiveExample): boolean {
+  const firstStepId = example.steps[0]?.id ?? "";
+  const prefix = firstStepId.split(":")[0] ?? "";
+  return DESIGN_EXPANSION_VISUAL_ID_SET.has(prefix);
+}
 
 export default function InteractiveExampleVisual({
   kind,
@@ -15,17 +79,32 @@ export default function InteractiveExampleVisual({
   example: InteractiveExample;
   locale: "zh" | "en";
 }) {
-  const gitExpansionId = resolveGitExpansionVisualId(kind, example);
   const [index, setIndex] = useState(0);
   const panelId = useId();
   const controlsRef = useRef<HTMLDivElement>(null);
-  const motionExpansionVisual = renderMotionExpansionVisual(example, locale);
-  if (motionExpansionVisual) return motionExpansionVisual;
-  if (gitExpansionId) {
-    return <GitExpansionVisual kind={gitExpansionId} example={example} locale={locale} />;
+
+  if (isMotionExpansionExample(example)) {
+    return (
+      <Suspense fallback={null}>
+        <MotionExpansionVisual example={example} locale={locale} />
+      </Suspense>
+    );
   }
-  const designVisual = renderDesignExpansionVisual(example, locale);
-  if (designVisual) return designVisual;
+  const gitExpansionId = resolveGitVisualId(kind, example);
+  if (gitExpansionId) {
+    return (
+      <Suspense fallback={null}>
+        <GitExpansionVisual kind={gitExpansionId} example={example} locale={locale} />
+      </Suspense>
+    );
+  }
+  if (isDesignExpansionExample(example)) {
+    return (
+      <Suspense fallback={null}>
+        <DesignExpansionVisual example={example} locale={locale} />
+      </Suspense>
+    );
+  }
   const step = example.steps[index];
   if (!step) return null;
   return (

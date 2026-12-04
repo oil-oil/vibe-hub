@@ -16,6 +16,7 @@
   padding: 0;
   overflow: hidden;
   isolation: isolate;
+  contain: layout style paint;
   background: color-mix(in srgb, var(--bg-soft) 92%, var(--border));
 }
 .card-demo.site-preview {
