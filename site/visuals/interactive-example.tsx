@@ -3,7 +3,6 @@
 import { lazy, Suspense, useId, useRef, useState } from "react";
 import type { InteractiveExample } from "../../src/content/model/types";
 import {
-  DESIGN_EXPANSION_VISUAL_ID_SET,
   GIT_EXPANSION_STEP_PREFIX_TO_ID,
   GIT_EXPANSION_VISUAL_ID_SET,
   MOTION_EXPANSION_VISUAL_ID_SET,
@@ -30,20 +29,6 @@ const GitExpansionVisual = lazy(() =>
   })),
 );
 
-const DesignExpansionVisual = lazy(() =>
-  import("./expansion/design-expansion-visuals").then((mod) => ({
-    default: function DesignExpansionWrapper({
-      example,
-      locale,
-    }: {
-      example: InteractiveExample;
-      locale: "zh" | "en";
-    }) {
-      return mod.renderDesignExpansionVisual(example, locale);
-    },
-  })),
-);
-
 function isMotionExpansionExample(example: InteractiveExample): boolean {
   const firstStepId = example.steps[0]?.id ?? "";
   const separatorIndex = firstStepId.indexOf("__");
@@ -62,12 +47,6 @@ function resolveGitVisualId(
     if (firstStepId.startsWith(prefix)) return id;
   }
   return null;
-}
-
-function isDesignExpansionExample(example: InteractiveExample): boolean {
-  const firstStepId = example.steps[0]?.id ?? "";
-  const prefix = firstStepId.split(":")[0] ?? "";
-  return DESIGN_EXPANSION_VISUAL_ID_SET.has(prefix);
 }
 
 export default function InteractiveExampleVisual({
@@ -95,13 +74,6 @@ export default function InteractiveExampleVisual({
     return (
       <Suspense fallback={null}>
         <GitExpansionVisual kind={gitExpansionId} example={example} locale={locale} />
-      </Suspense>
-    );
-  }
-  if (isDesignExpansionExample(example)) {
-    return (
-      <Suspense fallback={null}>
-        <DesignExpansionVisual example={example} locale={locale} />
       </Suspense>
     );
   }

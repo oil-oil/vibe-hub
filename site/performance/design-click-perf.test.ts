@@ -7,7 +7,6 @@ import { renderDemo } from "../features/detail/detail-render-helpers.ts";
 import {
   AGENT_OPERATIONS_VISUAL_IDS,
   AI_MODEL_VISUAL_IDS,
-  DESIGN_EXPANSION_VISUAL_IDS,
   FOUNDATION_CONCEPT_VISUAL_IDS,
   GIT_EXPANSION_VISUAL_IDS,
   MOTION_EXPANSION_VISUAL_IDS,
@@ -71,7 +70,6 @@ test("special-details and concept-visuals lazy-load domain visual bundles instea
   for (const expansionModule of [
     "./expansion/motion-expansion-visuals",
     "./expansion/git-expansion-visuals",
-    "./expansion/design-expansion-visuals",
   ]) {
     const staticImport = new RegExp(`^import\\s+[^;]*["']${expansionModule}["']`, "m");
     assert.doesNotMatch(
@@ -151,14 +149,6 @@ test("concept-visual-ids stay synchronized with underlying visual registries", (
     ),
   ].map((m) => m[1] ?? "");
   assert.deepEqual([...MOTION_EXPANSION_VISUAL_IDS].sort(), motionKeys.sort());
-
-  const designSource = readRepoFile("site/visuals/expansion/design-expansion-visuals.tsx");
-  const designKeys = [
-    ...(designSource.match(/DESIGN_EXPANSION_VISUAL_IDS\s*=\s*\[([\s\S]*?)\]/)?.[1] ?? "").matchAll(
-      /"([^"]+)"/g,
-    ),
-  ].map((m) => m[1] ?? "");
-  assert.deepEqual([...DESIGN_EXPANSION_VISUAL_IDS].sort(), designKeys.sort());
 
   const gitSource = readRepoFile("site/visuals/expansion/git-expansion-data.ts");
   const gitKeys = [

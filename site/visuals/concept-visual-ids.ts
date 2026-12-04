@@ -126,13 +126,6 @@ export const MOTION_EXPANSION_VISUAL_IDS = [
   "pointer-events",
 ] as const;
 
-export const DESIGN_EXPANSION_VISUAL_IDS = [
-  "style-claymorphism",
-  "style-cyberpunk",
-  "style-pixel-art",
-  "style-retro-os",
-] as const;
-
 export const GIT_EXPANSION_VISUAL_IDS = [
   "rebase",
   "cherry-pick",
@@ -169,8 +162,5 @@ export const FOUNDATION_CONCEPT_VISUAL_ID_SET: ReadonlySet<string> = new Set(
 );
 export const MOTION_EXPANSION_VISUAL_ID_SET: ReadonlySet<string> = new Set(
   MOTION_EXPANSION_VISUAL_IDS,
-);
-export const DESIGN_EXPANSION_VISUAL_ID_SET: ReadonlySet<string> = new Set(
-  DESIGN_EXPANSION_VISUAL_IDS,
 );
 export const GIT_EXPANSION_VISUAL_ID_SET: ReadonlySet<string> = new Set(GIT_EXPANSION_VISUAL_IDS);
