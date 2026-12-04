@@ -62,3 +62,14 @@ export function getTermSuggestionUrl(): string {
 export function getXUrl(): string {
   return process.env.NEXT_PUBLIC_X_URL?.trim() || "";
 }
+
+export function parsePositiveInteger(value: string | undefined): number | null {
+  const trimmed = value?.trim();
+  if (!trimmed || !/^\d+$/.test(trimmed)) return null;
+  const parsed = Number.parseInt(trimmed, 10);
+  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null;
+}
+
+export function getInitialGithubStarCount(): number | null {
+  return parsePositiveInteger(process.env.NEXT_PUBLIC_GITHUB_STARS);
+}

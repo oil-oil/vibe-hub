@@ -70,6 +70,16 @@ export const STR = {
     font: "切换衬线 / 非衬线",
     lang: "English",
     langAria: "Switch to English",
+    navOpenSource: "开源",
+    navGithubAria: "在 GitHub 查看 VibeHub 开源仓库",
+    navGithubStarsAria: (stars: string) => `在 GitHub 查看 VibeHub 开源仓库（${stars} Stars）`,
+    ossBannerRegion: "GitHub 开源与投稿公告",
+    ossBannerBadge: "开源",
+    ossBannerMessage:
+      "VibeHub 现已在 GitHub 开源，有想补充的新术语、修正或想法，欢迎直接到仓库投稿。",
+    ossBannerRepoCta: "前往仓库",
+    ossBannerContributeCta: "直接投稿",
+    ossBannerDismiss: "关闭开源公告",
   },
   en: {
     searchPh: 'Search components & terms: try "button", "toast", "margin"…',
@@ -139,6 +149,17 @@ export const STR = {
     font: "Toggle serif / sans-serif",
     lang: "中文",
     langAria: "切换到中文",
+    navOpenSource: "Open Source",
+    navGithubAria: "View VibeHub open source repository on GitHub",
+    navGithubStarsAria: (stars: string) =>
+      `View VibeHub open source repository on GitHub (${stars} stars)`,
+    ossBannerRegion: "GitHub open source and contribution announcement",
+    ossBannerBadge: "Open Source",
+    ossBannerMessage:
+      "VibeHub is now open source on GitHub — star the repo or contribute new terms and improvements directly.",
+    ossBannerRepoCta: "View Repo",
+    ossBannerContributeCta: "Contribute",
+    ossBannerDismiss: "Dismiss open source announcement",
   },
 };
 

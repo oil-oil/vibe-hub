@@ -2,11 +2,13 @@ import "@fontsource-variable/manrope";
 import "../../site/styles/theme-tokens.css";
 import "../globals.css";
 import "../../site/features/shell/oil-book-promo.css";
+import "../../site/features/shell/oss-chrome.css";
 import "../../site/styles/tabler-icons-subset.css";
 import { notFound } from "next/navigation";
 import { SiteAnalytics } from "../site-analytics.tsx";
 import CursorFX from "../../site/cursor-fx.tsx";
 import { COLOR_MODE_INIT_SCRIPT } from "../../site/features/shell/color-mode.ts";
+import { OSS_BANNER_INIT_SCRIPT } from "../../site/features/shell/github-stars.ts";
 import { THEME_VARIABLES } from "../../site/themes.ts";
 import { buildRootMetadata } from "../../site/seo.ts";
 import { isLocale, LOCALE_META, SUPPORTED_LOCALES } from "../../site/locale";
@@ -31,7 +33,11 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   return (
     <html lang={LOCALE_META[locale].htmlLang} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: COLOR_MODE_INIT_SCRIPT + themeScript }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: COLOR_MODE_INIT_SCRIPT + themeScript + OSS_BANNER_INIT_SCRIPT,
+          }}
+        />
       </head>
       <body>
         {children}

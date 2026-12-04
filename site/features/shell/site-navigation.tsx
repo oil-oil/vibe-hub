@@ -5,6 +5,7 @@ import { antiAiFlavorPath, changelogPath, practicePath, skillPath, withLocale } 
 import { THEMES } from "../../themes.ts";
 import { NavColorModeToggle } from "./nav-color-mode-toggle.tsx";
 import { NavLanguagePicker, NavSearch, NavThemePicker } from "./nav-controls.tsx";
+import { NavGithubLink } from "./nav-github-link.tsx";
 
 interface SiteNavigationProps {
   readonly isEn: boolean;
@@ -167,6 +168,7 @@ export function SiteNavigation({
       </div>
       <div className="nav-right">
         <NavSearch isEn={isEn} query={query} onSearch={onSearch} onClear={onClearSearch} />
+        <NavGithubLink strings={strings} />
         <NavLanguagePicker locale={locale} onSelect={onSelectLocale} />
         <NavThemePicker theme={theme} onPick={onThemePick} isEn={isEn} />
         <NavColorModeToggle isEn={isEn} />
