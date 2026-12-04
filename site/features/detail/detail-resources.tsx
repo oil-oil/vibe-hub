@@ -47,6 +47,9 @@ function createPreloadedComponent<Props extends object>(
 type SpecialDetailsProps = ComponentProps<(typeof import("../../special-details.tsx"))["default"]>;
 type FlowDetailsProps = ComponentProps<(typeof import("../../flow-details.tsx"))["default"]>;
 type LessonExtrasProps = ComponentProps<(typeof import("../../lesson-extras.tsx"))["default"]>;
+type StandardDetailSectionsProps = ComponentProps<
+  (typeof import("./standard-detail-sections.tsx"))["default"]
+>;
 
 const specialDetailsResource = createPreloadedComponent<SpecialDetailsProps>(
   () => import("../../special-details.tsx"),
@@ -57,22 +60,27 @@ const flowDetailsResource = createPreloadedComponent<FlowDetailsProps>(
 const lessonExtrasResource = createPreloadedComponent<LessonExtrasProps>(
   () => import("../../lesson-extras.tsx"),
 );
+const standardDetailSectionsResource = createPreloadedComponent<StandardDetailSectionsProps>(
+  () => import("./standard-detail-sections.tsx"),
+);
 
 /* Entry detail subtrees only — loaded when opening a term, not for the list shell. */
 export const SpecialDetails = specialDetailsResource.Component;
 export const FlowDetails = flowDetailsResource.Component;
 export const LessonExtras = lessonExtrasResource.Component;
+export const StandardDetailSections = standardDetailSectionsResource.Component;
 
 export const detailChunkLoaders = {
   special: specialDetailsResource.preload,
   flow: flowDetailsResource.preload,
   lesson: lessonExtrasResource.preload,
+  standard: standardDetailSectionsResource.preload,
 };
 
 function entryDetailChunkLoader(entry: AppEntry | null | undefined) {
   if (entry?.detailTemplate === "flow") return detailChunkLoaders.flow;
   if (entry?.detailKind && entry.detailKind !== "component") return detailChunkLoaders.special;
-  return detailChunkLoaders.lesson;
+  return () => Promise.all([detailChunkLoaders.standard(), detailChunkLoaders.lesson()]);
 }
 
 /** Warm likely navigation resources without mutating React state. */
