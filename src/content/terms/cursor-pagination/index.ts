@@ -102,7 +102,7 @@ export default defineTerm({
       text: "Switch the feed API from `page/offset` to cursor pagination: sort by `(created_at, id)` descending, return `items`, `nextCursor`, and `hasMore`, and index the sort columns. Verify by fetching batch 1, inserting 2 new items at the top, and fetching batch 2 with `nextCursor` to confirm zero duplicates or skipped items.",
     },
   },
-  demo: '<div class="ai-card-visual bk-card-cursor"><div class="bk-cur-stream"><span>#107 新</span><span>#106</span><span>#105</span><b class="on">#104 游标</b><span>#103</span><span>#102</span></div><div class="bk-cur-meta"><code>after=104</code><em class="ok">接续 #103，不重复</em></div></div>',
+  demo: '<div class="ai-card-visual bk-card bk-card-cursor"><div class="bk-card-shell"><div class="bk-cur-head"><code>GET /feed?after=104</code><em class="ok">0 重复</em></div><div class="bk-cur-list"><div class="bk-cur-row is-new"><code>#107</code><span>刚插入顶部新动态</span><b>新插入</b></div><div class="bk-cur-row"><code>#105</code><span>第 1 页已浏览</span><span>已看</span></div><div class="bk-cur-row is-anchor"><code>#104</code><span>上页末尾锚点</span><b>游标</b></div><div class="bk-cur-row is-next"><code>#103</code><span>第 2 页续拉起点</span><b>无重复</b></div></div></div><small class="bk-card-foot">顶部插入新动态不挤动 #104，续拉 #103 无重复</small></div>',
   modules: [
     {
       type: "concept-visual",
@@ -160,7 +160,7 @@ export default defineTerm({
         text: "Offset pagination skips the first N rows and supports jumping to page 5, but new inserts shift positions and deep offsets grow slow. Cursor pagination resumes from a marker smoothly, without random page jumps.",
       },
     ],
-    demo: '<div class="ai-card-visual bk-card-cursor"><div class="bk-cur-stream"><span>#107 New</span><span>#106</span><span>#105</span><b class="on">#104 Cursor</b><span>#103</span><span>#102</span></div><div class="bk-cur-meta"><code>after=104</code><em class="ok">Resumes at #103, no dupes</em></div></div>',
+    demo: '<div class="ai-card-visual bk-card bk-card-cursor"><div class="bk-card-shell"><div class="bk-cur-head"><code>GET /feed?after=104</code><em class="ok">0 dupes</em></div><div class="bk-cur-list"><div class="bk-cur-row is-new"><code>#107</code><span>New post at top</span><b>New</b></div><div class="bk-cur-row"><code>#105</code><span>Seen on page 1</span><span>Seen</span></div><div class="bk-cur-row is-anchor"><code>#104</code><span>Page-1 end anchor</span><b>Cursor</b></div><div class="bk-cur-row is-next"><code>#103</code><span>Page-2 resume</span><b>Exact</b></div></div></div><small class="bk-card-foot">Top inserts never shift #104; resumes cleanly at #103</small></div>',
     modules: [
       {
         type: "concept-visual",

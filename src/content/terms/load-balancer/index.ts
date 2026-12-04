@@ -105,7 +105,7 @@ export default defineTerm({
       text: "Add a `/health` endpoint for the load balancer's health checks, and move user sessions and temporary upload state out of single-instance memory into a shared database or Redis. Then start two instances, stop one, and verify that traffic shifts to the healthy instance without signing users out.",
     },
   },
-  demo: '<div class="ai-card-visual bk-card-lb"><div class="bk-lb-entry"><span>api.example.com</span><i>→</i><b>负载均衡</b></div><div class="bk-lb-nodes"><span>实例 A · 正常</span><span class="fail">实例 B · 摘除</span><span class="ok">实例 C · 正常</span></div><small>自动绕过故障节点，共享会话防掉登录</small></div>',
+  demo: '<div class="ai-card-visual bk-card bk-card-lb"><div class="bk-card-shell"><div class="bk-lb-top"><code class="bk-lb-domain">api.example.com</code><i class="bk-arrow">→</i><b class="bk-lb-hub">LB 负载均衡</b></div><svg class="bk-lb-fan" viewBox="0 0 260 22" aria-hidden="true"><path d="M130 0 V9 H44 V22" class="bk-fan-ok"/><path d="M130 0 V22" class="bk-fan-fail"/><path d="M130 9 H216 V22" class="bk-fan-ok"/><circle cx="130" cy="13" r="4.5" class="bk-fan-xbg"/><path d="M128 11 L132 15 M132 11 L128 15" class="bk-fan-x"/></svg><div class="bk-lb-nodes"><div class="bk-lb-node is-ok"><b>实例 A</b><span>● 正常</span></div><div class="bk-lb-node is-fail"><b>实例 B</b><span>× 摘除</span></div><div class="bk-lb-node is-ok"><b>实例 C</b><span>● 正常</span></div></div><div class="bk-lb-redis"><b>共享 Session</b><span>Redis · 全节点防掉登录</span></div></div><small class="bk-card-foot">自动绕过故障节点，共享会话防掉登录</small></div>',
   modules: [
     {
       type: "concept-visual",
@@ -164,7 +164,7 @@ export default defineTerm({
         text: "A {c:cdn} caches static file copies at edge nodes close to users; a {c:load-balancer} forwards live dynamic requests across healthy backend instances.",
       },
     ],
-    demo: '<div class="ai-card-visual bk-card-lb"><div class="bk-lb-entry"><span>api.example.com</span><i>→</i><b>Load Balancer</b></div><div class="bk-lb-nodes"><span>Node A · OK</span><span class="fail">Node B · Out</span><span class="ok">Node C · OK</span></div><small>Skips unhealthy nodes; keep sessions in shared storage</small></div>',
+    demo: '<div class="ai-card-visual bk-card bk-card-lb"><div class="bk-card-shell"><div class="bk-lb-top"><code class="bk-lb-domain">api.example.com</code><i class="bk-arrow">→</i><b class="bk-lb-hub">Load Balancer</b></div><svg class="bk-lb-fan" viewBox="0 0 260 22" aria-hidden="true"><path d="M130 0 V9 H44 V22" class="bk-fan-ok"/><path d="M130 0 V22" class="bk-fan-fail"/><path d="M130 9 H216 V22" class="bk-fan-ok"/><circle cx="130" cy="13" r="4.5" class="bk-fan-xbg"/><path d="M128 11 L132 15 M132 11 L128 15" class="bk-fan-x"/></svg><div class="bk-lb-nodes"><div class="bk-lb-node is-ok"><b>Node A</b><span>● 200</span></div><div class="bk-lb-node is-fail"><b>Node B</b><span>× Out</span></div><div class="bk-lb-node is-ok"><b>Node C</b><span>● 200</span></div></div><div class="bk-lb-redis"><b>Shared Session</b><span>Redis · stays signed in</span></div></div><small class="bk-card-foot">Skips unhealthy nodes; keep sessions in shared storage</small></div>',
     modules: [
       {
         type: "concept-visual",

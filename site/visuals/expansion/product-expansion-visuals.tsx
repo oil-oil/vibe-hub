@@ -17,6 +17,8 @@ interface InterviewCase {
   readonly leadingQuestionEn: string;
   readonly leadingReplyZh: string;
   readonly leadingReplyEn: string;
+  readonly leadingSignalsZh: readonly string[];
+  readonly leadingSignalsEn: readonly string[];
   readonly leadingLearnedZh: string;
   readonly leadingLearnedEn: string;
   readonly leadingRiskZh: string;
@@ -25,6 +27,8 @@ interface InterviewCase {
   readonly factualQuestionEn: string;
   readonly factualReplyZh: string;
   readonly factualReplyEn: string;
+  readonly factualSignalsZh: readonly string[];
+  readonly factualSignalsEn: readonly string[];
   readonly factualLearnedZh: string;
   readonly factualLearnedEn: string;
   readonly factualActionZh: string;
@@ -40,6 +44,8 @@ const INTERVIEW_CASES: readonly InterviewCase[] = [
       "If I build a one-click portfolio website builder, would you use it after launch?",
     leadingReplyZh: "听起来挺方便的！做出来发我看看，我肯定会试一下。",
     leadingReplyEn: "Sounds super handy! Send me the link when it is live, I would definitely try.",
+    leadingSignalsZh: ["上线后你会用吗", "挺方便的", "肯定会试一下"],
+    leadingSignalsEn: ["would you use it after launch", "super handy", "definitely try"],
     leadingLearnedZh: "只拿到了对方出于礼貌的鼓励，不知道他现在是不是真的有困扰。",
     leadingLearnedEn:
       "Only a polite compliment—no proof that the problem actually slows them down today.",
@@ -51,6 +57,12 @@ const INTERVIEW_CASES: readonly InterviewCase[] = [
     factualReplyZh: "我把 12 张图拼成 PDF，结果文件太大发不出，又重新压缩了半小时。",
     factualReplyEn:
       "I merged 12 images into a PDF, hit the attachment size limit, and spent 30 minutes re-compressing it.",
+    factualSignalsZh: ["上个月你最后一次", "12 张图拼成 PDF", "重新压缩了半小时"],
+    factualSignalsEn: [
+      "The last time you sent work",
+      "merged 12 images into a PDF",
+      "30 minutes re-compressing",
+    ],
     factualLearnedZh: "明确看到了现有替代做法（拼 PDF）和真实耗时卡点（体积超限）。",
     factualLearnedEn:
       "Reveals the real current workaround (PDF) and the concrete blocker (file size limit).",
@@ -65,6 +77,8 @@ const INTERVIEW_CASES: readonly InterviewCase[] = [
       "Did you stop using our site because the interface felt plain or missed features?",
     leadingReplyZh: "界面还行呀，就是最近比较忙，之后有空再回来用。",
     leadingReplyEn: "The UI looked fine—I have just been busy lately, I will come back later.",
+    leadingSignalsZh: ["是不是界面不够好看", "最近比较忙", "有空再回来用"],
+    leadingSignalsEn: ["felt plain or missed features", "just been busy lately", "come back later"],
     leadingLearnedZh: "封闭式猜测让对方顺口找个借口敷衍，真正阻碍没有浮出水面。",
     leadingLearnedEn:
       "Closed guesses invite a polite excuse ('too busy') while hiding the real blocker.",
@@ -76,6 +90,8 @@ const INTERVIEW_CASES: readonly InterviewCase[] = [
     factualReplyZh: "想导入微信里的发票截图，但只支持 PDF，我最后又改回 Excel 手敲了。",
     factualReplyEn:
       "I wanted to import invoice screenshots, but it only took PDFs, so I went back to Excel.",
+    factualSignalsZh: ["注册当天本来想完成哪件事", "只支持 PDF", "改回 Excel 手敲"],
+    factualSignalsEn: ["the day you signed up", "only took PDFs", "went back to Excel"],
     factualLearnedZh: "定位了精准断点：用户手头是图片格式，却被上传格式限制挡在门外。",
     factualLearnedEn: "Pinpoints the exact drop-off: users have image screenshots, not PDF files.",
     factualActionZh: "先补图片上传支持，再观察同类新用户能否走通首日任务。",
@@ -89,6 +105,8 @@ const INTERVIEW_CASES: readonly InterviewCase[] = [
     leadingQuestionEn: "If this tool costs $5 a month, would you pay for it?",
     leadingReplyZh: "不贵呀，如果能省时间我应该愿意付。",
     leadingReplyEn: "That is reasonable—if it saves time I would probably pay.",
+    leadingSignalsZh: ["你愿意买单吗", "应该愿意付"],
+    leadingSignalsEn: ["would you pay for it", "probably pay"],
     leadingLearnedZh: "口头假设没有真实支出成本，“应该愿意”几乎不能预测实际付费。",
     leadingLearnedEn:
       "Hypothetical pricing has zero cost; 'probably' rarely predicts real spending.",
@@ -100,6 +118,11 @@ const INTERVIEW_CASES: readonly InterviewCase[] = [
     factualReplyZh: "买过一年 168 元的网盘会员传大图，其他都是凑合用免费工具。",
     factualReplyEn:
       "I paid $25/year for cloud storage to send large files; everything else I keep free.",
+    factualSignalsZh: ["过去一年花过钱买过什么", "一年 168 元的网盘会员"],
+    factualSignalsEn: [
+      "paid for any tool or service in the past year",
+      "paid $25/year for cloud storage",
+    ],
     factualLearnedZh: "看到了真实预算参照系和用户愿意掏钱的具体痛点边界。",
     factualLearnedEn:
       "Shows an actual past budget anchor and the exact pain point they pay to remove.",
@@ -108,103 +131,153 @@ const INTERVIEW_CASES: readonly InterviewCase[] = [
   },
 ];
 
+function renderSignalText(
+  text: string,
+  signals: readonly string[],
+  enabled: boolean,
+  markClass: string | undefined,
+) {
+  if (!enabled || !signals.length) return text;
+  const escaped = signals
+    .filter(Boolean)
+    .map((phrase) => phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (!escaped.length) return text;
+  const pattern = new RegExp(`(${escaped.join("|")})`, "g");
+  return text.split(pattern).map((part, idx) =>
+    signals.includes(part) ? (
+      <mark key={`${part}-${idx}`} className={markClass}>
+        {part}
+      </mark>
+    ) : (
+      part
+    ),
+  );
+}
+
 export function UserInterviewVisual() {
   const locale = useContext(VisualLocaleContext);
   const { index: topicIndex, select: selectTopic } = useManualSteps(INTERVIEW_CASES.length);
-  const [factual, setFactual] = useState(true);
+  const [highlightSignals, setHighlightSignals] = useState(true);
   const current = INTERVIEW_CASES[topicIndex] ?? INTERVIEW_CASES[0]!;
+  const isEn = locale === "en";
+
+  const leadingQ = productText(locale, current.leadingQuestionZh, current.leadingQuestionEn);
+  const leadingR = productText(locale, current.leadingReplyZh, current.leadingReplyEn);
+  const factualQ = productText(locale, current.factualQuestionZh, current.factualQuestionEn);
+  const factualR = productText(locale, current.factualReplyZh, current.factualReplyEn);
+  const leadingSignals = isEn ? current.leadingSignalsEn : current.leadingSignalsZh;
+  const factualSignals = isEn ? current.factualSignalsEn : current.factualSignalsZh;
 
   return (
     <VisualStage
       label={productText(
         locale,
-        "用户访谈提问方式与证据质量对照图解",
-        "User interview questioning style and evidence quality diagram",
+        "用户访谈提问方式与证据质量双栏对照图解",
+        "Side-by-side user interview questioning style and evidence comparison",
       )}
       className={`product-concept-scene ${styles.stage}`}
       onPrevious={() => selectTopic(topicIndex - 1)}
       onNext={() => selectTopic(topicIndex + 1)}
     >
-      <VisualChoices
-        items={INTERVIEW_CASES.map((item) => productText(locale, item.topicZh, item.topicEn))}
-        index={topicIndex}
-        onSelect={selectTopic}
-        label={productText(locale, "选择访谈场景", "Choose interview scenario")}
-      />
+      <div className={styles.interviewTopBar}>
+        <VisualChoices
+          items={INTERVIEW_CASES.map((item) => productText(locale, item.topicZh, item.topicEn))}
+          index={topicIndex}
+          onSelect={selectTopic}
+          label={productText(locale, "选择访谈场景", "Choose interview scenario")}
+        />
+        <button
+          type="button"
+          className={`${styles.subButton} ${highlightSignals ? styles.subButtonActive : ""}`}
+          aria-pressed={highlightSignals}
+          onClick={() => setHighlightSignals((prev) => !prev)}
+        >
+          {highlightSignals
+            ? productText(locale, "✓ 已标出关键信号词", "✓ Signal words highlighted")
+            : productText(locale, "标出关键信号词", "Highlight signal words")}
+        </button>
+      </div>
 
-      <SceneControls
-        items={[
-          productText(locale, "诱导式提问（问未来意愿）", "Leading (future intent)"),
-          productText(locale, "事实式追问（问上次经历）", "Factual (past behavior)"),
-        ]}
-        value={factual ? 1 : 0}
-        onChange={(next) => setFactual(next === 1)}
-        label={productText(locale, "切换提问方式", "Switch questioning style")}
-      />
-
-      <div className={styles.workbench}>
-        <header className={styles.workbenchHeader}>
-          <span className={styles.headerMeta}>
-            {productText(
-              locale,
-              `访谈记录（示例） · ${current.topicZh}`,
-              `Interview note (example) · ${current.topicEn}`,
-            )}
-          </span>
-          <span
-            className={`${styles.statusBadge} ${factual ? styles.statusGood : styles.statusBad}`}
-          >
-            {factual
-              ? productText(locale, "拿到具体行为证据", "Concrete behavior evidence")
-              : productText(locale, "容易拿到礼貌假好评", "High false-positive risk")}
-          </span>
-        </header>
-
-        <div className={styles.transcript}>
-          <div className={styles.turn}>
-            <span className={styles.turnLabel}>
-              {productText(locale, "你的提问", "Your question")}
+      <div className={styles.interviewCompareGrid}>
+        <div className={`${styles.interviewCol} ${styles.interviewColBad}`}>
+          <header className={styles.interviewColHead}>
+            <strong>
+              {productText(locale, "诱导式提问（问未来意愿）", "Leading (future intent)")}
+            </strong>
+            <span className={`${styles.statusBadge} ${styles.statusBad}`}>
+              {productText(locale, "假好评风险", "False-positive risk")}
             </span>
-            <p className={styles.turnText}>
-              {factual
-                ? productText(locale, current.factualQuestionZh, current.factualQuestionEn)
-                : productText(locale, current.leadingQuestionZh, current.leadingQuestionEn)}
-            </p>
+          </header>
+
+          <div className={styles.interviewTurns}>
+            <div className={styles.turn}>
+              <span className={styles.turnLabel}>{productText(locale, "提问", "Question")}</span>
+              <p className={styles.turnText}>
+                {renderSignalText(leadingQ, leadingSignals, highlightSignals, styles.signalBad)}
+              </p>
+            </div>
+            <div className={styles.turn}>
+              <span className={styles.turnLabel}>{productText(locale, "对方回答", "Reply")}</span>
+              <p className={styles.turnText}>
+                {renderSignalText(leadingR, leadingSignals, highlightSignals, styles.signalBad)}
+              </p>
+            </div>
           </div>
-          <div className={styles.turn}>
-            <span className={styles.turnLabel}>
-              {productText(locale, "受访者回答", "Interviewee reply")}
-            </span>
-            <p className={styles.turnText}>
-              {factual
-                ? productText(locale, current.factualReplyZh, current.factualReplyEn)
-                : productText(locale, current.leadingReplyZh, current.leadingReplyEn)}
-            </p>
+
+          <div className={styles.interviewSummary}>
+            <div>
+              <span className={styles.turnLabel}>
+                {productText(locale, "实际拿到", "What you got")}
+              </span>
+              <p>{productText(locale, current.leadingLearnedZh, current.leadingLearnedEn)}</p>
+            </div>
+            <div>
+              <span className={styles.turnLabel}>
+                {productText(locale, "决策风险", "Decision risk")}
+              </span>
+              <p>{productText(locale, current.leadingRiskZh, current.leadingRiskEn)}</p>
+            </div>
           </div>
         </div>
 
-        <div className={styles.verdictGrid}>
-          <div className={styles.verdictCell}>
-            <span className={styles.turnLabel}>
-              {productText(locale, "实际获得了什么", "What you learned")}
+        <div className={`${styles.interviewCol} ${styles.interviewColGood}`}>
+          <header className={styles.interviewColHead}>
+            <strong>
+              {productText(locale, "事实式追问（问上次经历）", "Factual (past behavior)")}
+            </strong>
+            <span className={`${styles.statusBadge} ${styles.statusGood}`}>
+              {productText(locale, "行为证据", "Concrete evidence")}
             </span>
-            <p>
-              {factual
-                ? productText(locale, current.factualLearnedZh, current.factualLearnedEn)
-                : productText(locale, current.leadingLearnedZh, current.leadingLearnedEn)}
-            </p>
+          </header>
+
+          <div className={styles.interviewTurns}>
+            <div className={styles.turn}>
+              <span className={styles.turnLabel}>{productText(locale, "提问", "Question")}</span>
+              <p className={styles.turnText}>
+                {renderSignalText(factualQ, factualSignals, highlightSignals, styles.signalGood)}
+              </p>
+            </div>
+            <div className={styles.turn}>
+              <span className={styles.turnLabel}>{productText(locale, "对方回答", "Reply")}</span>
+              <p className={styles.turnText}>
+                {renderSignalText(factualR, factualSignals, highlightSignals, styles.signalGood)}
+              </p>
+            </div>
           </div>
-          <div className={styles.verdictCell}>
-            <span className={styles.turnLabel}>
-              {factual
-                ? productText(locale, "下一步动作", "Next product step")
-                : productText(locale, "决策风险", "Decision risk")}
-            </span>
-            <p>
-              {factual
-                ? productText(locale, current.factualActionZh, current.factualActionEn)
-                : productText(locale, current.leadingRiskZh, current.leadingRiskEn)}
-            </p>
+
+          <div className={styles.interviewSummary}>
+            <div>
+              <span className={styles.turnLabel}>
+                {productText(locale, "实际拿到", "What you got")}
+              </span>
+              <p>{productText(locale, current.factualLearnedZh, current.factualLearnedEn)}</p>
+            </div>
+            <div>
+              <span className={styles.turnLabel}>
+                {productText(locale, "下一步动作", "Next product step")}
+              </span>
+              <p>{productText(locale, current.factualActionZh, current.factualActionEn)}</p>
+            </div>
           </div>
         </div>
       </div>
@@ -214,7 +287,8 @@ export function UserInterviewVisual() {
 
 export function OnboardingVisual() {
   const locale = useContext(VisualLocaleContext);
-  const { index: mode, select: selectMode } = useManualSteps(3);
+  const [mode, setMode] = useState(2);
+  const selectMode = (next: number) => setMode(Math.max(0, Math.min(2, next)));
   const [editedTitle, setEditedTitle] = useState(false);
   const [sharedLink, setSharedLink] = useState(false);
   const [skipped, setSkipped] = useState(false);
@@ -401,11 +475,18 @@ export function OnboardingVisual() {
                 )}
 
                 <div className={styles.sampleDoc}>
-                  <strong>
-                    {editedTitle
-                      ? productText(locale, "周五发版清单", "Friday launch list")
-                      : productText(locale, "示例：上线检查清单", "Sample: Launch checklist")}
-                  </strong>
+                  <div className={styles.sampleDocHead}>
+                    <strong>
+                      {editedTitle
+                        ? productText(locale, "周五发版清单", "Friday launch list")
+                        : productText(locale, "示例：上线检查清单", "Sample: Launch checklist")}
+                    </strong>
+                    <span className={styles.sampleDocTag}>
+                      {editedTitle
+                        ? productText(locale, "已自定义", "Customized")
+                        : productText(locale, "可编辑示例", "Editable sample")}
+                    </span>
+                  </div>
                   <p>
                     {productText(
                       locale,
@@ -413,6 +494,24 @@ export function OnboardingVisual() {
                       "A pre-filled editable item lets users reach a real result without reading every control.",
                     )}
                   </p>
+                  <div className={styles.sampleTasks}>
+                    <span className={editedTitle ? styles.sampleTaskDone : styles.sampleTask}>
+                      {editedTitle ? "✓ " : "○ "}
+                      {productText(
+                        locale,
+                        "确认发版标题与时间窗口",
+                        "Confirm launch title & window",
+                      )}
+                    </span>
+                    <span className={sharedLink ? styles.sampleTaskDone : styles.sampleTask}>
+                      {sharedLink ? "✓ " : "○ "}
+                      {productText(
+                        locale,
+                        "把预览链接发给同事核对",
+                        "Share preview link with team",
+                      )}
+                    </span>
+                  </div>
                   {sharedLink && (
                     <span className={styles.previewPill}>
                       {productText(

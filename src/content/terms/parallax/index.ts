@@ -106,7 +106,7 @@ export default defineTerm({
     },
   },
   detailKind: "foundation-concept",
-  demo: '<div class="mex-card mex-parallax"><div class="mex-px-stage"><span class="mex-px-bg">0.4x 远景</span><span class="mex-px-fg">1.0x 前景</span></div><div class="mex-card-note">图层滚速不同营造前后景深</div></div>',
+  demo: '<div class="mex-card mex-parallax"><div class="mex-px-frame"><div class="mex-px-sky" aria-hidden="true"><span class="mex-px-sun"></span><svg class="mex-px-clouds" viewBox="0 0 280 50" preserveAspectRatio="none"><path d="M24 28h28a7 7 0 0 0-2-13.7A10 10 0 0 0 31 12a8 8 0 0 0-7 16zm168-6h26a6 6 0 0 0-1.5-11.8A9 9 0 0 0 201 9a7 7 0 0 0-9 13z" fill="rgba(255,255,255,0.68)"/></svg></div><svg class="mex-px-far-svg" viewBox="0 0 280 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V44L46 18L94 42L148 12L204 38L250 20L280 34V80Z" fill="#5b7fb3" opacity="0.78"/><path d="M148 12L166 26L154 24L148 12ZM46 18L59 29L49 27L46 18Z" fill="#ffffff" opacity="0.58"/></svg><svg class="mex-px-mid-svg" viewBox="0 0 280 68" preserveAspectRatio="none" aria-hidden="true"><path d="M0 68V42L32 26L68 44L114 24L162 46L216 22L280 40V68Z" fill="#235c5c"/><path d="M24 44l5-14 5 14zm14 4l4-12 4 12zm156-2l6-17 6 17zm16 2l5-15 5 15zm22-4l5-14 5 14z" fill="#174447"/></svg><span class="mex-px-tag-far">0.35× 远山</span><div class="mex-px-card"><b>山野徒步指南</b><span>1.0× 前景</span></div></div></div>',
   modules: [
     {
       type: "concept-visual",
@@ -182,7 +182,7 @@ export default defineTerm({
     tagline:
       "Moving background and foreground layers at different speeds during scrolling to create a sense of depth.",
     desc: "In a brand hero or story-driven showcase, scrolling distant artwork at 0.4x while foreground copy moves at 1.0x adds spatial depth. Restrict parallax to decorative visuals—never behind dense text or forms—avoid `background-attachment: fixed` jank on mobile, and turn it off completely under reduced motion.",
-    demo: '<div class="mex-card mex-parallax"><div class="mex-px-stage"><span class="mex-px-bg">0.4x Back</span><span class="mex-px-fg">1.0x Front</span></div><div class="mex-card-note">Layer speed gap creates depth</div></div>',
+    demo: '<div class="mex-card mex-parallax"><div class="mex-px-frame"><div class="mex-px-sky" aria-hidden="true"><span class="mex-px-sun"></span><svg class="mex-px-clouds" viewBox="0 0 280 50" preserveAspectRatio="none"><path d="M24 28h28a7 7 0 0 0-2-13.7A10 10 0 0 0 31 12a8 8 0 0 0-7 16zm168-6h26a6 6 0 0 0-1.5-11.8A9 9 0 0 0 201 9a7 7 0 0 0-9 13z" fill="rgba(255,255,255,0.68)"/></svg></div><svg class="mex-px-far-svg" viewBox="0 0 280 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V44L46 18L94 42L148 12L204 38L250 20L280 34V80Z" fill="#5b7fb3" opacity="0.78"/><path d="M148 12L166 26L154 24L148 12ZM46 18L59 29L49 27L46 18Z" fill="#ffffff" opacity="0.58"/></svg><svg class="mex-px-mid-svg" viewBox="0 0 280 68" preserveAspectRatio="none" aria-hidden="true"><path d="M0 68V42L32 26L68 44L114 24L162 46L216 22L280 40V68Z" fill="#235c5c"/><path d="M24 44l5-14 5 14zm14 4l4-12 4 12zm156-2l6-17 6 17zm16 2l5-15 5 15zm22-4l5-14 5 14z" fill="#174447"/></svg><span class="mex-px-tag-far">0.35x Far</span><div class="mex-px-card"><b>Trail Guide</b><span>1.0x Front</span></div></div></div>',
     learning: {
       assumes:
         "You have seen marketing sites where background artwork scrolls slower than foreground headlines.",

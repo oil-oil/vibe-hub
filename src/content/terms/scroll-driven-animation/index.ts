@@ -107,7 +107,7 @@ export default defineTerm({
     },
   },
   detailKind: "foundation-concept",
-  demo: '<div class="mex-card mex-scroll"><div class="mex-scroll-bar"><i class="mex-scroll-fill"></i></div><div class="mex-scroll-lines"><span></span><span></span></div><div class="mex-card-note">进度绑死滚动条 · 回滚即倒放</div></div>',
+  demo: '<div class="mex-card mex-scroll"><div class="mex-browser"><div class="mex-browser-bar"><span class="mex-browser-dots"><i></i><i></i><i></i></span><span class="mex-browser-url">article / release-notes</span><span class="mex-browser-pct">scroll()</span></div><div class="mex-scroll-track"><i class="mex-c-scroll-fill"></i></div><div class="mex-browser-body"><div class="mex-browser-content"><div class="mex-c-scroll-hero"><span class="mex-scroll-thumb"></span><div class="mex-scroll-meta"><b>2026 发布手记</b><i></i></div></div><div class="mex-c-scroll-para"><i style="width:94%"></i><i style="width:78%"></i><i style="width:62%"></i></div></div><div class="mex-scrollbar"><i class="mex-scrollbar-thumb"></i></div></div></div></div>',
   modules: [
     {
       type: "concept-visual",
@@ -172,7 +172,7 @@ export default defineTerm({
     tagline:
       "An animation whose playback progress is tied directly to scroll position instead of elapsed time—pausing when you stop and reversing when you scroll back.",
     desc: "Article reading progress bars and hero visuals that scale smoothly as you scroll down a product page are classic scroll-driven animations (using CSS `animation-timeline: scroll()` or `view()`). Unlike scroll-triggered animations that play to completion on a timer once visible, scroll-driven motion tracks scroll position 1:1. Always keep core text readable at every scroll offset, provide graceful fallback, and honor reduced motion.",
-    demo: '<div class="mex-card mex-scroll"><div class="mex-scroll-bar"><i class="mex-scroll-fill"></i></div><div class="mex-scroll-lines"><span></span><span></span></div><div class="mex-card-note">Tied to scroll · Reverses on scroll up</div></div>',
+    demo: '<div class="mex-card mex-scroll"><div class="mex-browser"><div class="mex-browser-bar"><span class="mex-browser-dots"><i></i><i></i><i></i></span><span class="mex-browser-url">article / release-notes</span><span class="mex-browser-pct">scroll()</span></div><div class="mex-scroll-track"><i class="mex-c-scroll-fill"></i></div><div class="mex-browser-body"><div class="mex-browser-content"><div class="mex-c-scroll-hero"><span class="mex-scroll-thumb"></span><div class="mex-scroll-meta"><b>2026 Release Notes</b><i></i></div></div><div class="mex-c-scroll-para"><i style="width:94%"></i><i style="width:78%"></i><i style="width:62%"></i></div></div><div class="mex-scrollbar"><i class="mex-scrollbar-thumb"></i></div></div></div></div>',
     learning: {
       assumes:
         "You have scrolled long articles with a progress bar or product pages whose visuals respond to scrolling.",

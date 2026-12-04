@@ -107,7 +107,7 @@ export default defineTerm({
       text: "Add input and output guardrails around the support chat endpoint: redact phone and ID numbers before calling the model, and check responses with deterministic rules for secret prefixes or unverified refund promises. When triggered, return a safe fallback reply and log the reason. Verify with normal, PII-input, and over-promising-output test cases.",
     },
   },
-  demo: '\n  <div class="ai-card-visual ai-card-guardrail">\n    <div class="aic-gr-lane"><span>输入护栏</span><i>→</i><b>模型</b><i>→</i><span>输出护栏</span></div>\n    <div class="aic-gr-result"><small>命中越界承诺</small><strong class="fail">拦截原回复 · 返回兜底文案</strong></div>\n    <div class="aic-foot">把业务红线设在模型外面，不只靠提示词</div>\n  </div>',
+  demo: '\n  <div class="ai-card-visual ai-card-guardrail">\n    <div class="aic-gr-lane"><span class="gate-in"><small>输入护栏</small><em>脱敏</em></span><i>→</i><b>模型</b><i>→</i><span class="gate-out"><small>输出护栏</small><em>拦截</em></span></div>\n    <div class="aic-gr-result"><small>命中越权退款承诺</small><strong class="fail">拦截原回复 · 切换兜底文案</strong></div>\n    <div class="aic-foot">把业务红线设在模型外面，不只靠提示词</div>\n  </div>',
   modules: [
     {
       type: "concept-visual",
@@ -167,7 +167,7 @@ export default defineTerm({
         text: "{c:human-in-the-loop} pauses at critical moments for a person to decide; {c:guardrail} automatically blocks, redacts, or reroutes using rules or classifiers, and both often work together.",
       },
     ],
-    demo: '\n  <div class="ai-card-visual ai-card-guardrail">\n    <div class="aic-gr-lane"><span>Input check</span><i>→</i><b>Model</b><i>→</i><span>Output check</span></div>\n    <div class="aic-gr-result"><small>Policy violation caught</small><strong class="fail">Block reply · Send fallback</strong></div>\n    <div class="aic-foot">Enforce hard limits outside the model</div>\n  </div>',
+    demo: '\n  <div class="ai-card-visual ai-card-guardrail">\n    <div class="aic-gr-lane"><span class="gate-in"><small>Input gate</small><em>Redact</em></span><i>→</i><b>Model</b><i>→</i><span class="gate-out"><small>Output gate</small><em>Block</em></span></div>\n    <div class="aic-gr-result"><small>Unapproved refund caught</small><strong class="fail">Block draft · Send fallback</strong></div>\n    <div class="aic-foot">Enforce hard limits outside the model</div>\n  </div>',
     modules: [
       {
         type: "concept-visual",

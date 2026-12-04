@@ -8,7 +8,8 @@ import type {
 import { entryPath } from "../../routes";
 import { styleIconify } from "../../style-icons.ts";
 import { CheckIcon, CloseIcon, ConceptPractice, PromptSection } from "./detail-ui.tsx";
-import { richText, usageItems } from "./detail-render-helpers.ts";
+import { richText } from "./detail-render-helpers.ts";
+import { usageItems } from "./detail-usage-items.ts";
 
 interface StandardDetailSectionsProps {
   readonly catalogEntries: readonly AppEntry[];
@@ -306,3 +307,5 @@ export function StandardDetailSections({
     </>
   );
 }
+
+export default StandardDetailSections;

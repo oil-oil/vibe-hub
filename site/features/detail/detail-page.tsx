@@ -13,9 +13,13 @@ import { ResponsiveDetailDemo } from "../catalog/catalog-ui.tsx";
 import { FavoriteButton } from "../favorites/favorite-button.tsx";
 import { AgentPromptCard } from "./agent-prompt-card.tsx";
 import { CheckIcon, CopyIcon, isConceptEntry, isFlowEntry, ArrowLeftIcon } from "./detail-ui.tsx";
-import { FlowDetails, LessonExtras, SpecialDetails } from "./detail-resources.tsx";
+import {
+  FlowDetails,
+  LessonExtras,
+  SpecialDetails,
+  StandardDetailSections,
+} from "./detail-resources.tsx";
 import { renderDemo, richText } from "./detail-render-helpers.ts";
-import { StandardDetailSections } from "./standard-detail-sections.tsx";
 import { TermComparisonSection } from "./term-comparison-section.tsx";
 
 const OilUiProRecommendation = lazy(() =>
@@ -296,7 +300,7 @@ export const DetailPage = memo(function DetailPage({
             />
           </Suspense>
         ) : (
-          <>
+          <Suspense fallback={null}>
             <StandardDetailSections
               catalogEntries={catalogEntries}
               current={current}
@@ -311,16 +315,14 @@ export const DetailPage = memo(function DetailPage({
               translateItem={translateItem}
               useBrowserSceneFrame={useBrowserSceneFrame}
             />
-            <Suspense fallback={null}>
-              <LessonExtras
-                key={`${current.id}-${locale}`}
-                entry={current as ResolvedCatalogEntry}
-                isEn={isEn}
-                showPractice={showLessonPractice}
-                showAgentPrompt={false}
-              />
-            </Suspense>
-          </>
+            <LessonExtras
+              key={`${current.id}-${locale}`}
+              entry={current as ResolvedCatalogEntry}
+              isEn={isEn}
+              showPractice={showLessonPractice}
+              showAgentPrompt={false}
+            />
+          </Suspense>
         )}
 
         {comparison && (

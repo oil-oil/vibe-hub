@@ -181,68 +181,143 @@ export function FocusTrapVisual() {
   );
 }
 
-/* ---- 6. 乐观更新：先即时响应，失败自动回滚 ---- */
+/* ---- 6. 乐观更新：先即时响应，失败自动回滚（3 条可独立勾选/收藏的微内容卡片） ---- */
 
 type ReqPhase = "idle" | "pending" | "committed" | "rolled-back";
+
+interface OptItemState {
+  readonly id: string;
+  readonly titleZh: string;
+  readonly titleEn: string;
+  readonly tagZh: string;
+  readonly tagEn: string;
+  readonly starred: boolean;
+  readonly count: number;
+  readonly phase: ReqPhase;
+}
+
+const INITIAL_OPT_ITEMS: readonly OptItemState[] = [
+  {
+    id: "motion",
+    titleZh: "前端动效检查清单",
+    titleEn: "Frontend Motion Checklist",
+    tagZh: "体验",
+    tagEn: "UX",
+    starred: false,
+    count: 128,
+    phase: "idle",
+  },
+  {
+    id: "safe-area",
+    titleZh: "全面屏安全区验收表",
+    titleEn: "Mobile Safe-Area Audit",
+    tagZh: "布局",
+    tagEn: "Layout",
+    starred: true,
+    count: 64,
+    phase: "idle",
+  },
+  {
+    id: "form-error",
+    titleZh: "表单校验提示文案规范",
+    titleEn: "Form Error Copy Specs",
+    tagZh: "交互",
+    tagEn: "Forms",
+    starred: false,
+    count: 92,
+    phase: "idle",
+  },
+];
 
 export function OptimisticUiVisual() {
   const locale = useFeLocale();
   const [strategy, setStrategy] = useState<"wait" | "optimistic">("optimistic");
   const [networkOk, setNetworkOk] = useState(true);
-  const [starred, setStarred] = useState(false);
-  const [count, setCount] = useState(128);
-  const [phase, setPhase] = useState<ReqPhase>("idle");
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [items, setItems] = useState<readonly OptItemState[]>(INITIAL_OPT_ITEMS);
+  const [lastPhase, setLastPhase] = useState<ReqPhase>("idle");
+  const [lastTargetId, setLastTargetId] = useState<string | null>(null);
+  const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
 
   useEffect(() => {
+    const timers = timersRef.current;
     return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
+      timers.forEach((timer) => clearTimeout(timer));
+      timers.clear();
     };
   }, []);
 
-  function resetDemo(nextStrategy?: "wait" | "optimistic", nextNet?: boolean) {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    if (nextStrategy) setStrategy(nextStrategy);
-    if (typeof nextNet === "boolean") setNetworkOk(nextNet);
-    setStarred(false);
-    setCount(128);
-    setPhase("idle");
+  function clearAllTimers() {
+    timersRef.current.forEach((timer) => clearTimeout(timer));
+    timersRef.current.clear();
   }
 
-  function handleToggleStar() {
-    if (phase === "pending") return;
-    if (timerRef.current) clearTimeout(timerRef.current);
+  function resetDemo(nextStrategy?: "wait" | "optimistic", nextNet?: boolean) {
+    clearAllTimers();
+    if (nextStrategy) setStrategy(nextStrategy);
+    if (typeof nextNet === "boolean") setNetworkOk(nextNet);
+    setItems(INITIAL_OPT_ITEMS);
+    setLastPhase("idle");
+    setLastTargetId(null);
+  }
 
-    const prevStarred = starred;
-    const prevCount = count;
+  function handleToggleItem(id: string) {
+    const target = items.find((item) => item.id === id);
+    if (!target || target.phase === "pending") return;
+
+    const prevStarred = target.starred;
+    const prevCount = target.count;
     const nextStarred = !prevStarred;
     const nextCount = prevCount + (nextStarred ? 1 : -1);
 
-    setPhase("pending");
-    if (strategy === "optimistic") {
-      setStarred(nextStarred);
-      setCount(nextCount);
-    }
+    setLastTargetId(id);
+    setLastPhase("pending");
+    setItems((prev) =>
+      prev.map((item) => {
+        if (item.id !== id) return item;
+        return {
+          ...item,
+          phase: "pending",
+          starred: strategy === "optimistic" ? nextStarred : prevStarred,
+          count: strategy === "optimistic" ? nextCount : prevCount,
+        };
+      }),
+    );
 
-    timerRef.current = setTimeout(() => {
+    const timer = setTimeout(() => {
+      timersRef.current.delete(id);
       if (networkOk) {
-        setStarred(nextStarred);
-        setCount(nextCount);
-        setPhase("committed");
+        setItems((prev) =>
+          prev.map((item) =>
+            item.id === id
+              ? { ...item, starred: nextStarred, count: nextCount, phase: "committed" }
+              : item,
+          ),
+        );
+        setLastPhase("committed");
       } else {
-        setStarred(prevStarred);
-        setCount(prevCount);
-        setPhase("rolled-back");
+        setItems((prev) =>
+          prev.map((item) =>
+            item.id === id
+              ? { ...item, starred: prevStarred, count: prevCount, phase: "rolled-back" }
+              : item,
+          ),
+        );
+        setLastPhase("rolled-back");
       }
     }, 520);
+
+    timersRef.current.set(id, timer);
   }
+
+  const lastItem = lastTargetId ? items.find((item) => item.id === lastTargetId) : null;
+  const lastTitle = lastItem ? t(locale, lastItem.titleZh, lastItem.titleEn) : "";
 
   return (
     <VisualStage
       label={t(
         locale,
-        "点击收藏按钮，体验保守等待与乐观更新在网络正常和失败时的界面表现",
-        "Click the Star button to compare wait-for-server vs optimistic UI when the network succeeds or fails",
+        "点击任意条目收藏按钮，体验保守等待与乐观更新在网络正常和失败时的界面表现",
+        "Click any item's Star button to compare wait-for-server vs optimistic UI when the network succeeds or fails",
       )}
       className="wf-stage fe-stage"
     >
@@ -268,42 +343,67 @@ export function OptimisticUiVisual() {
       </div>
 
       <div className="fe-split-grid">
-        <div className="fe-opt-card">
-          <div className="fe-opt-item">
-            <div>
-              <strong>{t(locale, "前端动效检查清单", "Frontend Motion Checklist")}</strong>
-              <span>
-                {t(locale, "点击右侧按钮实测响应速度", "Click the button to test responsiveness")}
-              </span>
-            </div>
-            <button
-              type="button"
-              className={`fe-opt-star${starred ? " is-starred" : ""}${phase === "pending" ? " is-pending" : ""}`}
-              onClick={handleToggleStar}
-              disabled={phase === "pending"}
-            >
-              <span>{starred ? "★" : "☆"}</span>
-              <span>
-                {phase === "pending" && strategy === "wait"
-                  ? t(locale, "请求中…", "Saving…")
-                  : starred
-                    ? t(locale, `已收藏 ${count}`, `Starred ${count}`)
-                    : t(locale, `收藏 ${count}`, `Star ${count}`)}
-              </span>
-            </button>
+        <div className="fe-opt-feed">
+          <div className="fe-opt-feed-head">
+            <strong>{t(locale, "常用验收清单", "QA Checklists")}</strong>
+            <span>{t(locale, "点击任意一条收藏", "Click any item to star")}</span>
           </div>
-          {phase === "rolled-back" && (
+          <div className="fe-opt-list">
+            {items.map((item) => {
+              const title = t(locale, item.titleZh, item.titleEn);
+              const tag = t(locale, item.tagZh, item.tagEn);
+              return (
+                <div
+                  key={item.id}
+                  className={`fe-opt-row${item.phase === "rolled-back" ? " is-error" : ""}`}
+                >
+                  <div className="fe-opt-row-info">
+                    <div className="fe-opt-row-title">
+                      <span className="fe-opt-tag">{tag}</span>
+                      <strong>{title}</strong>
+                    </div>
+                    <span className="fe-opt-row-sub">
+                      {item.phase === "pending"
+                        ? strategy === "optimistic"
+                          ? t(locale, "界面已即时切换 · 后台同步中…", "Updated locally · Syncing…")
+                          : t(locale, "等待接口返回中…", "Waiting for server…")
+                        : item.phase === "committed"
+                          ? t(locale, "服务端已确认保存", "Saved on server")
+                          : item.phase === "rolled-back"
+                            ? t(locale, "请求失败，已撤回原状态", "Failed — rolled back")
+                            : t(locale, "点击右侧按钮实测手感", "Click button to test")}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    className={`fe-opt-star${item.starred ? " is-starred" : ""}${item.phase === "pending" ? " is-pending" : ""}`}
+                    onClick={() => handleToggleItem(item.id)}
+                    disabled={item.phase === "pending"}
+                    aria-pressed={item.starred}
+                  >
+                    <span>{item.starred ? "★" : "☆"}</span>
+                    <span>
+                      {item.phase === "pending" && strategy === "wait"
+                        ? t(locale, "请求中…", "Saving…")
+                        : item.count}
+                    </span>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+          {lastPhase === "rolled-back" && (
             <div className="fe-opt-toast" role="status">
               {strategy === "optimistic"
                 ? t(
                     locale,
-                    "保存失败（500），已自动回滚到原状态",
-                    "Save failed (500). State rolled back.",
+                    `保存失败（500）：「${lastTitle}」已自动回滚到原状态`,
+                    `Save failed (500): "${lastTitle}" rolled back to its prior state.`,
                   )
                 : t(
                     locale,
-                    "保存失败（500），收藏状态未改变",
-                    "Save failed (500). State stayed unchanged.",
+                    `保存失败（500）：「${lastTitle}」状态未改变`,
+                    `Save failed (500): "${lastTitle}" stayed unchanged.`,
                   )}
             </div>
           )}
@@ -317,18 +417,20 @@ export function OptimisticUiVisual() {
             </strong>
           </div>
           <div className="fe-metric-row">
-            <span>{t(locale, "当前请求阶段", "Request phase")}</span>
+            <span>{t(locale, "最近一次请求阶段", "Latest request phase")}</span>
             <strong
-              className={phase === "rolled-back" ? "fe-bad" : phase === "committed" ? "fe-ok" : ""}
+              className={
+                lastPhase === "rolled-back" ? "fe-bad" : lastPhase === "committed" ? "fe-ok" : ""
+              }
             >
-              {phase === "idle" && t(locale, "等待点击", "Idle — click Star")}
-              {phase === "pending" &&
+              {lastPhase === "idle" && t(locale, "等待点击左侧条目", "Idle — click any Star")}
+              {lastPhase === "pending" &&
                 (strategy === "optimistic"
                   ? t(locale, "界面已提前更新 · 后台同步中", "UI updated optimistically · Syncing")
                   : t(locale, "按钮等待中 · 界面尚未变化", "Waiting for server · UI unchanged"))}
-              {phase === "committed" &&
+              {lastPhase === "committed" &&
                 t(locale, "服务端已确认，状态保留", "Server confirmed; state kept")}
-              {phase === "rolled-back" &&
+              {lastPhase === "rolled-back" &&
                 (strategy === "optimistic"
                   ? t(
                       locale,
@@ -340,6 +442,12 @@ export function OptimisticUiVisual() {
                       "接口报错 → 保持原状态并提示",
                       "Server failed → Original state kept",
                     ))}
+            </strong>
+          </div>
+          <div className="fe-metric-row">
+            <span>{t(locale, "当前已收藏条目数", "Starred items")}</span>
+            <strong>
+              {items.filter((item) => item.starred).length} / {items.length}
             </strong>
           </div>
           <p className="fe-explain">

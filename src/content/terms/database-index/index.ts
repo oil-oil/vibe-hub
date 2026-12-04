@@ -104,7 +104,7 @@ export default defineTerm({
       text: "The endpoint that fetches a user's recent orders slowed down as data grew. Run `EXPLAIN ANALYZE` first to check if it is doing a full table scan, then add a migration with a database index matching the actual `WHERE` and `ORDER BY` columns without indexing unused fields. Run `EXPLAIN ANALYZE` again to compare scanned rows and latency.",
     },
   },
-  demo: '<div class="ai-card-visual bk-card-index"><div class="bk-idx-pair"><div><em>无索引</em><strong>扫 50,000 行</strong></div><div><em>有索引</em><strong class="ok">查目录 3 步直达</strong></div></div><small>按高频条件建索引，避免给每列乱加拖慢写入</small></div>',
+  demo: '<div class="ai-card-visual bk-card bk-card-index"><div class="bk-card-shell bk-idx-split"><div class="bk-idx-pane is-fail"><div class="bk-idx-title"><b>无索引 · 全表扫描</b></div><div class="bk-idx-rows"><span>#1</span><span>#2</span><span>…</span><span class="hit">#48,210</span><span>#50,000</span></div><div class="bk-idx-stat fail">50,000 行 · 184ms</div></div><div class="bk-idx-pane is-ok"><div class="bk-idx-title"><b>B-Tree 索引目录</b></div><div class="bk-idx-tree"><span>Root [a–z]</span><i>↓</i><span>Branch [l–m]</span><i>↓</i><b class="hit">Leaf #48,210 ✓</b></div><div class="bk-idx-stat ok">3 步 · 1.2ms</div></div></div><small class="bk-card-foot">按高频条件建索引，避免给每列乱加拖慢写入</small></div>',
   modules: [
     {
       type: "concept-visual",
@@ -164,7 +164,7 @@ export default defineTerm({
         text: "A {c:cache} stores copied results outside the table (such as in memory or Redis) and needs expiry rules; a {c:database-index} lives inside the database and updates automatically on writes.",
       },
     ],
-    demo: '<div class="ai-card-visual bk-card-index"><div class="bk-idx-pair"><div><em>No Index</em><strong>Scans 50,000 rows</strong></div><div><em>Indexed</em><strong class="ok">3-step lookup</strong></div></div><small>Index hot filter columns; too many indexes slow writes</small></div>',
+    demo: '<div class="ai-card-visual bk-card bk-card-index"><div class="bk-card-shell bk-idx-split"><div class="bk-idx-pane is-fail"><div class="bk-idx-title"><b>No Index · Scan</b></div><div class="bk-idx-rows"><span>#1</span><span>#2</span><span>…</span><span class="hit">#48,210</span><span>#50,000</span></div><div class="bk-idx-stat fail">50,000 rows · 184ms</div></div><div class="bk-idx-pane is-ok"><div class="bk-idx-title"><b>B-Tree Index</b></div><div class="bk-idx-tree"><span>Root [a–z]</span><i>↓</i><span>Branch [l–m]</span><i>↓</i><b class="hit">Leaf #48,210 ✓</b></div><div class="bk-idx-stat ok">3 hops · 1.2ms</div></div></div><small class="bk-card-foot">Index hot filter columns; too many indexes slow writes</small></div>',
     modules: [
       {
         type: "concept-visual",

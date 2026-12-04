@@ -105,7 +105,7 @@ export default defineTerm({
       text: "Build hybrid search for the help center: embed document chunks with one fixed Embedding model while keeping keyword matching for exact error codes and product IDs. Store the Embedding model name with the index config, add a script to re-embed all docs, and test both “can I return this?” and “ERR_402”.",
     },
   },
-  demo: '\n  <div class="ai-card-visual ai-card-embedding">\n    <div class="aic-em-query"><small>用户搜</small><b>“买了能退吗”</b><code>[0.82, -0.14, …]</code></div>\n    <div class="aic-em-matches"><span class="ok"><b>7 天退换政策</b><em>语义近 0.91</em></span><span><b>账号绑定说明</b><em>语义远 0.18</em></span></div>\n    <div class="aic-foot">按意思距离找相关内容 · 换模型须重建向量</div>\n  </div>',
+  demo: '\n  <div class="ai-card-visual ai-card-embedding">\n    <div class="aic-em-query"><small>用户搜</small><b>“买了能退吗”</b><code>[0.82, -0.14, …]</code></div>\n    <div class="aic-em-matches"><span class="is-near"><b>7 天退换政策</b><em>语义近 0.91</em><i class="bar-near"></i></span><span class="is-far"><b>账号绑定说明</b><em>语义远 0.18</em><i class="bar-far"></i></span></div>\n    <div class="aic-foot">按意思距离找相关内容 · 换模型须重建向量</div>\n  </div>',
   modules: [
     {
       type: "concept-visual",
@@ -165,7 +165,7 @@ export default defineTerm({
         text: "Keyword {c:search} matches exact terms, order IDs, and error codes; {c:embedding} finds semantically similar text phrased differently, and products often combine both.",
       },
     ],
-    demo: '\n  <div class="ai-card-visual ai-card-embedding">\n    <div class="aic-em-query"><small>Query</small><b>“Can I return this?”</b><code>[0.82, -0.14, …]</code></div>\n    <div class="aic-em-matches"><span class="ok"><b>7-day refund policy</b><em>Close 0.91</em></span><span><b>Account linking</b><em>Far 0.18</em></span></div>\n    <div class="aic-foot">Match by meaning · Re-index if model changes</div>\n  </div>',
+    demo: '\n  <div class="ai-card-visual ai-card-embedding">\n    <div class="aic-em-query"><small>Query</small><b>“Can I return this?”</b><code>[0.82, -0.14, …]</code></div>\n    <div class="aic-em-matches"><span class="is-near"><b>7-day refund policy</b><em>Close 0.91</em><i class="bar-near"></i></span><span class="is-far"><b>Account linking</b><em>Far 0.18</em><i class="bar-far"></i></span></div>\n    <div class="aic-foot">Match by meaning · Re-index if model changes</div>\n  </div>',
     modules: [
       {
         type: "concept-visual",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { SceneControls, VisualStage } from "../shared-runtime";
 import type { Locale } from "../shared-runtime";
 
@@ -10,9 +10,15 @@ function t(locale: Locale, zh: string, en: string): string {
 
 /* ---- 4. Scroll-driven Animation (滚动驱动动画) ---- */
 
+const SCROLL_CHAPTERS = [
+  { id: "ch1", pct: 8, zh: "01 封面展开", en: "01 Hero scale" },
+  { id: "ch2", pct: 48, zh: "02 跟手同步", en: "02 Scrub sync" },
+  { id: "ch3", pct: 92, zh: "03 适用边界", en: "03 Boundaries" },
+] as const;
+
 export function ScrollDrivenVisual({ locale }: { locale: Locale }) {
   const [mode, setMode] = useState(0); // 0: scroll-driven (scrubbed), 1: scroll-triggered (timed)
-  const [progress, setProgress] = useState(25);
+  const [progress, setProgress] = useState(28);
   const [triggered, setTriggered] = useState(false);
   const [reduced, setReduced] = useState(false);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -40,10 +46,11 @@ export function ScrollDrivenVisual({ locale }: { locale: Locale }) {
   const heroScale = reduced
     ? 1
     : mode === 0
-      ? 0.9 + (progress / 100) * 0.14
+      ? 0.92 + (progress / 100) * 0.1
       : triggered
-        ? 1.04
-        : 0.9;
+        ? 1.02
+        : 0.92;
+  const activeChapterIndex = progress < 34 ? 0 : progress < 72 ? 1 : 2;
 
   return (
     <VisualStage
@@ -112,6 +119,26 @@ export function ScrollDrivenVisual({ locale }: { locale: Locale }) {
         </div>
 
         <div className="mex-scroll-frame">
+          <div className="mex-scroll-chrome">
+            <span className="mex-scroll-dots" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="mex-scroll-url">vibehub.dev / launch-journal</span>
+            <div className="mex-scroll-chapters">
+              {SCROLL_CHAPTERS.map((ch, idx) => (
+                <button
+                  key={ch.id}
+                  type="button"
+                  className={`mex-chapter-pill${activeChapterIndex === idx ? " is-active" : ""}`}
+                  onClick={() => syncFromSlider(ch.pct)}
+                >
+                  {t(locale, ch.zh, ch.en)}
+                </button>
+              ))}
+            </div>
+          </div>
           <div className="mex-scroll-progress-track">
             <div
               className="mex-scroll-progress-bar"
@@ -135,39 +162,71 @@ export function ScrollDrivenVisual({ locale }: { locale: Locale }) {
                 transition: mode === 1 && !reduced ? "transform 500ms ease-out" : "none",
               }}
             >
-              <strong>
-                {t(locale, "产品发布长文 · 顶部视觉卡", "Launch article · Hero card")}
-              </strong>
-              <span>{`scale(${heroScale.toFixed(2)})`}</span>
+              <div className="mex-scroll-cover" aria-hidden="true">
+                <svg viewBox="0 0 120 74" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="mex-article-grad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor="#1d4ed8" />
+                      <stop offset="55%" stopColor="#3b82f6" />
+                      <stop offset="100%" stopColor="#38bdf8" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="74" fill="url(#mex-article-grad)" />
+                  <circle cx="94" cy="20" r="14" fill="rgba(255,255,255,0.28)" />
+                  <path d="M0 74V48L34 30L68 50L96 34L120 46V74Z" fill="rgba(15,23,42,0.28)" />
+                </svg>
+              </div>
+              <div className="mex-scroll-hero-info">
+                <span className="mex-scroll-kicker">
+                  {t(locale, "产品发布长文 · 约 4 分钟", "Launch Journal · 4 min read")}
+                </span>
+                <strong>
+                  {t(
+                    locale,
+                    "用 CSS scroll() 让阅读进度与封面展图跟手同步",
+                    "Sync reading meters and hero visuals with CSS scroll()",
+                  )}
+                </strong>
+              </div>
+              <span className="mex-scroll-scale-pill">{`scale(${heroScale.toFixed(2)})`}</span>
             </div>
-            <p className="mex-scroll-para">
-              {t(
-                locale,
-                "第一段：往下滚动这段内容或拖动上方滑块，观察顶部蓝色进度条与视觉卡缩放怎样变化。",
-                "Paragraph 1: Scroll this pane or drag the slider above to watch the progress bar and hero card respond.",
-              )}
-            </p>
-            <p className="mex-scroll-para">
-              {t(
-                locale,
-                "第二段（约 40%）：在“滚动驱动”模式下，停在这里就停在当前比例；往上回滚，进度条会立刻跟着缩短。",
-                "Paragraph 2 (~40%): In scroll-driven mode, pausing holds the exact frame and scrolling back up shrinks the bar immediately.",
-              )}
-            </p>
-            <p className="mex-scroll-para">
-              {t(
-                locale,
-                "第三段（约 75%）：切换到“滚动触发”模式后，一旦越过 35% 阈值就会按定时器自动播满 100%，往上回滚也不会退回去。",
-                "Paragraph 3 (~75%): In scroll-triggered mode, passing 35% plays to 100% on a clock and ignores scrolling back up.",
-              )}
-            </p>
-            <p className="mex-scroll-para">
-              {t(
-                locale,
-                "文末（100%）：阅读进度条与随滚展图适合滚动驱动；普通段落一次性淡入则用滚动触发更稳妥。",
-                "End (100%): Reading meters fit scroll-driven timelines; one-time section reveals fit scroll triggers.",
-              )}
-            </p>
+
+            <div className={`mex-scroll-section${activeChapterIndex === 0 ? " is-current" : ""}`}>
+              <h5>{t(locale, "01 封面展开与实时进度", "01 Hero reveal & live progress")}</h5>
+              <p className="mex-scroll-para">
+                {t(
+                  locale,
+                  "往下滚动这段长文或拖动上方滑块，观察顶部蓝色进度条、章节高亮标签与封面展图缩放怎样严格跟手变化。",
+                  "Scroll this article or drag the slider above to watch the progress bar, active chapter chip, and hero card respond together.",
+                )}
+              </p>
+            </div>
+
+            <div className={`mex-scroll-section${activeChapterIndex === 1 ? " is-current" : ""}`}>
+              <h5>
+                {t(locale, "02 停滚即停、回滚即倒放", "02 Pause on stop, reverse on scroll up")}
+              </h5>
+              <p className="mex-scroll-para">
+                {t(
+                  locale,
+                  "在“滚动驱动”模式下，滚到 48% 停住，进度条就稳稳停在 48%；只要往上回滚，进度条和封面缩放都会立刻按原路退回。",
+                  "In scroll-driven mode, pausing at 48% freezes the exact frame; scrolling back up immediately shrinks the bar and reverses the scale.",
+                )}
+              </p>
+            </div>
+
+            <div className={`mex-scroll-section${activeChapterIndex === 2 ? " is-current" : ""}`}>
+              <h5>
+                {t(locale, "03 对比滚动触发与适用边界", "03 Scroll-triggered vs scroll-driven")}
+              </h5>
+              <p className="mex-scroll-para">
+                {t(
+                  locale,
+                  "切换到“滚动触发”模式后，一旦越过 35% 阈值就会按固定计时播满 100%，往上回滚也不会缩短。阅读进度条适合滚动驱动，普通段落一次性淡入才用滚动触发。",
+                  "In scroll-triggered mode, passing 35% plays to 100% on a timer and never reverses on scroll up—suited for one-time reveals, not reading meters.",
+                )}
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -176,8 +235,8 @@ export function ScrollDrivenVisual({ locale }: { locale: Locale }) {
         {mode === 0
           ? t(
               locale,
-              "滚动驱动模式：先把滑块拖到 60%，再往回拖到 20%——顶部进度条和卡片缩放严格 1:1 跟手同步并倒放。",
-              "Scroll-driven mode: drag to 60% then back to 20%—the bar and scale scrub forward and reverse 1:1 with scroll position.",
+              "滚动驱动模式：拖动滑块或点章节标签，进度条、章节高亮和封面缩放 1:1 跟手同步，往回滚立即倒放。",
+              "Scroll-driven mode: scrub or jump chapters—the progress bar, chapter highlight, and hero scale track 1:1 forward and in reverse.",
             )
           : t(
               locale,
@@ -199,19 +258,25 @@ export function ParallaxVisual({ locale }: { locale: Locale }) {
   const effectiveMode = reduced ? 1 : mode;
   const normalized = (scrollPos - 50) / 50; // -1 .. 1
 
+  const cloudOffset =
+    effectiveMode === 0
+      ? Math.round(normalized * -6)
+      : effectiveMode === 1
+        ? Math.round(normalized * -34)
+        : Math.round(normalized * 48);
   const farOffset =
     effectiveMode === 0
-      ? Math.round(normalized * -14)
+      ? Math.round(normalized * -12) // ~0.35x of 34px
       : effectiveMode === 1
-        ? Math.round(normalized * -36)
-        : Math.round(normalized * 54);
+        ? Math.round(normalized * -34) // 1.0x flat
+        : Math.round(normalized * 52); // opposing pitfall
   const midOffset =
     effectiveMode === 0
-      ? Math.round(normalized * -24)
+      ? Math.round(normalized * -24) // ~0.7x of 34px
       : effectiveMode === 1
-        ? Math.round(normalized * -36)
-        : Math.round(normalized * -68);
-  const frontOffset = Math.round(normalized * -36);
+        ? Math.round(normalized * -34) // 1.0x flat
+        : Math.round(normalized * -62); // surge pitfall
+  const frontOffset = Math.round(normalized * -34); // 1.0x baseline
 
   return (
     <VisualStage
@@ -261,42 +326,120 @@ export function ParallaxVisual({ locale }: { locale: Locale }) {
           <button type="button" className="mex-action-btn" onClick={() => setScrollPos(10)}>
             {t(locale, "顶部", "Top")}
           </button>
+          <button type="button" className="mex-action-btn" onClick={() => setScrollPos(50)}>
+            {t(locale, "中段", "Mid")}
+          </button>
           <button type="button" className="mex-action-btn" onClick={() => setScrollPos(90)}>
             {t(locale, "底部", "Bottom")}
           </button>
         </div>
 
-        <div className="mex-px-viewport">
+        <div className={`mex-px-viewport${effectiveMode === 2 ? " is-excessive" : ""}`}>
+          {/* Sky, Sun & Clouds layer */}
           <div
-            className="mex-px-layer mex-px-far"
+            className="mex-px-sky-layer"
+            style={{ transform: `translateY(${cloudOffset}px)` }}
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMin slice">
+              <defs>
+                <radialGradient id="mex-sun-glow" cx="76%" cy="22%" r="24%">
+                  <stop offset="0%" stopColor="#fffbeb" stopOpacity="0.98" />
+                  <stop offset="32%" stopColor="#fde68a" stopOpacity="0.72" />
+                  <stop offset="100%" stopColor="#fbbf24" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+              <rect width="800" height="320" fill="url(#mex-sun-glow)" />
+              <circle cx="608" cy="70" r="24" fill="#fffbeb" opacity="0.95" />
+              <g fill="rgba(255,255,255,0.68)">
+                <path d="M92 78h68a14 14 0 0 0-4-27.4A22 22 0 0 0 116 44a16 16 0 0 0-24 34Z" />
+                <path d="M358 64h78a15 15 0 0 0-5-29A24 24 0 0 0 385 27a18 18 0 0 0-27 37Z" />
+                <path d="M640 106h58a12 12 0 0 0-3-23.5A18 18 0 0 0 662 78a14 14 0 0 0-22 28Z" />
+              </g>
+            </svg>
+          </div>
+
+          {/* Far mountain range (0.35x) */}
+          <div
+            className="mex-px-scene-layer mex-px-far-scene"
             style={{ transform: `translateY(${farOffset}px)` }}
           >
-            {effectiveMode === 0
-              ? t(locale, "远景层 · 0.4x", "Far layer · 0.4x")
-              : effectiveMode === 1
-                ? t(locale, "远景层 · 1.0x", "Far layer · 1.0x")
-                : t(locale, "远景反向冲撞 · -1.5x", "Far opposing · -1.5x")}
+            <svg viewBox="0 0 800 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="mex-far-peak" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#6b8ec2" />
+                  <stop offset="100%" stopColor="#3c5c8c" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M0 240V128L96 62L188 118L318 36L436 106L558 46L678 104L800 66V240Z"
+                fill="url(#mex-far-peak)"
+                opacity="0.88"
+              />
+              {/* Snow caps */}
+              <path
+                d="M318 36L354 66L334 61L322 72L305 60L286 68Z M558 46L590 74L572 69L560 79L544 68L528 75Z M96 62L122 84L107 80L96 88L84 79L72 84Z"
+                fill="rgba(255,255,255,0.62)"
+              />
+              {/* Cloud mist band */}
+              <path
+                d="M0 176 Q190 150 380 172 T800 162 V240 H0 Z"
+                fill="rgba(241, 245, 249, 0.34)"
+              />
+            </svg>
+            <span className="mex-px-depth-chip is-far">
+              {effectiveMode === 0
+                ? t(locale, "远山层 · 0.35x", "Far peaks · 0.35x")
+                : effectiveMode === 1
+                  ? t(locale, "远山层 · 1.0x", "Far peaks · 1.0x")
+                  : t(locale, "远山反向 · -1.5x", "Far opposing · -1.5x")}
+            </span>
           </div>
+
+          {/* Midground alpine spruce forest ridge (0.7x) */}
           <div
-            className="mex-px-layer mex-px-mid"
+            className="mex-px-scene-layer mex-px-mid-scene"
             style={{ transform: `translateY(${midOffset}px)` }}
           >
-            {effectiveMode === 0
-              ? t(locale, "中景装饰 · 0.7x", "Midground · 0.7x")
-              : effectiveMode === 1
-                ? t(locale, "中景装饰 · 1.0x", "Midground · 1.0x")
-                : t(locale, "中景剧烈位移 · 1.9x", "Midground surge · 1.9x")}
+            <svg viewBox="0 0 800 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="mex-mid-ridge" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#1e5c5d" />
+                  <stop offset="100%" stopColor="#0f343c" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M0 200V108L76 80L178 122L294 74L428 126L564 68L688 112L800 84V200Z"
+                fill="url(#mex-mid-ridge)"
+              />
+              {/* Spruce silhouettes */}
+              <g fill="#0c2b33">
+                <path d="M52 120l10-32 10 32zm18 6l9-28 9 28zm28 4l11-34 11 34zm242-8l12-36 12 36zm22 6l10-30 10 30zm178-16l13-40 13 40zm26 4l11-34 11 34zm28 10l10-30 10 30zm94-6l12-36 12 36zm26 6l10-28 10 28z" />
+              </g>
+            </svg>
+            <span className="mex-px-depth-chip is-mid">
+              {effectiveMode === 0
+                ? t(locale, "云杉林 · 0.7x", "Spruce ridge · 0.7x")
+                : effectiveMode === 1
+                  ? t(locale, "云杉林 · 1.0x", "Spruce ridge · 1.0x")
+                  : t(locale, "中景冲撞 · 1.8x", "Midground surge · 1.8x")}
+            </span>
           </div>
-          <div
-            className="mex-px-layer mex-px-front"
-            style={{ transform: `translateY(${frontOffset}px)` }}
-          >
-            <strong>{t(locale, "山野徒步指南 2026", "Trail Guide 2026")}</strong>
+
+          {/* Foreground trail card (1.0x) */}
+          <div className="mex-px-front-card" style={{ transform: `translateY(${frontOffset}px)` }}>
+            <div className="mex-px-card-top">
+              <span className="mex-px-card-badge">
+                {t(locale, "前景内容 · 1.0x", "Foreground · 1.0x")}
+              </span>
+              <span className="mex-px-card-meta">12.4 km · 2,180m</span>
+            </div>
+            <strong>{t(locale, "山野徒步指南 2026", "Alpine Trail Guide 2026")}</strong>
             <span>
               {t(
                 locale,
-                "前景标题与正文保持 1.0x 正常滚动",
-                "Foreground copy moves at normal 1.0x",
+                "前景标题与正文保持 1.0x 正常滚速，背景山景以 0.35x / 0.7x 形成自然景深。",
+                "Foreground copy scrolls steadily at 1.0x while distant peaks (0.35x) and spruce ridges (0.7x) create depth.",
               )}
             </span>
           </div>
@@ -304,13 +447,13 @@ export function ParallaxVisual({ locale }: { locale: Locale }) {
 
         <div className="mex-px-metrics">
           <span className="mex-meta-pill">
-            {t(locale, `远景 ${farOffset}px`, `Far ${farOffset}px`)}
+            {t(locale, `远山 ${farOffset}px`, `Far ${farOffset}px`)}
           </span>
           <span className="mex-meta-pill">
-            {t(locale, `中景 ${midOffset}px`, `Mid ${midOffset}px`)}
+            {t(locale, `云杉林 ${midOffset}px`, `Mid ${midOffset}px`)}
           </span>
           <span className={`mex-meta-pill${effectiveMode === 2 ? " is-warn" : " is-ok"}`}>
-            {t(locale, `前景 ${frontOffset}px`, `Front ${frontOffset}px`)}
+            {t(locale, `前景卡 ${frontOffset}px`, `Front ${frontOffset}px`)}
           </span>
         </div>
       </div>
@@ -319,448 +462,25 @@ export function ParallaxVisual({ locale }: { locale: Locale }) {
         {reduced
           ? t(
               locale,
-              "减少动效已开启：所有图层统一回到 1.0x 同速平面滚动，避免前后景错位引发眩晕。",
-              "Reduced motion on: all layers lock to 1.0x flat scrolling so opposing depth motion cannot trigger dizziness.",
+              "减少动效已开启：远山、云杉林与前景卡全部锁定 1.0x 同速滚动，避免前后景错位引发眩晕。",
+              "Reduced motion on: peaks, forest, and card lock to 1.0x flat scrolling so opposing depth motion cannot trigger dizziness.",
             )
           : mode === 0
             ? t(
                 locale,
-                "克制视差：远景慢、中景居中、前景正常滚，文字卡片始终稳妥可读。",
-                "Subtle parallax: distant layers drift slightly slower than the foreground card, creating depth while keeping copy readable.",
+                "克制视差：拖动滑块看远山 0.35x、中景云杉林 0.7x、前景步道卡 1.0x 顺滑分层，文字始终稳妥清晰。",
+                "Subtle parallax: scrub the slider to see distant peaks (0.35x), spruce ridge (0.7x), and trail card (1.0x) glide smoothly without obscuring copy.",
               )
             : mode === 1
               ? t(
                   locale,
-                  "无视差同速：三层位移像素完全一致，适合正文阅读、后台界面和移动端降级。",
+                  "无视差同速：所有图层位移完全一致，适合正文阅读区、后台界面与移动端降级。",
                   "Flat scroll: every layer moves identically—best for reading sections, dashboards, and mobile fallbacks.",
                 )
               : t(
                   locale,
-                  "过度视差（反例）：图层反向且大幅度乱跑，迅速引起视觉疲劳并干扰前景文字阅读。",
-                  "Excessive parallax (pitfall): opposing high-speed layers collide visually with copy and trigger motion discomfort.",
-                )}
-      </p>
-    </VisualStage>
-  );
-}
-
-/* ---- 6. View Transition (视图过渡) ---- */
-
-const VT_CARDS = [
-  {
-    id: "type",
-    tone: "tone-a",
-    zh: "排版节奏手记",
-    en: "Typography Notes",
-    subZh: "字号与行距",
-    subEn: "Scale & line height",
-    bodyZh: "详情页通过同一个 view-transition-name 接住缩略图快照，放大成顶部头图。",
-    bodyEn:
-      "The detail header pairs the same view-transition-name to morph smoothly from the card cover.",
-  },
-  {
-    id: "dark",
-    tone: "tone-b",
-    zh: "深色模式配色",
-    en: "Dark Mode Palette",
-    subZh: "对比度与层级",
-    subEn: "Contrast & layers",
-    bodyZh: "点左上角返回时，详情头图再原路缩回对应卡片槽位，视线始终知道回到了哪。",
-    bodyEn:
-      "Clicking Back shrinks the detail header back into its exact gallery slot so context stays clear.",
-  },
-  {
-    id: "pace",
-    tone: "tone-c",
-    zh: "界面动效规范",
-    en: "Motion Spec",
-    subZh: "时长与缓动",
-    subEn: "Timing & easing",
-    bodyZh: "同一帧画面内每个共享名称必须唯一；旧浏览器无 startViewTransition 时直接切换。",
-    bodyEn:
-      "Each active transition name must be unique on screen; older browsers simply switch directly.",
-  },
-] as const;
-
-type RectBox = { left: number; top: number; width: number; height: number };
-
-export function ViewTransitionVisual({ locale }: { locale: Locale }) {
-  const [mode, setMode] = useState(0); // 0: shared element, 1: crossfade, 2: instant cut
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [reduced, setReduced] = useState(false);
-
-  const coverRefs = useRef<Record<string, HTMLDivElement | null>>({});
-  const heroRef = useRef<HTMLDivElement>(null);
-  const fromRectRef = useRef<RectBox | null>(null);
-
-  const selectedCard = VT_CARDS.find((card) => card.id === selectedId) ?? null;
-
-  const openCard = (id: string) => {
-    const el = coverRefs.current[id];
-    if (el) {
-      const r = el.getBoundingClientRect();
-      fromRectRef.current = { left: r.left, top: r.top, width: r.width, height: r.height };
-    }
-    setSelectedId(id);
-  };
-
-  const closeCard = () => {
-    const el = heroRef.current;
-    if (el) {
-      const r = el.getBoundingClientRect();
-      fromRectRef.current = { left: r.left, top: r.top, width: r.width, height: r.height };
-    }
-    setSelectedId(null);
-  };
-
-  useLayoutEffect(() => {
-    const prev = fromRectRef.current;
-    if (!prev || reduced || mode !== 0) {
-      fromRectRef.current = null;
-      return;
-    }
-    const target = selectedId ? heroRef.current : null;
-    if (!target) {
-      fromRectRef.current = null;
-      return;
-    }
-    const next = target.getBoundingClientRect();
-    if (!next.width || !next.height) return;
-    const dx = prev.left - next.left;
-    const dy = prev.top - next.top;
-    const sx = prev.width / next.width;
-    const sy = prev.height / next.height;
-
-    target.style.transition = "none";
-    target.style.transformOrigin = "top left";
-    target.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
-    void target.offsetWidth;
-    target.style.transition = "transform 340ms cubic-bezier(0.22, 1, 0.36, 1)";
-    target.style.transform = "translate(0, 0) scale(1, 1)";
-    fromRectRef.current = null;
-  }, [selectedId, mode, reduced]);
-
-  return (
-    <VisualStage
-      label={t(locale, "视图过渡交互演示", "View transition interactive demo")}
-      className="mex-stage"
-      onPrevious={() => setMode((v) => Math.max(0, v - 1))}
-      onNext={() => setMode((v) => Math.min(2, v + 1))}
-    >
-      <div className="mex-toolbar">
-        <SceneControls
-          items={[
-            t(locale, "共享元素过渡", "Shared element"),
-            t(locale, "整页交叉淡化", "Cross-fade"),
-            t(locale, "硬切（无过渡）", "Instant cut"),
-          ]}
-          value={mode}
-          onChange={setMode}
-        />
-        <div className="mex-toolbar-actions">
-          <button
-            type="button"
-            className={`mex-toggle-btn${reduced ? " on" : ""}`}
-            aria-pressed={reduced}
-            onClick={() => setReduced((v) => !v)}
-          >
-            {reduced
-              ? t(locale, "减少动效：开", "Reduced motion: on")
-              : t(locale, "减少动效：关", "Reduced motion: off")}
-          </button>
-        </div>
-      </div>
-
-      <div className="mex-canvas">
-        <div className="mex-canvas-head">
-          <strong>
-            {selectedCard
-              ? t(locale, `详情视图 · ${selectedCard.zh}`, `Detail view · ${selectedCard.en}`)
-              : t(locale, "列表视图 · 点击任意卡片进入详情", "Gallery view · Click any card")}
-          </strong>
-          <span className="mex-meta-pill">
-            {selectedCard
-              ? `view-transition-name: cover-${selectedCard.id}`
-              : t(locale, "名称按卡片 ID 唯一区分", "Unique name per card ID")}
-          </span>
-        </div>
-
-        <div className="mex-vt-stage-box">
-          {!selectedCard ? (
-            <div className="mex-vt-grid">
-              {VT_CARDS.map((card) => (
-                <button
-                  key={card.id}
-                  type="button"
-                  className="mex-vt-card"
-                  onClick={() => openCard(card.id)}
-                >
-                  <div
-                    ref={(node) => {
-                      coverRefs.current[card.id] = node;
-                    }}
-                    className={`mex-vt-cover ${card.tone}`}
-                  >
-                    {t(locale, card.subZh, card.subEn)}
-                  </div>
-                  <strong>{t(locale, card.zh, card.en)}</strong>
-                  <span>{t(locale, "点击打开详情 →", "Open detail →")}</span>
-                </button>
-              ))}
-            </div>
-          ) : (
-            <div
-              key={selectedCard.id}
-              className={`mex-vt-detail${mode === 1 && !reduced ? " is-crossfade" : ""}`}
-            >
-              <div ref={heroRef} className={`mex-vt-detail-hero ${selectedCard.tone}`}>
-                <span>{t(locale, selectedCard.zh, selectedCard.en)}</span>
-                <span>{t(locale, selectedCard.subZh, selectedCard.subEn)}</span>
-              </div>
-              <div className="mex-vt-detail-body">
-                <p>{t(locale, selectedCard.bodyZh, selectedCard.bodyEn)}</p>
-                <button type="button" className="mex-action-btn" onClick={closeCard}>
-                  {t(locale, "← 返回列表", "← Back to list")}
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-
-      <p className="mex-caption">
-        {reduced
-          ? t(
-              locale,
-              "减少动效开启：取消封面大幅变形位移，直接稳定切换视图内容。",
-              "Reduced motion on: large shared-element morphing is disabled so views switch cleanly without travel.",
-            )
-          : mode === 0
-            ? t(
-                locale,
-                "共享元素过渡：点开卡片时，旧缩略图平滑放大衔接成详情页头图，空间归属一目了然。",
-                "Shared element: clicking a card smoothly expands its cover into the detail header, preserving spatial continuity.",
-              )
-            : mode === 1
-              ? t(
-                  locale,
-                  "整页交叉淡化：不配对共享元素时的默认视图过渡，柔和自然，适合无对应物体的页面切换。",
-                  "Cross-fade: the default whole-view transition when no shared element pairs across views.",
-                )
-              : t(
-                  locale,
-                  "硬切：列表瞬间被详情替换，没有过渡衔接；也是旧浏览器不支持 API 时的安全兜底。",
-                  "Instant cut: views swap in one frame—also the safe progressive fallback on unsupported browsers.",
-                )}
-      </p>
-    </VisualStage>
-  );
-}
-
-/* ---- 7. Layout Animation / FLIP (布局动画) ---- */
-
-type TaskItem = {
-  id: string;
-  zh: string;
-  en: string;
-  status: "active" | "done";
-};
-
-const INITIAL_TASKS: readonly TaskItem[] = [
-  { id: "t1", zh: "首页视觉走查", en: "Homepage visual review", status: "active" },
-  { id: "t2", zh: "接口字段联调", en: "API schema integration", status: "done" },
-  { id: "t3", zh: "深色模式配色", en: "Dark mode tokens", status: "active" },
-  { id: "t4", zh: "手机端断点核对", en: "Mobile breakpoint audit", status: "active" },
-];
-
-export function LayoutAnimationVisual({ locale }: { locale: Locale }) {
-  const [mode, setMode] = useState(0); // 0: FLIP 320ms, 1: snap (none), 2: slow FLIP 900ms
-  const [listView, setListView] = useState(false);
-  const [onlyActive, setOnlyActive] = useState(false);
-  const [order, setOrder] = useState<readonly TaskItem[]>(INITIAL_TASKS);
-  const [reduced, setReduced] = useState(false);
-
-  const nodeMapRef = useRef<Map<string, HTMLDivElement>>(new Map());
-  const prevRectsRef = useRef<Map<string, DOMRect>>(new Map());
-
-  const captureFirst = () => {
-    const rects = new Map<string, DOMRect>();
-    nodeMapRef.current.forEach((node, id) => {
-      rects.set(id, node.getBoundingClientRect());
-    });
-    prevRectsRef.current = rects;
-  };
-
-  const visibleTasks = onlyActive ? order.filter((item) => item.status === "active") : order;
-
-  useLayoutEffect(() => {
-    const prevRects = prevRectsRef.current;
-    if (!prevRects.size || reduced || mode === 1) {
-      prevRectsRef.current = new Map();
-      return;
-    }
-    const duration = mode === 2 ? 900 : 320;
-    const animatedNodes: HTMLDivElement[] = [];
-
-    nodeMapRef.current.forEach((node, id) => {
-      const first = prevRects.get(id);
-      if (!first) return;
-      const last = node.getBoundingClientRect();
-      const dx = first.left - last.left;
-      const dy = first.top - last.top;
-      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
-
-      node.style.transition = "none";
-      node.style.transform = `translate(${dx}px, ${dy}px)`;
-      animatedNodes.push(node);
-    });
-
-    if (animatedNodes.length > 0) {
-      void animatedNodes[0]!.offsetWidth;
-      for (const node of animatedNodes) {
-        node.style.transition = `transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1)`;
-        node.style.transform = "translate(0, 0)";
-      }
-    }
-    prevRectsRef.current = new Map();
-  }, [order, listView, onlyActive, mode, reduced]);
-
-  const pinLastToTop = () => {
-    captureFirst();
-    setOrder((prev) => {
-      const last = prev[prev.length - 1];
-      if (!last) return prev;
-      return [last, ...prev.slice(0, -1)];
-    });
-  };
-
-  const toggleColumns = () => {
-    captureFirst();
-    setListView((v) => !v);
-  };
-
-  const toggleFilter = () => {
-    captureFirst();
-    setOnlyActive((v) => !v);
-  };
-
-  return (
-    <VisualStage
-      label={t(locale, "布局动画 FLIP 交互演示", "FLIP layout animation demo")}
-      className="mex-stage"
-      onPrevious={() => setMode((v) => Math.max(0, v - 1))}
-      onNext={() => setMode((v) => Math.min(2, v + 1))}
-    >
-      <div className="mex-toolbar">
-        <SceneControls
-          items={[
-            t(locale, "FLIP 布局动画", "FLIP enabled"),
-            t(locale, "无动画（瞬移）", "No animation (snap)"),
-            t(locale, "慢放看轨迹 (0.9s)", "Slow motion (0.9s)"),
-          ]}
-          value={mode}
-          onChange={setMode}
-        />
-        <div className="mex-toolbar-actions">
-          <button type="button" className="mex-action-btn" onClick={pinLastToTop}>
-            {t(locale, "把末项置顶", "Pin last to top")}
-          </button>
-          <button
-            type="button"
-            className={`mex-toggle-btn${listView ? " on" : ""}`}
-            aria-pressed={listView}
-            onClick={toggleColumns}
-          >
-            {listView ? t(locale, "单列视图", "1-col list") : t(locale, "双列网格", "2-col grid")}
-          </button>
-          <button
-            type="button"
-            className={`mex-toggle-btn${onlyActive ? " on" : ""}`}
-            aria-pressed={onlyActive}
-            onClick={toggleFilter}
-          >
-            {onlyActive
-              ? t(locale, "仅看进行中", "Active only")
-              : t(locale, "全部任务", "All tasks")}
-          </button>
-          <button
-            type="button"
-            className={`mex-toggle-btn${reduced ? " on" : ""}`}
-            aria-pressed={reduced}
-            onClick={() => setReduced((v) => !v)}
-          >
-            {reduced
-              ? t(locale, "减少动效：开", "Reduced motion: on")
-              : t(locale, "减少动效：关", "Reduced motion: off")}
-          </button>
-        </div>
-      </div>
-
-      <div className="mex-canvas">
-        <div className="mex-canvas-head">
-          <strong>
-            {t(
-              locale,
-              "点上方「把末项置顶 / 切列 / 筛选」触发重排",
-              "Click Pin, Column toggle, or Filter to reflow",
-            )}
-          </strong>
-          <span className={`mex-meta-pill${mode === 1 && !reduced ? " is-warn" : " is-ok"}`}>
-            {reduced || mode === 1
-              ? t(locale, "直接落位", "Instant snap")
-              : mode === 2
-                ? t(locale, "FLIP · 900ms transform", "FLIP · 900ms transform")
-                : t(locale, "FLIP · 320ms transform", "FLIP · 320ms transform")}
-          </span>
-        </div>
-
-        <div className={`mex-flip-board${listView ? " is-list" : ""}`}>
-          {visibleTasks.map((task) => (
-            <div
-              key={task.id}
-              ref={(node) => {
-                if (node) nodeMapRef.current.set(task.id, node);
-                else nodeMapRef.current.delete(task.id);
-              }}
-              className="mex-flip-card"
-            >
-              <div className="mex-flip-card-main">
-                <strong>{t(locale, task.zh, task.en)}</strong>
-                <span>{`#${task.id}`}</span>
-              </div>
-              <span className={`mex-flip-badge${task.status === "active" ? " is-active" : ""}`}>
-                {task.status === "active"
-                  ? t(locale, "进行中", "In progress")
-                  : t(locale, "已完成", "Done")}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <p className="mex-caption">
-        {reduced
-          ? t(
-              locale,
-              "减少动效开启：重排时直接落到最终位置，不做位移滑行。",
-              "Reduced motion on: cards settle directly into their new positions without gliding.",
-            )
-          : mode === 0
-            ? t(
-                locale,
-                "FLIP 布局动画：先测旧位置、直接更新 DOM 到新排版、用 transform 拉回旧位再平滑滑向 0，文字圆角不拉伸且不卡顿。",
-                "FLIP measures old bounds, lets the DOM settle into the new layout, inverts via transform, and glides smoothly to zero.",
-              )
-            : mode === 1
-              ? t(
-                  locale,
-                  "无布局动画：置顶或切列时所有卡片瞬间跳位，用户需要重新找刚操作的那一项。",
-                  "No layout animation: cards teleport instantly on reorder or column change, making it harder to track what moved.",
-                )
-              : t(
-                  locale,
-                  "慢放（0.9s）：清楚观察每张卡片怎样只通过 transform 从旧槽位滑入新槽位。",
-                  "Slow motion (0.9s): watch each card glide cleanly from its old slot to its new slot using transform alone.",
+                  "过度视差（反例）：远山反向冲撞、中景剧烈跃动，画面晃眼并严重干扰前景阅读。",
+                  "Excessive parallax (pitfall): opposing high-speed layers collide behind copy and trigger motion discomfort.",
                 )}
       </p>
     </VisualStage>

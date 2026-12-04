@@ -112,7 +112,7 @@ export default defineTerm({
     },
   },
   detailKind: "foundation-concept",
-  demo: '<div class="mex-card mex-vt"><div class="mex-vt-pair"><span class="mex-vt-thumb"></span><span class="mex-vt-arrow">⇢</span><span class="mex-vt-hero"></span></div><div class="mex-card-note">旧视图与新视图共享元素无缝衔接</div></div>',
+  demo: '<div class="mex-card mex-vt"><div class="mex-vt-scene"><div class="mex-vt-pane is-list"><span class="mex-vt-pane-hd">画廊列表</span><div class="mex-vt-mini-grid"><span class="mex-vt-mcard is-active"><i class="c-a"></i><em></em></span><span class="mex-vt-mcard"><i class="c-b"></i><em></em></span><span class="mex-vt-mcard"><i class="c-c"></i><em></em></span></div></div><svg class="mex-vt-bridge" viewBox="0 0 38 72" aria-hidden="true"><path d="M2 22 C16 22 22 10 36 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2.5"/><path d="M2 46 C16 46 22 52 36 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2.5"/><path d="M9 36 H29 M24 31.5 L29.5 36 L24 40.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="mex-vt-pane is-detail"><span class="mex-vt-pane-hd">详情头图</span><div class="mex-vt-hero-box"><span class="mex-vt-hero-banner"><i>shared-cover</i></span><span class="mex-vt-lines"><i></i><i style="width:65%"></i></span></div></div></div></div>',
   modules: [
     {
       type: "concept-visual",
@@ -188,7 +188,7 @@ export default defineTerm({
     tagline:
       "A native browser mechanism that snapshots the old and new views and smoothly transitions between them, including morphing shared elements.",
     desc: "When clicking a gallery card replaces the DOM with a detail page, plain CSS transitions break across unmounted nodes. The View Transitions API (`document.startViewTransition` + `view-transition-name`) snapshots both states and smoothly morphs matched elements into place. Every active `view-transition-name` must be unique on screen, and browsers without support must still navigate directly.",
-    demo: '<div class="mex-card mex-vt"><div class="mex-vt-pair"><span class="mex-vt-thumb"></span><span class="mex-vt-arrow">⇢</span><span class="mex-vt-hero"></span></div><div class="mex-card-note">Old and new views morph via snapshots</div></div>',
+    demo: '<div class="mex-card mex-vt"><div class="mex-vt-scene"><div class="mex-vt-pane is-list"><span class="mex-vt-pane-hd">Gallery</span><div class="mex-vt-mini-grid"><span class="mex-vt-mcard is-active"><i class="c-a"></i><em></em></span><span class="mex-vt-mcard"><i class="c-b"></i><em></em></span><span class="mex-vt-mcard"><i class="c-c"></i><em></em></span></div></div><svg class="mex-vt-bridge" viewBox="0 0 38 72" aria-hidden="true"><path d="M2 22 C16 22 22 10 36 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2.5"/><path d="M2 46 C16 46 22 52 36 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2.5"/><path d="M9 36 H29 M24 31.5 L29.5 36 L24 40.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="mex-vt-pane is-detail"><span class="mex-vt-pane-hd">Detail hero</span><div class="mex-vt-hero-box"><span class="mex-vt-hero-banner"><i>shared-cover</i></span><span class="mex-vt-lines"><i></i><i style="width:65%"></i></span></div></div></div></div>',
     learning: {
       assumes:
         "You have clicked a list card into a detail view and noticed an abrupt screen flash.",
