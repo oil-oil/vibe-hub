@@ -45,6 +45,7 @@ export function useRouteWarmup({
       }
       const warm = () => {
         detailChunkLoaders.lesson().catch(() => {});
+        detailChunkLoaders.special().catch(() => {});
       };
       const idleWindow = window as Window & {
         requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;

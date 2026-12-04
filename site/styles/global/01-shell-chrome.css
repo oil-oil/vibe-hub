@@ -442,6 +442,10 @@ button {
 }
 
 /* ============ View Transitions ============ */
+/* 过渡层不拦截点击，避免切换大类或返回列表后点击卡片被根快照吞掉。 */
+::view-transition {
+  pointer-events: none;
+}
 /* 根快照不淡出，页面壳层柔和显现；正文和共享元素使用各自节奏。 */
 ::view-transition-old(root) {
   animation: none;

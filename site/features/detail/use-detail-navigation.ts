@@ -191,30 +191,42 @@ export function useDetailNavigation({
         embedded: false,
       });
       syncUrl(nextRoute);
-      if (!canVT()) {
+      const commitDirect = () => {
+        liveCard.style.viewTransitionName = "";
+        document.documentElement.dataset.dir = "";
         flushSync(() => {
           dispatchRoute({ type: "navigate", view: nextRoute });
         });
         scrollTopInstant();
         clearOpeningCard();
         markSeen(id);
+      };
+
+      if (!canVT()) {
+        commitDirect();
         return;
       }
 
       document.documentElement.dataset.dir = "open";
       liveCard.style.viewTransitionName = "morph";
       void liveCard.offsetWidth;
-      const transition = startSiteViewTransition(() => {
-        liveCard.style.viewTransitionName = "";
-        flushSync(() => {
-          dispatchRoute({ type: "navigate", view: nextRoute });
+      let transition: Pick<ViewTransition, "finished">;
+      try {
+        transition = startSiteViewTransition(() => {
+          liveCard.style.viewTransitionName = "";
+          flushSync(() => {
+            dispatchRoute({ type: "navigate", view: nextRoute });
+          });
+          scrollTopInstant();
+          const hero = document.getElementById("detail-hero");
+          if (hero) hero.style.viewTransitionName = "morph";
+          const body = document.querySelector<HTMLElement>(".detail-body");
+          if (body) body.style.viewTransitionName = "detail-body-enter";
         });
-        scrollTopInstant();
-        const hero = document.getElementById("detail-hero");
-        if (hero) hero.style.viewTransitionName = "morph";
-        const body = document.querySelector<HTMLElement>(".detail-body");
-        if (body) body.style.viewTransitionName = "detail-body-enter";
-      });
+      } catch {
+        commitDirect();
+        return;
+      }
       transition.finished.finally(() => {
         const hero = document.getElementById("detail-hero");
         if (hero) hero.style.viewTransitionName = "";
@@ -271,10 +283,18 @@ export function useDetailNavigation({
         hero.style.viewTransitionName = "morph";
         void hero.offsetWidth;
       }
-      const transition = startSiteViewTransition(() => {
-        const card = commit();
-        if (card) card.style.viewTransitionName = "morph";
-      });
+      let transition: Pick<ViewTransition, "finished">;
+      try {
+        transition = startSiteViewTransition(() => {
+          const card = commit();
+          if (card) card.style.viewTransitionName = "morph";
+        });
+      } catch {
+        if (hero) hero.style.viewTransitionName = "";
+        document.documentElement.dataset.dir = "";
+        commit();
+        return Promise.resolve();
+      }
       transition.finished.finally(() => {
         const card = sourceId
           ? document.querySelector<HTMLElement>(`.card[data-id="${sourceId}"]`)
@@ -341,14 +361,25 @@ export function useDetailNavigation({
       if (detailIdRef.current) scrollTopInstant();
       const body = document.querySelector<HTMLElement>(".detail-body");
       if (body) body.style.viewTransitionName = "detail-body";
-      const transition = startSiteViewTransition(() => {
+      let transition: Pick<ViewTransition, "finished">;
+      try {
+        transition = startSiteViewTransition(() => {
+          flushSync(() => {
+            dispatchRoute({ type: "navigate", view: nextRoute });
+          });
+          scrollTopInstant();
+          const nextBody = document.querySelector<HTMLElement>(".detail-body");
+          if (nextBody) nextBody.style.viewTransitionName = "detail-body";
+        });
+      } catch {
+        if (body) body.style.viewTransitionName = "";
+        document.documentElement.dataset.dir = "";
         flushSync(() => {
           dispatchRoute({ type: "navigate", view: nextRoute });
         });
         scrollTopInstant();
-        const nextBody = document.querySelector<HTMLElement>(".detail-body");
-        if (nextBody) nextBody.style.viewTransitionName = "detail-body";
-      });
+        return;
+      }
       transition.finished.finally(() => {
         const nextBody = document.querySelector<HTMLElement>(".detail-body");
         if (nextBody) nextBody.style.viewTransitionName = "";

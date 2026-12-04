@@ -77,7 +77,15 @@ export function OilBookPromo({ isEn }: { readonly isEn: boolean }) {
           {COVERS.map((cover) => (
             <div className="oil-book-promo-book" key={cover}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/assets/oil-book/${cover}.webp`} alt="" width="720" height="960" />
+              <img
+                src={`/assets/oil-book/${cover}.webp`}
+                alt=""
+                width="720"
+                height="960"
+                loading="lazy"
+                decoding="async"
+                fetchPriority="low"
+              />
             </div>
           ))}
         </div>

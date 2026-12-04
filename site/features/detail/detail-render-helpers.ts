@@ -2,7 +2,7 @@ import type { AppEntry, AppLocale } from "../../app-types";
 import { getClientEntry, hasClientEntry } from "../../catalog/client-catalog.ts";
 import type { UsageItem } from "../../../src/content/model/types.ts";
 import { renderMockSource } from "../../catalog/render-mock-source.ts";
-import { entryPath } from "../../routes";
+import { entryPath } from "../../routes.ts";
 import { styleIconify } from "../../style-icons.ts";
 
 const DEMO_HTML_CACHE = new Map<string, string>();
@@ -76,8 +76,20 @@ export function usageItems(
     .join("");
 }
 
+function deferListPreviewImages(html: string): string {
+  if (!html.includes("<img")) return html;
+  return html.replace(/<img\b([^>]*)>/gi, (match, attrs: string) => {
+    let nextAttrs = attrs;
+    if (!/\bloading\s*=/i.test(nextAttrs)) nextAttrs += ' loading="lazy"';
+    if (!/\bdecoding\s*=/i.test(nextAttrs)) nextAttrs += ' decoding="async"';
+    if (!/\bfetchpriority\s*=/i.test(nextAttrs)) nextAttrs += ' fetchpriority="low"';
+    return `<img${nextAttrs}>`;
+  });
+}
+
 export function renderDemo(c: AppEntry, isDetail: boolean, isEn: boolean): string {
-  const cacheKey = `${c.id}|${isDetail ? "d" : "l"}|${isEn ? "en" : "zh"}`;
+  const hasDetailDemo = Boolean(isEn ? c.en?.demoDetail || c.demoDetail : c.demoDetail);
+  const cacheKey = `${c.id}|${isDetail ? (hasDetailDemo ? "d1" : "d0") : "l"}|${isEn ? "en" : "zh"}`;
   const cached = DEMO_HTML_CACHE.get(cacheKey);
   if (cached !== undefined) return cached;
 
@@ -88,7 +100,8 @@ export function renderDemo(c: AppEntry, isDetail: boolean, isEn: boolean): strin
   } else {
     html = (isDetail && c.demoDetail) || c.demo || "";
   }
-  const result = c.cat === "设计风格" ? styleIconify(html) : html;
+  const iconified = c.cat === "设计风格" ? styleIconify(html) : html;
+  const result = isDetail ? iconified : deferListPreviewImages(iconified);
   DEMO_HTML_CACHE.set(cacheKey, result);
   return result;
 }

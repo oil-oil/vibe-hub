@@ -3,7 +3,29 @@
  * Hydrated details are published through an immutable external-store snapshot.
  */
 import { DETAIL_ENTRY_REVISIONS, LIST_ENTRIES } from "./generated/list-entries.ts";
+import { DETAIL_PAYLOAD_FORMAT_VERSION } from "../../src/content/model/payload.ts";
 import type { CatalogDetail, CatalogListItem } from "../../src/content/model/types.ts";
+
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/**
+ * Lightweight runtime envelope guard for build-validated static detail JSON.
+ * Full Zod schema validation runs at build/CI time (`validate:schemas` + `validate:artifacts`);
+ * avoiding a runtime Zod import eliminates a ~91 kB serial waterfall on the first card click.
+ */
+function parseClientDetailPayload(payload: unknown, expectedId: string): CatalogDetail | null {
+  if (!isPlainRecord(payload)) return null;
+  if (payload.__formatVersion !== DETAIL_PAYLOAD_FORMAT_VERSION) return null;
+  if (typeof payload.__revision !== "string" || payload.__revision.trim().length === 0) return null;
+  if (payload.__entryId !== expectedId) return null;
+  const entry = payload.entry;
+  if (!isPlainRecord(entry) || Object.keys(entry).length === 0) return null;
+  if (entry.en !== undefined && !isPlainRecord(entry.en)) return null;
+  if (entry.usageMocks !== undefined && !isPlainRecord(entry.usageMocks)) return null;
+  return entry as CatalogDetail;
+}
 
 export type ClientCatalogEntry = Readonly<
   Omit<CatalogListItem & CatalogDetail, "en"> & {
@@ -104,17 +126,14 @@ function fetchEntryDetailPayload(id: string): Promise<CatalogDetail> {
       if (!response.ok) {
         throw new Error(`Failed to load catalog details (${response.status})`);
       }
-      const [{ DetailPayloadSchema }, payload] = await Promise.all([
-        import("../../src/content/model/schemas.ts"),
-        response.json(),
-      ]);
-      const parsed = DetailPayloadSchema.safeParse(payload);
-      if (!parsed.success || parsed.data.__entryId !== id) {
+      const payload: unknown = await response.json();
+      const entry = parseClientDetailPayload(payload, id);
+      if (!entry) {
         throw new Error(`Incompatible catalog detail payload (${id})`);
       }
       /* A new deployment may answer an older bundle's cache-busted URL.
        * Compatible format versions intentionally roll forward across revisions. */
-      return parsed.data.entry;
+      return entry;
     })
     .catch((error: unknown) => {
       /* A transient request or deployment-edge failure must be retryable. */

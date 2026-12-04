@@ -221,6 +221,9 @@ export function SiteShellClient(props: SiteAppProps) {
   catalogEntriesRef.current = catalogEntries;
   const goDetailRef = useRef(goDetail);
   goDetailRef.current = goDetail;
+  const handleCatalogGoDetail = useCallback((id: string) => {
+    void goDetailRef.current(id, "next");
+  }, []);
 
   const { onRootClick, onRootKeyDown, onRootOver, onRootOut, onPointerDown } = createDemoDelegation(
     {
@@ -407,13 +410,11 @@ export function SiteShellClient(props: SiteAppProps) {
             entryName={entryName}
             groups={groups}
             favoriteCount={favorites.length}
+            favoriteIds={favoriteIds}
             isEn={isEn}
-            isFavorite={(id) => favoriteIds.has(id)}
             macroCounts={macroCounts}
             onGoFavorites={goFavoritesPage}
-            onGoDetail={(id) => {
-              goDetail(id, "next");
-            }}
+            onGoDetail={handleCatalogGoDetail}
             onPrefetch={prefetchEntryNavigation}
             onSelectCategory={scrollToCategory}
             onSelectMacro={selectCatalogMacro}
