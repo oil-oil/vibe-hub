@@ -112,7 +112,7 @@ export default defineTerm({
     },
   },
   detailKind: "testing-delivery-concept",
-  demo: '<div class="testing-delivery-preview tdv-visual-regression"><header><span>pricing-390px.png</span><b class="is-fail">14.2% diff</b></header><section><div><small>Baseline</small><i></i><em></em></div><div><small>Diff</small><i></i><em class="is-shift"></em></div></section><footer>E2E ✓ · 像素比对 × 按钮溢出</footer></div>',
+  demo: '<div class="testing-delivery-preview tdv-visual-regression"><header><span>pricing-390px.png</span><b class="is-fail">14.2% diff</b></header><section><div><small>Baseline</small><i></i><em></em></div><div class="is-diff"><small>Diff</small><i></i><span class="tdv-vr-mask"><em class="is-shift"></em></span></div></section><footer>E2E ✓ · 像素比对 × 按钮溢出</footer></div>',
   modules: [
     {
       type: "concept-visual",
@@ -150,7 +150,7 @@ export default defineTerm({
     tagline:
       "Visual regression testing compares rendered page screenshots pixel by pixel before and after a change to catch layout shifts, overlap, and styling breakage.",
     desc: "After editing shared buttons or dark-mode tokens, new desktop and 390px mobile screenshots are diffed against approved baselines to highlight changed regions. It catches broken UI that functional tests miss, but dynamic timestamps, animations, or intentional redesigns also create diffs, so test data must be frozen and diffs reviewed before updating baselines.",
-    demo: '<div class="testing-delivery-preview tdv-visual-regression"><header><span>pricing-390px.png</span><b class="is-fail">14.2% diff</b></header><section><div><small>Baseline</small><i></i><em></em></div><div><small>Diff</small><i></i><em class="is-shift"></em></div></section><footer>E2E ✓ · Pixel diff × Button overflow</footer></div>',
+    demo: '<div class="testing-delivery-preview tdv-visual-regression"><header><span>pricing-390px.png</span><b class="is-fail">14.2% diff</b></header><section><div><small>Baseline</small><i></i><em></em></div><div class="is-diff"><small>Diff</small><i></i><span class="tdv-vr-mask"><em class="is-shift"></em></span></div></section><footer>E2E ✓ · Pixel diff × Button overflow</footer></div>',
     learning: {
       assumes:
         "You have seen pages where buttons still click fine even though the layout broke or overlapped.",

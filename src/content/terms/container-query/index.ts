@@ -105,7 +105,7 @@ export default defineTerm({
     },
   },
   detailKind: "foundation-concept",
-  demo: '<div class="fe-card"><div class="fe-card-head"><strong>同屏不同槽位自适应</strong><span class="fe-card-tag ok">@container</span></div><div class="fe-card-cq-slots"><div class="fe-card-cq-box"><span>窄侧栏 240px</span><b>自动竖排</b></div><div class="fe-card-cq-box"><span>主内容区 500px</span><b>自动横排</b></div></div></div>',
+  demo: '<div class="fe-mini fe-cq-mini"><div class="fe-cq-mini-slot is-narrow"><small>240px 侧栏</small><div class="fe-cq-mini-card is-col"><i class="fe-cq-mini-pic"></i><div class="fe-cq-mini-txt"><b></b><span></span><em>查看</em></div></div></div><div class="fe-cq-mini-slot is-wide"><small>500px 主栏</small><div class="fe-cq-mini-card is-row"><i class="fe-cq-mini-pic"></i><div class="fe-cq-mini-txt"><b></b><span></span><em>查看</em></div></div></div></div>',
   modules: [
     {
       type: "concept-visual",
@@ -143,7 +143,7 @@ export default defineTerm({
     tagline:
       "A CSS rule that lets a component adapt its layout to the width of its own parent container rather than the entire browser viewport.",
     desc: "When one card lives in both a 760px main column and a 240px sidebar, `@media` only sees the 1280px desktop window and cramps the sidebar copy. Declaring `container-type: inline-size` on the slot wrapper and styling with `@container` lets the card switch between stacked and horizontal layouts automatically. Container queries complement page-level viewport breakpoints rather than replacing full-page navigation rules.",
-    demo: '<div class="fe-card"><div class="fe-card-head"><strong>Same screen, different slots</strong><span class="fe-card-tag ok">@container</span></div><div class="fe-card-cq-slots"><div class="fe-card-cq-box"><span>Sidebar 240px</span><b>Stacks vertically</b></div><div class="fe-card-cq-box"><span>Main 500px</span><b>Horizontal row</b></div></div></div>',
+    demo: '<div class="fe-mini fe-cq-mini"><div class="fe-cq-mini-slot is-narrow"><small>240px Sidebar</small><div class="fe-cq-mini-card is-col"><i class="fe-cq-mini-pic"></i><div class="fe-cq-mini-txt"><b></b><span></span><em>View</em></div></div></div><div class="fe-cq-mini-slot is-wide"><small>500px Main</small><div class="fe-cq-mini-card is-row"><i class="fe-cq-mini-pic"></i><div class="fe-cq-mini-txt"><b></b><span></span><em>View</em></div></div></div></div>',
     learning: {
       assumes:
         "You already use media queries to adjust column counts between desktop and mobile screens.",

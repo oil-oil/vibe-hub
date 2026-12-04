@@ -106,7 +106,7 @@ export default defineTerm({
     },
   },
   detailKind: "foundation-concept",
-  demo: '<div class="fe-card"><div class="fe-card-head"><strong>手机满屏高度对比</strong><span class="fe-card-tag ok">100dvh</span></div><div class="fe-card-viewport-grid"><div class="fe-card-phone is-bad"><small>100vh</small><span class="fe-mini-btn">按钮被挡住</span><span class="fe-mini-bar">浏览器地址栏</span></div><div class="fe-card-phone"><small>100dvh</small><span class="fe-mini-btn">按钮完整可见</span><span class="fe-mini-bar">浏览器地址栏</span></div></div></div>',
+  demo: '<div class="fe-mini fe-vp-mini"><div class="fe-vp-mini-phone is-bad"><div class="fe-vp-mini-top"><span>100vh</span><em>遮挡</em></div><div class="fe-vp-mini-scr"><div class="fe-vp-mini-lines"><i></i><i class="is-short"></i></div><div class="fe-vp-mini-cta is-cut">立即开始</div><div class="fe-vp-mini-bar">地址栏</div></div></div><div class="fe-vp-mini-phone is-ok"><div class="fe-vp-mini-top"><span>100dvh</span><em>贴合</em></div><div class="fe-vp-mini-scr"><div class="fe-vp-mini-lines"><i></i><i class="is-short"></i></div><div class="fe-vp-mini-cta">立即开始</div><div class="fe-vp-mini-bar">地址栏</div></div></div></div>',
   modules: [
     {
       type: "concept-visual",
@@ -144,7 +144,7 @@ export default defineTerm({
     tagline:
       "The visible browser window area currently displaying a web page, which shrinks and expands on mobile as the address bar appears or hides.",
     desc: "Setting a mobile hero or chat screen to `height: 100vh` pushes its bottom button behind the browser toolbar when the address bar is expanded; using `100dvh` tracks the live visible height instead. The viewport is neither the full document height nor physical screen resolution, so verify mobile full-screen layouts with the address bar both expanded and collapsed.",
-    demo: '<div class="fe-card"><div class="fe-card-head"><strong>Mobile full-height check</strong><span class="fe-card-tag ok">100dvh</span></div><div class="fe-card-viewport-grid"><div class="fe-card-phone is-bad"><small>100vh</small><span class="fe-mini-btn">CTA clipped</span><span class="fe-mini-bar">Address bar</span></div><div class="fe-card-phone"><small>100dvh</small><span class="fe-mini-btn">CTA visible</span><span class="fe-mini-bar">Address bar</span></div></div></div>',
+    demo: '<div class="fe-mini fe-vp-mini"><div class="fe-vp-mini-phone is-bad"><div class="fe-vp-mini-top"><span>100vh</span><em>Clipped</em></div><div class="fe-vp-mini-scr"><div class="fe-vp-mini-lines"><i></i><i class="is-short"></i></div><div class="fe-vp-mini-cta is-cut">Get started</div><div class="fe-vp-mini-bar">Address bar</div></div></div><div class="fe-vp-mini-phone is-ok"><div class="fe-vp-mini-top"><span>100dvh</span><em>Fits</em></div><div class="fe-vp-mini-scr"><div class="fe-vp-mini-lines"><i></i><i class="is-short"></i></div><div class="fe-vp-mini-cta">Get started</div><div class="fe-vp-mini-bar">Address bar</div></div></div></div>',
     learning: {
       assumes:
         "You have opened full-screen landing or chat pages on both desktop and mobile browsers.",

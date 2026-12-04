@@ -18,11 +18,11 @@ export function ViewportVisual() {
   const [unit, setUnit] = useState<"vh" | "dvh">("vh");
   const [barExpanded, setBarExpanded] = useState(true);
 
-  const screenHeight = 320;
-  const topStatusHeight = 28;
-  const barHeight = barExpanded ? 54 : 22;
+  const screenHeight = 340;
+  const topStatusHeight = 32;
+  const barHeight = barExpanded ? 54 : 24;
   const visibleHeight = screenHeight - topStatusHeight - barHeight;
-  const pageHeight = unit === "vh" ? screenHeight - topStatusHeight - 22 : visibleHeight;
+  const pageHeight = unit === "vh" ? screenHeight - topStatusHeight - 24 : visibleHeight;
   const clippedPx = Math.max(0, pageHeight - visibleHeight);
 
   return (
@@ -65,6 +65,7 @@ export function ViewportVisual() {
         >
           <div className="fe-phone-status">
             <span>9:41</span>
+            <i className="fe-phone-notch" aria-hidden="true" />
             <span>5G</span>
           </div>
           <div className="fe-vp-window" style={{ height: `${screenHeight - topStatusHeight}px` }}>
@@ -72,20 +73,38 @@ export function ViewportVisual() {
               className={`fe-vp-page${clippedPx > 0 ? " is-clipped" : " is-fit"}`}
               style={{ height: `${pageHeight}px` }}
             >
-              <div className="fe-vp-hero">
-                <strong>{t(locale, "欢迎使用记账助手", "Welcome to Ledger")}</strong>
-                <span>
-                  {t(locale, "30 秒完成本周账单整理", "Organize this week's receipts in 30s")}
-                </span>
+              <div className="fe-vp-app-top">
+                <div className="fe-vp-app-head">
+                  <strong>{t(locale, "记账助手", "Ledger")}</strong>
+                  <span className="fe-vp-pill">{t(locale, "本周账单", "This week")}</span>
+                </div>
+                <div className="fe-vp-summary">
+                  <div className="fe-vp-summary-num">
+                    <span>{t(locale, "已记录支出", "Total spent")}</span>
+                    <strong>{t(locale, "¥ 642", "$142")}</strong>
+                  </div>
+                  <div className="fe-vp-entry-list">
+                    <div className="fe-vp-entry">
+                      <span>{t(locale, "手冲咖啡", "Pour-over coffee")}</span>
+                      <em>{t(locale, "-¥32", "-$5")}</em>
+                    </div>
+                    <div className="fe-vp-entry">
+                      <span>{t(locale, "地铁通勤", "Subway pass")}</span>
+                      <em>{t(locale, "-¥18", "-$3")}</em>
+                    </div>
+                  </div>
+                </div>
               </div>
               <div className="fe-vp-cta-wrap">
                 <span className={`fe-vp-cta${clippedPx > 0 ? " danger" : ""}`}>
-                  {t(locale, "立即开始", "Get started")}
+                  {t(locale, "立即记一笔", "Add expense")}
                 </span>
               </div>
             </div>
             <div className="fe-vp-chrome" style={{ height: `${barHeight}px` }}>
-              <span>{barExpanded ? "ledger.example.com" : "ledger.example"}</span>
+              <span className="fe-vp-url">
+                {barExpanded ? "ledger.example.com" : "ledger.example"}
+              </span>
             </div>
           </div>
         </div>
@@ -173,16 +192,46 @@ export function SafeAreaVisual() {
       <div className="fe-split-grid">
         {orientation === "portrait" ? (
           <div className="fe-phone-shell fe-sa-portrait">
-            <div className="fe-sa-island" aria-hidden="true" />
+            <div className="fe-phone-status">
+              <span>9:41</span>
+              <i className="fe-phone-notch" aria-hidden="true" />
+              <span>5G</span>
+            </div>
             <div className="fe-sa-screen-body">
-              <div className="fe-sa-safe-outline">
-                <span>{t(locale, "安全可交互区域", "Safe interactive zone")}</span>
+              <div className="fe-sa-app-body">
+                <div className="fe-sa-app-head">
+                  <strong>{t(locale, "确认订单", "Order Summary")}</strong>
+                  <span>{t(locale, "2 件商品", "2 items")}</span>
+                </div>
+                <div className="fe-sa-order-list">
+                  <div className="fe-sa-order-item">
+                    <i className="fe-sa-item-dot" aria-hidden="true" />
+                    <div>
+                      <strong>{t(locale, "设计系统手册", "Design System Guide")}</strong>
+                      <span>{t(locale, "电子版 + 组件规范", "eBook + Figma specs")}</span>
+                    </div>
+                    <em>{t(locale, "¥98", "$29")}</em>
+                  </div>
+                  <div className="fe-sa-order-item">
+                    <i className="fe-sa-item-dot is-alt" aria-hidden="true" />
+                    <div>
+                      <strong>{t(locale, "布局模板合集", "Layout Starter Kit")}</strong>
+                      <span>{t(locale, "16 套响应式页", "16 responsive templates")}</span>
+                    </div>
+                    <em>{t(locale, "¥30", "$10")}</em>
+                  </div>
+                </div>
               </div>
               <div className={`fe-sa-bottom-bar${safeOn ? " is-safe" : " is-unsafe"}`}>
                 <div className="fe-sa-bar-content">
-                  <span>¥ 128</span>
+                  <span>{t(locale, "¥ 128", "$39")}</span>
                   <span className="fe-sa-cta">{t(locale, "立即结算", "Checkout")}</span>
                 </div>
+                {safeOn && (
+                  <div className="fe-sa-inset-strip">
+                    <code>env(safe-area-inset-bottom)</code>
+                  </div>
+                )}
               </div>
             </div>
             <div className="fe-sa-home-bar" aria-hidden="true" />
@@ -193,9 +242,25 @@ export function SafeAreaVisual() {
             <div className={`fe-sa-land-nav${safeOn ? " is-safe" : " is-unsafe"}`}>
               <span className="fe-sa-back-btn">{t(locale, "← 返回", "← Back")}</span>
               <strong>{t(locale, "课程播放页", "Lesson Player")}</strong>
+              <span className="fe-sa-land-tag">03 / 12</span>
             </div>
             <div className="fe-sa-land-body">
-              <span>{t(locale, "主内容区（横屏全宽）", "Main video stage (landscape)")}</span>
+              <div className="fe-sa-player">
+                <div className="fe-sa-player-screen">
+                  <span className="fe-sa-play-dot" aria-hidden="true">
+                    ▶
+                  </span>
+                  <span>
+                    {t(locale, "第 3 节 · 全面屏安全区适配", "Lesson 3 · Edge-to-edge Safe Areas")}
+                  </span>
+                </div>
+                <div className="fe-sa-player-bar">
+                  <div className="fe-sa-player-track">
+                    <i />
+                  </div>
+                  <span>04:12 / 12:30</span>
+                </div>
+              </div>
             </div>
           </div>
         )}
@@ -298,9 +363,14 @@ export function StackingContextVisual() {
 
       <div className="fe-split-grid">
         <div className="fe-sc-canvas">
-          <div className="fe-sc-card-a" style={wrapperStyle}>
+          <div className={`fe-sc-card-a${trapped ? " is-trapped" : ""}`} style={wrapperStyle}>
             <div className="fe-sc-card-head">
-              <strong>{t(locale, "顶部筛选区 A", "Filter Bar A")}</strong>
+              <div className="fe-sc-title-row">
+                <strong>{t(locale, "顶部筛选区 A", "Filter Bar A")}</strong>
+                <span className="fe-sc-filter-pill">
+                  {t(locale, "状态：全部 ▾", "Status: All ▾")}
+                </span>
+              </div>
               <code>
                 {mode === "none"
                   ? "z-index: auto"
@@ -310,26 +380,48 @@ export function StackingContextVisual() {
               </code>
             </div>
             <div className="fe-sc-dropdown">
-              <strong>{t(locale, "筛选下拉菜单", "Filter Dropdown")}</strong>
-              <code>z-index: 9999</code>
-              <span>{t(locale, "· 仅看进行中", "· In progress only")}</span>
-              <span>{t(locale, "· 仅看已完成", "· Completed only")}</span>
+              <div className="fe-sc-drop-head">
+                <strong>{t(locale, "筛选下拉菜单", "Filter Dropdown")}</strong>
+                <code>z-index: 9999</code>
+              </div>
+              <div className="fe-sc-drop-item is-active">
+                <span>✓ {t(locale, "仅看进行中", "In progress only")}</span>
+                <em>12</em>
+              </div>
+              <div className="fe-sc-drop-item">
+                <span>○ {t(locale, "仅看已完成", "Completed only")}</span>
+                <em>28</em>
+              </div>
+              <div className="fe-sc-drop-item">
+                <span>○ {t(locale, "已归档项目", "Archived items")}</span>
+                <em>9</em>
+              </div>
             </div>
           </div>
 
-          <div className="fe-sc-card-b">
+          <div className={`fe-sc-card-b${trapped ? " is-covering" : ""}`}>
             <div className="fe-sc-card-head">
               <strong>{t(locale, "下方内容卡 B", "Content Card B")}</strong>
               <code>position: relative; z-index: 2</code>
             </div>
-            <p>
+            <div className="fe-sc-card-b-meta">
+              <span>{t(locale, "Q4 发版进度 · 78%", "Q4 Release Progress · 78%")}</span>
+              <div className="fe-sc-progress" aria-hidden="true">
+                <i />
+              </div>
+            </div>
+            <p className={trapped ? "fe-sc-verdict is-bad" : "fe-sc-verdict is-ok"}>
               {trapped
                 ? t(
                     locale,
-                    "我只有 z-index: 2，但把 9999 盖住了",
-                    "I only have z-index: 2, yet I cover 9999",
+                    "只有 z-index: 2，但把上方 9999 菜单压住了",
+                    "Only z-index: 2, yet it covers the 9999 dropdown",
                   )
-                : t(locale, "下拉菜单正常浮在我上方", "The dropdown floats cleanly above me")}
+                : t(
+                    locale,
+                    "下拉菜单正常浮在内容卡上方",
+                    "Dropdown floats cleanly above this card",
+                  )}
             </p>
           </div>
         </div>
@@ -387,26 +479,67 @@ export function StackingContextVisual() {
   );
 }
 
-/* ---- 4. 容器查询：@container vs @media ---- */
+/* ---- 4. 容器查询：@container vs @media（同屏宽主栏 + 窄侧栏实时对比 + 宽度滑块） ---- */
+
+function CourseCardMock({
+  locale,
+  horizontal,
+  cramped,
+}: {
+  locale: "zh" | "en";
+  horizontal: boolean;
+  cramped: boolean;
+}) {
+  return (
+    <div
+      className={`fe-cq-card${horizontal ? " is-row" : " is-col"}${cramped ? " is-cramped" : ""}`}
+    >
+      <div className="fe-cq-thumb" aria-hidden="true">
+        <div className="fe-cq-thumb-ui">
+          <span className="fe-cq-thumb-bar" />
+          <div className="fe-cq-thumb-grid">
+            <i />
+            <i />
+          </div>
+        </div>
+      </div>
+      <div className="fe-cq-meta">
+        <strong>{t(locale, "设计系统入门指南", "Design System Starter Guide")}</strong>
+        <p className="fe-cq-sub">
+          {t(locale, "12 节实战 · 含组件标注", "12 lessons · Component specs")}
+        </p>
+        <button type="button" className="fe-cq-btn">
+          {t(locale, "查看课程", "Open guide")}
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export function ContainerQueryVisual() {
   const locale = useFeLocale();
   const [strategy, setStrategy] = useState<"media" | "container">("container");
-  const [slotWidth, setSlotWidth] = useState<240 | 340 | 500>(240);
+  const [mainWidth, setMainWidth] = useState<number>(460);
 
-  const isHorizontal = strategy === "media" ? true : slotWidth >= 380;
-  const cramped = strategy === "media" && slotWidth < 380;
+  const breakpoint = 360;
+  const sidebarWidth = 220;
+
+  const mainHorizontal = strategy === "media" ? true : mainWidth >= breakpoint;
+  const mainCramped = strategy === "media" && mainWidth < breakpoint;
+
+  const sideHorizontal = strategy === "media" ? true : sidebarWidth >= breakpoint;
+  const sideCramped = strategy === "media";
 
   return (
     <VisualStage
       label={t(
         locale,
-        "保持桌面窗口 1280px 不变，改变卡片父容器宽度，对比媒体查询与容器查询",
-        "Keep the desktop window fixed at 1280px while changing the parent slot width to compare @media and @container",
+        "保持桌面窗口 1280px 不变，同屏对比宽主栏与窄侧栏里的同一张卡片，并拖动滑块改变主栏宽度",
+        "Keep the desktop window fixed at 1280px to compare the same card in a wide main slot and a narrow sidebar, and drag the slider to resize the main slot",
       )}
       className="wf-stage fe-stage"
-      onPrevious={() => setSlotWidth((prev) => (prev === 500 ? 340 : 240))}
-      onNext={() => setSlotWidth((prev) => (prev === 240 ? 340 : 500))}
+      onPrevious={() => setStrategy((prev) => (prev === "media" ? "container" : "media"))}
+      onNext={() => setStrategy((prev) => (prev === "media" ? "container" : "media"))}
     >
       <div className="fe-control-bar">
         <SceneControls
@@ -418,79 +551,89 @@ export function ContainerQueryVisual() {
           value={strategy === "media" ? 0 : 1}
           onChange={(index) => setStrategy(index === 0 ? "media" : "container")}
         />
-        <SceneControls
-          label={t(locale, "切换卡片所在槽位", "Switch card slot width")}
-          items={[
-            t(locale, "窄侧栏 240px", "Sidebar 240px"),
-            t(locale, "分栏 340px", "Split 340px"),
-            t(locale, "主栏 500px", "Main 500px"),
-          ]}
-          value={slotWidth === 240 ? 0 : slotWidth === 340 ? 1 : 2}
-          onChange={(index) => setSlotWidth(index === 0 ? 240 : index === 1 ? 340 : 500)}
-        />
+        <label className="fe-cq-slider-wrap">
+          <span>{t(locale, `主栏宽度：${mainWidth}px`, `Main slot: ${mainWidth}px`)}</span>
+          <input
+            type="range"
+            min={240}
+            max={500}
+            step={10}
+            value={mainWidth}
+            onChange={(event) => setMainWidth(Number(event.target.value))}
+            aria-label={t(locale, "拖动调整主栏容器宽度", "Drag to resize main container width")}
+          />
+        </label>
       </div>
 
       <div className="fe-cq-browser">
         <div className="fe-cq-bar">
-          <span>
-            {t(
-              locale,
-              "浏览器窗口宽度：固定 1280px（桌面端）",
-              "Browser viewport: fixed 1280px (desktop)",
-            )}
-          </span>
+          <div className="fe-cq-bar-title">
+            <span className="fe-cq-dots" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span>
+              {t(
+                locale,
+                "浏览器窗口宽度：固定 1280px（桌面端）",
+                "Browser viewport: fixed 1280px (desktop)",
+              )}
+            </span>
+          </div>
           <code>
-            {strategy === "media" ? "@media (min-width: 768px)" : "@container (min-width: 380px)"}
+            {strategy === "media" ? "@media (min-width: 768px)" : "@container (min-width: 360px)"}
           </code>
         </div>
 
-        <div className="fe-cq-stage-area">
-          <div className="fe-cq-slot" style={{ width: `min(100%, ${slotWidth}px)` }}>
-            <div className="fe-cq-slot-ruler">
-              <span>
-                {t(locale, `父容器宽度：${slotWidth}px`, `Container width: ${slotWidth}px`)}
-              </span>
-              <strong className={cramped ? "fe-bad" : "fe-ok"}>
-                {cramped
-                  ? t(locale, "横排硬挤", "Cramped horizontal")
-                  : isHorizontal
-                    ? t(locale, "宽容器 → 横排", "Wide slot → Horizontal")
-                    : t(locale, "窄容器 → 竖排", "Narrow slot → Stacked")}
-              </strong>
+        <div className="fe-cq-workspace">
+          <div className="fe-cq-pane fe-cq-pane-main">
+            <div className="fe-cq-slot" style={{ width: `min(100%, ${mainWidth}px)` }}>
+              <div className="fe-cq-slot-ruler">
+                <span>
+                  {t(locale, `主内容区 · ${mainWidth}px`, `Main column · ${mainWidth}px`)}
+                </span>
+                <strong className={mainCramped ? "fe-bad" : "fe-ok"}>
+                  {mainCramped
+                    ? t(locale, "横排硬挤", "Cramped row")
+                    : mainHorizontal
+                      ? t(locale, "宽槽位 → 横排", "Wide → Row")
+                      : t(locale, "窄槽位 → 竖排", "Narrow → Stack")}
+                </strong>
+              </div>
+              <CourseCardMock locale={locale} horizontal={mainHorizontal} cramped={mainCramped} />
             </div>
-            <div
-              className={`fe-cq-card${isHorizontal ? " is-row" : " is-col"}${cramped ? " is-cramped" : ""}`}
-            >
-              <div className="fe-cq-thumb" aria-hidden="true">
-                UI
+          </div>
+
+          <div className="fe-cq-pane fe-cq-pane-side">
+            <div className="fe-cq-slot fe-cq-slot-side">
+              <div className="fe-cq-slot-ruler">
+                <span>
+                  {t(locale, `窄侧边栏 · ${sidebarWidth}px`, `Sidebar · ${sidebarWidth}px`)}
+                </span>
+                <strong className={sideCramped ? "fe-bad" : "fe-ok"}>
+                  {sideCramped
+                    ? t(locale, "横排硬挤", "Cramped row")
+                    : t(locale, "自动竖排", "Auto stack")}
+                </strong>
               </div>
-              <div className="fe-cq-meta">
-                <strong>{t(locale, "设计系统入门指南", "Design System Starter Guide")}</strong>
-                <span>{t(locale, "12 节实战 · 含组件标注", "12 lessons · Component specs")}</span>
-                <span className="fe-cq-btn">{t(locale, "查看课程", "Open guide")}</span>
-              </div>
+              <CourseCardMock locale={locale} horizontal={sideHorizontal} cramped={sideCramped} />
             </div>
           </div>
         </div>
 
         <p className="fe-explain">
-          {cramped
+          {strategy === "media"
             ? t(
                 locale,
-                "浏览器窗口仍是 1280px，@media 以为空间很宽，强行保持左右横排，把窄侧栏里的标题和按钮挤成一团。",
-                "Because the viewport is still 1280px, @media assumes plenty of space and forces a horizontal row inside a 240px sidebar.",
+                "桌面窗口仍是 1280px，@media 以为空间很宽，强行把右侧 220px 侧栏里的卡片也保持横排，标题和按钮立刻挤成一团。",
+                "Because the desktop viewport stays at 1280px, @media forces a horizontal row inside the 220px sidebar as well, squeezing the title and button.",
               )
-            : strategy === "container"
-              ? t(
-                  locale,
-                  "父容器声明 container-type: inline-size 后，同一张卡片会根据自己所在槽位（240px / 340px / 500px）自动切换竖排或横排。",
-                  "With container-type: inline-size on the parent, the same card switches cleanly between stacked and horizontal layouts based on its actual slot width.",
-                )
-              : t(
-                  locale,
-                  "在 500px 主栏里横排刚好合适；把同一张卡片拖进 240px 侧栏试试，就能看出 @media 的局限。",
-                  "Horizontal fits inside a 500px main column; switch the slot to 240px to see where @media breaks down.",
-                )}
+            : t(
+                locale,
+                "同一份卡片代码放进两个槽位：主栏宽于 360px 时横排展开，220px 侧栏自动切竖排；向左拖动上方滑块把主栏拉窄到 360px 以下，主栏卡片也会立刻自动变竖排。",
+                "The exact same card adapts per slot: horizontal above 360px in the main column and stacked inside the 220px sidebar. Drag the slider below 360px to watch the main card flip automatically.",
+              )}
         </p>
       </div>
     </VisualStage>

@@ -105,7 +105,7 @@ export default defineTerm({
     },
   },
   detailKind: "foundation-concept",
-  demo: '<div class="fe-card"><div class="fe-card-head"><strong>弹窗键盘焦点闭环</strong><span class="fe-card-tag ok">Tab 循环</span></div><div class="fe-card-ft-loop"><span class="is-on">× 关闭</span><span>→</span><span>取消</span><span>→</span><span>确认 ↺</span></div></div>',
+  demo: '<div class="fe-mini fe-ft-mini"><div class="fe-ft-mini-bg" aria-hidden="true"><div class="fe-ft-mini-nav"><i></i><i></i></div><div class="fe-ft-mini-lines"><i></i><i class="is-short"></i></div></div><div class="fe-ft-mini-modal"><div class="fe-ft-mini-mhead"><b>确认删除项目？</b><span class="fe-ft-mini-btn is-ring">×</span></div><div class="fe-ft-mini-mfoot"><em class="fe-ft-mini-loop">Tab ↻</em><div class="fe-ft-mini-btns"><span class="fe-ft-mini-btn">取消</span><span class="fe-ft-mini-btn is-danger">删除</span></div></div></div></div>',
   modules: [
     {
       type: "concept-visual",
@@ -143,7 +143,7 @@ export default defineTerm({
     tagline:
       "An interaction guard that keeps keyboard Tab focus cycling inside an open modal or drawer and restores focus to the trigger control when closed.",
     desc: "When a delete-confirmation modal opens, focus should move inside it, wrap on `Tab` and `Shift+Tab` without leaking behind the backdrop, and return to the original trigger button on `Escape` or close. Focus traps belong strictly to blocking modal overlays—never to non-modal tooltips or persistent sidebars where users must stay free to reach the rest of the page.",
-    demo: '<div class="fe-card"><div class="fe-card-head"><strong>Modal keyboard loop</strong><span class="fe-card-tag ok">Tab wrap</span></div><div class="fe-card-ft-loop"><span class="is-on">× Close</span><span>→</span><span>Cancel</span><span>→</span><span>Confirm ↺</span></div></div>',
+    demo: '<div class="fe-mini fe-ft-mini"><div class="fe-ft-mini-bg" aria-hidden="true"><div class="fe-ft-mini-nav"><i></i><i></i></div><div class="fe-ft-mini-lines"><i></i><i class="is-short"></i></div></div><div class="fe-ft-mini-modal"><div class="fe-ft-mini-mhead"><b>Delete project?</b><span class="fe-ft-mini-btn is-ring">×</span></div><div class="fe-ft-mini-mfoot"><em class="fe-ft-mini-loop">Tab ↻</em><div class="fe-ft-mini-btns"><span class="fe-ft-mini-btn">Cancel</span><span class="fe-ft-mini-btn is-danger">Delete</span></div></div></div></div>',
     learning: {
       assumes: "You have moved across web buttons and dialogs using the Tab key.",
       outcome:
