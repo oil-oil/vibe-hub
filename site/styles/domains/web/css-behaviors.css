@@ -1,0 +1,207 @@
+/* CSS behaviors module：CSS 技巧（text-truncate / backdrop-blur / sticky） */
+
+/* ---- Text Truncate 文本截断 ---- */
+.trunc-demo { display: flex; gap: 12px; }
+.trunc-demo-card {
+  flex: 1; min-width: 0;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 12px;
+}
+.trunc-demo-card b { font-size: 12px; color: var(--text); }
+.trunc-demo-card p { font-size: 12px; line-height: 1.6; color: var(--text-2); margin: 6px 0 0; }
+.trunc-ellipsis {
+  display: block;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.trunc-clamp2 {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.trunc-anat { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.trunc-anat-item {
+  display: inline-block; font-size: 12px; color: var(--text-2);
+  background: var(--bg); border: 1px dashed var(--border); border-radius: 999px;
+  padding: 4px 10px;
+}
+.trunc-anat-result {
+  display: inline-block; max-width: 130px;
+  font-size: 12px; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border); border-radius: 5px;
+  padding: 4px 8px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.trunc-anat-plus { font-size: 13px; color: var(--text-3); }
+.trunc-v { display: inline-block; vertical-align: bottom; }
+.trunc-v-p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--text-2); }
+.trunc-v-tip {
+  position: relative; display: inline-flex; flex-direction: column;
+  align-items: flex-start; gap: 6px; padding-top: 26px;
+}
+.trunc-v-bubble {
+  position: absolute; top: 0; left: 0;
+  background: var(--inverse-bg); color: var(--inverse-text); font-size: 12px;
+  border-radius: 4px; padding: 2px 7px; white-space: nowrap;
+}
+
+/* ---- Backdrop Blur 毛玻璃 ---- */
+.glass-demo {
+  border-radius: 10px; padding: 34px 14px;
+  display: flex; justify-content: center;
+}
+.glass-demo-card {
+  background: rgba(255, 255, 255, .55);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, .6); border-radius: 10px;
+  padding: 10px 14px; box-shadow: 0 6px 20px rgba(29, 33, 41, .18);
+}
+.glass-demo-card b { display: block; font-size: 13px; color: var(--text); }
+.glass-demo-card p { font-size: 12px; color: var(--text-2); margin: 4px 0 8px; }
+.glass-demo-tag { font-size: 12px; color: var(--text-3); }
+.glass-anat { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.glass-anat-swatch {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 64px; height: 44px; border-radius: 8px;
+  border: 1px solid var(--border-light);
+  font-size: 12px; color: var(--text-2);
+}
+.glass-anat-frost {
+  background: repeating-linear-gradient(45deg, #eef2f7 0 5px, #e2e8f0 5px 10px);
+}
+.glass-anat-tintchip { color: #30343c; background: rgba(255, 255, 255, .55); border-style: dashed; }
+.glass-anat-final {
+  position: absolute; inset: 5px;
+  background: rgba(255, 255, 255, .55);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: #30343c;
+}
+.glass-anat-plus { font-size: 13px; color: var(--text-3); }
+.glass-v {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 96px; height: 52px; border-radius: 8px; overflow: hidden;
+}
+.glass-v-chip {
+  padding: 4px 10px; border-radius: 6px; font-size: 12px;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.glass-v-chip.light { background: rgba(255, 255, 255, .55); color: var(--text); }
+.glass-v-chip.dark { background: rgba(0, 0, 0, .4); color: #fff; }
+.glass-v-chip.strong {
+  background: rgba(255, 255, 255, .5); color: var(--text);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+}
+
+/* ---- Sticky 吸顶 ---- */
+.sticky-demo { display: flex; flex-direction: column; gap: 8px; }
+.sticky-demo-scroll {
+  height: 122px; overflow-y: auto;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+}
+.sticky-demo-head {
+  position: sticky; top: 0;
+  background: var(--brand-light); color: var(--brand);
+  font-size: 12px; font-weight: 600; padding: 5px 10px;
+}
+.sticky-demo-row {
+  padding: 6px 10px; font-size: 12px; color: var(--text-2);
+  background: var(--bg); border-bottom: 1px solid var(--border-light);
+}
+.sticky-demo-note { font-size: 12px; color: var(--text-3); }
+.sticky-anat { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sticky-anat-scroll {
+  display: block; width: 150px; height: 66px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  overflow: hidden;
+}
+.sticky-anat-bar {
+  display: block;
+  background: var(--brand-light); color: var(--brand);
+  font-size: 12px; font-weight: 600; padding: 4px 8px;
+}
+.sticky-anat-lines { display: flex; flex-direction: column; gap: 5px; padding: 7px 8px; }
+.sticky-anat-lines i { display: block; height: 5px; border-radius: 3px; background: #e5e6eb; }
+.sticky-anat-lines i:nth-child(2) { width: 72%; }
+.sticky-anat-lines i:nth-child(3) { width: 55%; }
+.sticky-anat-tag {
+  display: inline-block; font-size: 12px; color: var(--text-2);
+  background: var(--bg); border: 1px dashed var(--border); border-radius: 999px;
+  padding: 4px 10px;
+}
+.sticky-v {
+  display: inline-flex; flex-direction: column;
+  width: 84px; border: 1px solid var(--border); border-radius: 7px;
+  overflow: hidden; background: var(--bg);
+}
+.sticky-v-bar {
+  display: block; background: var(--brand-light); color: var(--brand);
+  font-size: 12px; font-weight: 600; padding: 3px 7px;
+}
+.sticky-v-bar.bottom { border-top: 1px solid var(--border-light); }
+.sticky-v-bar.sub { background: var(--bg-hover); color: var(--text); }
+.sticky-v-lines { display: flex; flex-direction: column; gap: 4px; padding: 5px 7px; }
+.sticky-v-lines i { display: block; height: 4px; border-radius: 2px; background: #e5e6eb; }
+.sticky-v-lines i:last-child { width: 64%; }
+
+/* ---- 场景图（sceneUI）公用 ---- */
+/* 模拟一个滚动的视口：内容溢出、被裁掉一截 */
+.sticky-sc-view {
+  position: relative; overflow: hidden;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+}
+/* 吸住的那一条：投影暗示它浮在内容之上 */
+.sticky-sc-stuck { position: relative; z-index: 2; box-shadow: 0 2px 6px rgba(0, 0, 0, .07); }
+/* 右侧假滚动条，暗示列表还能往下滚 */
+.sticky-sc-scroll {
+  position: absolute; top: 10px; right: 3px; z-index: 3;
+  width: 3px; height: 46px; border-radius: 2px; background: var(--border);
+}
+/* 毛玻璃视口：底图 + 玻璃层 */
+.glass-sc-view { position: relative; overflow: hidden; border-radius: 10px; }
+.glass-sc-frost {
+  background: rgba(255, 255, 255, .55);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, .6);
+}
+/* 截断场景里悬停可见的 tooltip 气泡 */
+.trunc-sc-bubble {
+  position: absolute; bottom: calc(100% + 8px); left: 0;
+  background: var(--inverse-bg); color: var(--inverse-text); font-size: 12px;
+  padding: 4px 10px; border-radius: 6px; white-space: nowrap;
+}
+.trunc-sc-bubble::after {
+  content: ""; position: absolute; top: 100%; left: 18px;
+  border: 5px solid transparent; border-top-color: var(--text);
+}
+
+/* 截断发生在示例文字里，示例卡片本身必须完整留在屏幕内。 */
+@media (max-width: 720px) {
+  .detail .trunc-sc-bubble {
+    position: relative;
+    display: block;
+    bottom: auto;
+    max-width: 100%;
+    margin-bottom: 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .detail .trunc-demo {
+    width: 100%;
+    min-width: 0;
+    flex-direction: column;
+  }
+  .detail .trunc-v-tip {
+    width: 100%;
+    max-width: 100%;
+    padding-top: 0;
+  }
+  .detail .trunc-v-bubble {
+    position: static;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* 白色半透明教学画布需要明确的深色前景。 */
+.glass-sc-frost { --text: #23262c; --text-2: #23262c; --brand: #23262c; }

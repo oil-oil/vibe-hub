@@ -1,0 +1,422 @@
+.project-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+}
+.project-tree strong {
+  margin-bottom: 7px;
+  font-size: 12px;
+}
+.project-tree span {
+  padding: 7px 8px;
+  overflow: hidden;
+  border-radius: 6px;
+  color: var(--text-3);
+  font:
+    500 11px/1.3 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.project-tree span.active {
+  color: var(--brand);
+  background: var(--brand-light);
+}
+.project-tree span.indent {
+  padding-left: 22px;
+}
+
+.todo-preview,
+.posts-preview,
+.shop-preview,
+.button-preview {
+  width: min(240px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.todo-preview > b,
+.posts-preview > b {
+  font-size: 18px;
+}
+.todo-preview > span,
+.posts-preview > span {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-2);
+  font-size: 12px;
+}
+.todo-preview button,
+.task-row button,
+.shop-preview button,
+.button-preview button {
+  border: 0;
+  border-radius: 7px;
+  color: var(--on-brand);
+  background: var(--brand);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.todo-preview button {
+  padding: 9px 12px;
+}
+.visual-callout {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  left: 10px;
+  color: var(--brand);
+  text-align: center;
+}
+.stack-workbench .real-browser {
+  position: relative;
+}
+
+.task-row {
+  width: min(300px, 100%);
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.task-row > span {
+  color: var(--text-3);
+}
+.task-row > b {
+  font-size: 13px;
+}
+.task-row button {
+  padding: 7px 10px;
+}
+.task-row.done > b {
+  color: var(--text-3);
+  text-decoration: line-through;
+}
+.task-row.done > span {
+  color: var(--green);
+}
+
+.compare-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.compare-heading span {
+  font-size: 13px;
+  font-weight: 650;
+}
+.compare-heading button {
+  padding: 7px 12px;
+  border: 1px solid var(--brand);
+  border-radius: 7px;
+  color: var(--on-brand);
+  background: var(--brand);
+  font-size: 12px;
+  cursor: pointer;
+}
+.same-task-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.same-task-compare > div {
+  min-width: 0;
+}
+.run-result,
+.type-result {
+  min-height: 86px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+.run-result small,
+.type-result small {
+  color: var(--text-3);
+  font-size: 11px;
+}
+.run-result strong,
+.type-result strong {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.run-result.bad,
+.type-result.bad {
+  color: var(--red);
+}
+.run-result.ok,
+.type-result.ok {
+  color: var(--green);
+}
+
+.stage-conclusion {
+  margin: 18px auto 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 620;
+  line-height: 1.65;
+  text-align: center;
+}
+.visual-data-note {
+  margin: 0 0 12px;
+  color: var(--text-3);
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+.python-workbench > .scene-controls {
+  margin-bottom: 0;
+}
+.shop-preview {
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.shop-preview > span {
+  color: var(--text-2);
+  font-size: 12px;
+}
+.shop-preview > b {
+  font-size: 18px;
+}
+.shop-preview button {
+  width: 100%;
+  padding: 10px;
+}
+.shop-preview button strong {
+  display: inline-block;
+  min-width: 16px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.shop-preview.vue button strong {
+  background: rgb(0 0 0 / 10%);
+}
+.shop-preview.vue button {
+  color: #fff;
+  background: #287947;
+}
+
+.tailwind-code-line {
+  margin-bottom: 18px;
+  padding: 14px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text-2);
+  background: var(--bg);
+  font:
+    500 12px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  white-space: nowrap;
+}
+.tailwind-code-line button {
+  margin: 0 3px;
+  padding: 4px 7px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text-3);
+  background: var(--bg-soft);
+  font: inherit;
+  cursor: pointer;
+}
+.tailwind-code-line button.on {
+  color: var(--brand);
+  border-color: color-mix(in srgb, var(--brand) 38%, var(--border));
+  background: var(--brand-light);
+}
+.tailwind-result {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.7fr) minmax(260px, 1.3fr);
+  gap: 28px;
+  align-items: center;
+}
+.computed-rules {
+  display: grid;
+  gap: 8px;
+}
+.computed-rules span {
+  color: var(--text-3);
+  font:
+    500 12px/1.4 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.computed-rules span.on {
+  color: var(--brand);
+}
+.tailwind-card {
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  background: var(--bg);
+  transition:
+    padding 0.2s,
+    border-radius 0.2s,
+    border-color 0.2s;
+}
+.tailwind-card.has-padding {
+  padding: 24px;
+}
+.tailwind-card.has-radius {
+  border-radius: 12px;
+}
+.tailwind-card.has-border {
+  border: 1px solid var(--border);
+}
+.tailwind-card small {
+  color: var(--brand);
+  font-weight: 700;
+}
+.tailwind-card strong {
+  font-size: 18px;
+}
+.tailwind-card p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 12px;
+}
+.project-and-code {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.button-preview {
+  align-items: center;
+}
+.button-preview small {
+  color: var(--text-3);
+  text-align: center;
+}
+.button-preview button {
+  min-width: 140px;
+  padding: 11px 18px;
+}
+.button-preview button.pill {
+  border-radius: 999px;
+}
+
+.history-layout,
+.tool-stage,
+.agent-workspace,
+.loop-controller {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(320px, 1.2fr);
+  gap: 18px;
+  align-items: stretch;
+}
+.calendar-task-prompt {
+  margin: 0 0 16px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 650;
+}
+.calendar-task-prompt span {
+  margin-right: 8px;
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ai-calendar-flow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ai-calendar-flow li {
+  position: relative;
+  min-width: 0;
+  padding: 0 14px 14px;
+  border-left: 1px solid var(--border);
+}
+.ai-calendar-flow li:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.ai-calendar-flow li > button {
+  width: 100%;
+  display: block;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+}
+.ai-calendar-flow li > button:hover strong {
+  color: var(--brand);
+}
+.ai-calendar-flow li > button > span {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-3);
+  background: var(--bg);
+  font-size: 11px;
+  font-weight: 700;
+}
+.ai-calendar-flow li small,
+.ai-calendar-flow li strong,
+.ai-calendar-flow li p {
+  display: block;
+}
+.ai-calendar-flow li small {
+  margin-bottom: 5px;
+  color: var(--text-3);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.ai-calendar-flow li strong {
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.ai-calendar-flow li p {
+  margin: 8px 0 0;
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.ai-calendar-flow li.current button > span {
+  color: var(--brand);
+  background: var(--brand-light);
+}
+.ai-calendar-flow li.current strong {
+  color: var(--brand);
+}
+.ai-calendar-flow li.complete button > span {
+  color: var(--text);
+  background: var(--bg-soft);
+}

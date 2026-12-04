@@ -1,0 +1,219 @@
+/* network module：网络基础（domain / dns / url / api / http / json / https / cdn） */
+
+/* ---- 共用等宽字体 ---- */
+.dom-demo, .dom-anat, .dns-demo, .dns-anat, .url-demo, .url-anat,
+.api-demo, .api-anat, .http-demo, .http-anat, .json-demo, .json-anat,
+.https-demo, .https-anat, .cdn-demo, .cdn-anat {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* ---- Domain 域名 ---- */
+.dom-demo { display: flex; flex-direction: column; gap: 8px; }
+.dom-demo-search {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 12px; font-size: 12px; color: var(--text-2);
+  box-shadow: 0 0 0 3px rgba(99,102,241,.08);
+}
+.dom-demo-row {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg); border: 1px solid var(--border-light); border-radius: 8px;
+  padding: 8px 12px; font-size: 12px; color: var(--text);
+}
+.dom-demo-row .dom-name { font-weight: 600; }
+.dom-demo-row .dom-price { margin-left: auto; color: var(--text-2); }
+.dom-demo-row .dom-state { font-size: 12px; padding: 1px 7px; border-radius: 99px; }
+.dom-demo-row .dom-state.ok { color: var(--green); background: var(--green-light); }
+.dom-demo-row .dom-state.taken { color: var(--text-3); background: var(--bg-hover); }
+.dom-demo-buy {
+  font-size: 12px; color: var(--brand); background: var(--brand-light);
+  border-radius: 5px; padding: 3px 9px;
+}
+.dom-demo-row :is(.dom-name, .dom-state, .dom-price, .dom-demo-buy) {
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .detail-entry-url .sc-body-inner {
+    overflow-wrap: anywhere;
+  }
+  .dom-demo-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .dom-demo-row .dom-state { justify-self: end; }
+  .dom-demo-row .dom-price {
+    grid-column: 1; grid-row: 2; margin-left: 0;
+  }
+  .dom-demo-row .dom-demo-buy {
+    grid-column: 2; grid-row: 2; justify-self: end;
+  }
+  .dom-demo-row:not(:has(.dom-demo-buy)) .dom-price {
+    grid-column: 2; justify-self: end;
+  }
+}
+.dom-anat { display: inline-flex; align-items: center; gap: 2px; font-size: 15px; font-weight: 600; }
+.dom-anat .dom-seg { padding: 3px 8px; border-radius: 6px; background: var(--bg); border: 1px solid var(--border); }
+.dom-anat .dom-seg.sub { color: var(--brand); }
+.dom-anat .dom-seg.root { color: var(--text); border-color: var(--brand); }
+.dom-anat .dom-seg.tld { color: var(--warning); }
+.dom-anat .dom-dot { color: var(--text-3); }
+
+/* ---- DNS 解析 ---- */
+.dns-demo { display: flex; align-items: stretch; gap: 6px; }
+.dns-node {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 6px; text-align: center;
+}
+.dns-node .dns-ico { font-size: 18px; line-height: 1; }
+.dns-node .dns-name { font-size: 12px; font-weight: 600; color: var(--text); font-family: -apple-system, "PingFang SC", sans-serif; }
+.dns-node .dns-sub { font-size: 12px; color: var(--text-3); line-height: 1.4; }
+.dns-arrow { align-self: center; color: var(--text-3); font-size: 12px; flex: none; }
+.dns-anat { display: flex; align-items: stretch; gap: 6px; }
+.dns-anat .dns-node .ap { display: contents; }
+.dns-anat .dns-a {
+  align-self: center; font-size: 12px; color: var(--brand); background: var(--brand-light);
+  border-radius: 5px; padding: 3px 8px; white-space: nowrap; flex: none;
+}
+
+/* ---- URL 网址 ---- */
+.url-demo { display: flex; flex-direction: column; gap: 10px; }
+.url-bar {
+  display: flex; align-items: stretch; flex-wrap: wrap;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  overflow: hidden; font-size: 12px;
+}
+.url-seg { padding: 7px 4px; color: var(--text); white-space: nowrap; }
+.url-seg.proto { background: var(--green-light); color: var(--green); }
+.url-seg.host { background: var(--brand-light); color: var(--brand); font-weight: 600; }
+.url-seg.path { background: var(--warning-light); color: var(--warning); }
+.url-seg.query { background: var(--code-keyword-light); color: var(--code-keyword); }
+.url-seg.hash { background: var(--bg-hover); color: var(--text-2); }
+.url-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--text-3); font-family: -apple-system, "PingFang SC", sans-serif; }
+.url-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; }
+.url-anat .url-bar { font-size: 13px; }
+.url-anat .ap { white-space: nowrap; }
+
+/* ---- API 接口 ---- */
+.api-demo { display: flex; flex-direction: column; gap: 8px; }
+.api-req, .api-resp {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 12px; font-size: 12px; line-height: 1.7; color: var(--text);
+}
+.api-tag {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .5px;
+  border-radius: 4px; padding: 1px 6px; margin-bottom: 4px;
+}
+.api-req .api-tag { color: var(--brand); background: var(--brand-light); }
+.api-resp .api-tag { color: var(--green); background: var(--green-light); }
+.api-method { font-weight: 700; color: var(--brand); }
+.api-key-token { color: var(--warning); }
+.api-status-ok { color: var(--green); font-weight: 700; }
+.api-arrow { text-align: center; color: var(--text-3); font-size: 12px; line-height: 1; }
+.api-anat .api-code { font-size: 12px; line-height: 2; }
+.api-anat .api-line { display: block; }
+
+/* ---- HTTP 请求 ---- */
+.http-demo { display: flex; flex-direction: column; gap: 8px; }
+.http-msg {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 12px; font-size: 12px; line-height: 1.8; color: var(--text-2);
+}
+.http-msg .http-title { font-size: 12px; font-weight: 700; color: var(--text-3); letter-spacing: .5px; }
+.http-method-get { color: var(--green); font-weight: 700; }
+.http-method-post { color: var(--brand); font-weight: 700; }
+.http-url { color: var(--text); }
+.http-head { color: var(--text-3); }
+.http-body {
+  display: block; margin-top: 4px; background: var(--bg-soft);
+  border: 1px dashed var(--border); border-radius: 5px; padding: 4px 8px; color: var(--text);
+}
+.http-anat .http-msg { font-size: 12px; }
+.http-anat .ap { white-space: nowrap; }
+
+/* ---- JSON 数据 ---- */
+.json-demo, .json-anat {
+  background: #1d2129; border-radius: 8px; padding: 10px 14px;
+  font-size: 12px; line-height: 1.8; color: #c9cdd4;
+}
+.json-demo pre, .json-anat pre { margin: 0; white-space: pre-wrap; }
+.json-k { color: #7db3ff; }
+.json-s { color: #a6d189; }
+.json-n { color: #ffb86c; }
+.json-b { color: #f38ba8; }
+.json-p { color: var(--code-muted); }
+.json-anat .ap { white-space: nowrap; }
+
+/* ---- HTTPS 安全连接 ---- */
+.https-demo { display: flex; flex-direction: column; gap: 10px; }
+.https-bar {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 99px;
+  padding: 7px 14px; font-size: 12px; color: var(--text);
+}
+.https-bar .https-lock { color: var(--green); font-size: 12px; }
+.https-bar .https-warn {
+  font-size: 12px; color: var(--red); background: var(--red-light);
+  border-radius: 99px; padding: 2px 8px; flex: none;
+}
+.https-bar.ok { border-color: #b7eb8f; }
+.https-bar.bad { border-color: #ffa39e; }
+.https-cap { font-size: 12px; color: var(--text-3); text-align: center; font-family: -apple-system, "PingFang SC", sans-serif; }
+.https-anat { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.https-anat .https-cert {
+  display: flex; flex-direction: column; gap: 2px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 6px 10px; font-size: 12px; color: var(--text-2); line-height: 1.5;
+}
+.https-anat .https-cert b { font-size: 12px; color: var(--text); font-family: -apple-system, "PingFang SC", sans-serif; }
+.https-anat .https-tunnel {
+  flex: 1; min-width: 60px; height: 8px; border-radius: 4px;
+  background: repeating-linear-gradient(90deg, var(--green-light) 0 10px, #d3f2c2 10px 20px);
+  border: 1px solid #b7eb8f; position: relative;
+}
+
+/* ---- CDN 加速 ---- */
+.cdn-demo { display: flex; align-items: stretch; gap: 6px; }
+.cdn-origin {
+  flex: 1.1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: var(--bg); border: 1px solid var(--brand); border-radius: 8px; padding: 8px 6px;
+}
+.cdn-edges { flex: 1.6; display: flex; flex-direction: column; gap: 5px; }
+.cdn-edge {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--bg); border: 1px solid var(--border-light); border-radius: 7px;
+  padding: 4px 10px; font-size: 12px; color: var(--text-2);
+  font-family: -apple-system, "PingFang SC", sans-serif;
+}
+.cdn-edge .cdn-ms { margin-left: auto; color: var(--green); font-family: ui-monospace, Menlo, monospace; }
+.cdn-node-name { font-size: 12px; font-weight: 600; color: var(--text); font-family: -apple-system, "PingFang SC", sans-serif; }
+.cdn-node-sub { font-size: 12px; color: var(--text-3); }
+.cdn-arrow { align-self: center; color: var(--text-3); font-size: 12px; flex: none; }
+.cdn-anat { display: flex; align-items: stretch; gap: 6px; }
+.cdn-anat .cdn-cache {
+  align-self: center; font-size: 12px; color: var(--warning); background: var(--warning-light);
+  border-radius: 5px; padding: 3px 8px; white-space: nowrap; flex: none;
+}
+
+@media (max-width: 720px) {
+  .detail .dns-anat {
+    width: 100%;
+    flex-direction: column;
+  }
+  .detail .dns-anat .dns-arrow {
+    transform: rotate(90deg);
+  }
+  .detail .http-anat {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .detail .http-anat .ap {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .detail-entry-http .sc-body-inner {
+    overflow-wrap: anywhere;
+  }
+  .detail-entry-https .mk-win {
+    overflow-wrap: anywhere;
+  }
+}

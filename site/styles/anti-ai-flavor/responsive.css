@@ -1,0 +1,98 @@
+@media (max-width: 960px) {
+  .aif-catalog-page .catalog-layout {
+    padding-top: 14px;
+  }
+
+  .aif-catalog-page .catalog-sidebar {
+    padding-top: 0;
+  }
+
+  .aif-catalog-heading {
+    margin-top: 38px;
+  }
+}
+
+@media (max-width: 720px) {
+  .aif-catalog-heading {
+    margin: 30px 0 48px;
+  }
+
+  .aif-catalog-heading h1 {
+    font-size: 43px;
+  }
+
+  .aif-catalog-heading > div {
+    font-size: 16px;
+  }
+
+  .aif-cat-title {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .aif-cat-title small {
+    max-width: 230px;
+    line-height: 1.5;
+  }
+
+  .aif-term-card .card-demo,
+  .aif-entry-preview {
+    min-height: 190px;
+  }
+
+  .aif-detail .detail-topbar {
+    top: var(--site-nav-height);
+  }
+
+  .aif-entry-preview.is-detail {
+    min-height: 270px;
+    padding: 30px 24px;
+  }
+
+  .aif-interface-comparison {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aif-explanation-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    margin-bottom: 32px;
+  }
+
+  .aif-chat-sequence {
+    padding: 20px 14px;
+  }
+
+  .aif-chat-message {
+    max-width: 92%;
+    padding: 15px 16px;
+  }
+
+  .aif-chat-message > p {
+    font-size: 16px;
+  }
+
+  .aif-preview-centered.is-good {
+    flex-direction: column;
+  }
+
+  .aif-preview-centered.is-good .aif-product-screen {
+    width: 100%;
+    min-height: 100px;
+  }
+
+  .aif-preview-sidebar-copy.is-detail {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+
+  .aif-preview-sidebar-copy.is-detail > div,
+  .aif-preview-sidebar-copy.is-detail > section {
+    padding-inline: 10px;
+  }
+
+  .aif-detail-visual,
+  .aif-boundary-grid,
+  .aif-agent-request {
+    margin-bottom: 32px;
+  }
+}

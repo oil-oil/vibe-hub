@@ -1,0 +1,739 @@
+/* 增删改查、字段与数据类型：真实表格与表单优先。 */
+.wf-crud-card .op,
+.wf-field-card span,
+.wf-dtype-card span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.wf-crud-card b,
+.wf-field-card b,
+.wf-dtype-card b {
+  width: 100%;
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.wf-field-card i,
+.wf-dtype-card i {
+  color: var(--brand);
+  font-style: normal;
+  font-size: 10px;
+}
+
+.wf-crud-table {
+  width: 100%;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 12px;
+}
+
+.wf-crud-table > div {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.9fr;
+  gap: 8px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg);
+  align-items: center;
+}
+
+.wf-crud-table > div:last-child {
+  border-bottom: 0;
+}
+
+.wf-crud-head {
+  color: var(--text-3);
+  font-size: 10.5px;
+  background: var(--bg-soft);
+}
+
+.wf-crud-table .is-new {
+  background: var(--brand-light);
+}
+
+.wf-crud-table .is-new > span:first-child::before {
+  content: "＋ ";
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.wf-crud-table .is-gone {
+  opacity: 0.55;
+}
+
+.wf-crud-table .is-gone > span:first-child {
+  text-decoration: line-through;
+}
+
+.wf-crud-table del {
+  margin-right: 6px;
+  color: var(--text-3);
+}
+
+.wf-crud-table .is-updated {
+  color: var(--brand);
+}
+
+.wf-crud-reading {
+  color: var(--brand);
+  background: var(--brand-light);
+  font-size: 11px;
+}
+
+.wf-crud-result {
+  margin-top: 14px;
+  display: grid;
+  gap: 4px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+
+.wf-crud-result strong {
+  font-size: 12.5px;
+}
+
+.wf-crud-result small {
+  color: var(--text-3);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.wf-field-map {
+  display: grid;
+  grid-template-columns: 1fr 28px 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.wf-field-form,
+.wf-field-record {
+  display: grid;
+  gap: 7px;
+  padding: 12px;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: var(--bg);
+  align-content: start;
+}
+
+.wf-field-form > small,
+.wf-field-record > small {
+  color: var(--text-3);
+  font-size: 10.5px;
+}
+
+.wf-field-form label,
+.wf-field-record > div {
+  display: grid;
+  gap: 3px;
+  padding: 7px 9px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease);
+}
+
+.wf-field-form label {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.wf-field-form label small,
+.wf-field-record small {
+  color: var(--text-3);
+  font-size: 10px;
+}
+
+.wf-field-form b,
+.wf-field-record b {
+  font-size: 11.5px;
+}
+
+.wf-field-map .is-active {
+  border-color: var(--brand);
+  background: var(--brand-light);
+}
+
+.wf-field-map > span {
+  align-self: center;
+  color: var(--brand);
+  font-size: 16px;
+  text-align: center;
+}
+
+.wf-field-record > div {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: baseline;
+}
+
+.wf-dtype-demo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wf-dtype-field {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 14px;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.wf-dtype-field > small {
+  color: var(--text-3);
+  font-size: 10.5px;
+}
+
+.wf-dtype-field code,
+.wf-dtype-field b {
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-soft);
+  font-size: 12.5px;
+}
+
+.wf-dtype-field em {
+  font-style: normal;
+  font-size: 11px;
+  line-height: 1.5;
+  padding: 7px 10px;
+  border-radius: 7px;
+}
+
+.wf-dtype-field em.is-bad {
+  color: var(--red);
+  background: var(--red-light);
+}
+
+.wf-dtype-field em.is-ok {
+  color: var(--green);
+  background: #f0f9f3;
+}
+
+@media (max-width: 560px) {
+  .wf-field-map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wf-field-map > span {
+    transform: rotate(90deg);
+  }
+
+  .wf-dtype-demo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 排序 / 导入导出 / 占位文字 / 撤销 / API Key / 提示词 */
+.wf-sort-card .col,
+.wf-io-card .tbl,
+.wf-io-card .file,
+.wf-undo-card span,
+.wf-key-card span,
+.wf-prompt-card .msg {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.wf-sort-card .col.on {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--brand-light);
+}
+
+.wf-sort-card b,
+.wf-io-card b,
+.wf-undo-card b,
+.wf-key-card b,
+.wf-prompt-card b {
+  width: 100%;
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.wf-io-card i {
+  color: var(--brand);
+  font-style: normal;
+}
+
+.wf-io-card .file {
+  border-style: dashed;
+}
+
+.wf-ph-card .lbl,
+.wf-ph-card .ph {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.wf-ph-card .lbl {
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.wf-ph-card .ph {
+  color: var(--text-3);
+  background: var(--bg-soft);
+  font-weight: 400;
+}
+
+.wf-ph-card i {
+  color: var(--text-3);
+  font-size: 10px;
+}
+
+.wf-undo-card .ok {
+  border-color: var(--green);
+  color: var(--green);
+  background: #f0f9f3;
+}
+
+.wf-key-card code {
+  display: block;
+  width: 100%;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font:
+    600 11px ui-monospace,
+    monospace;
+}
+
+.wf-key-card code.ok {
+  color: var(--green);
+  background: #f0f9f3;
+}
+
+.wf-key-card code.bad {
+  color: var(--red);
+  background: var(--red-light);
+}
+
+.wf-key-card span {
+  color: var(--text-3);
+  font-size: 10px;
+}
+
+.wf-key-card br {
+  width: 100%;
+}
+
+.wf-prompt-card .msg {
+  max-width: 100%;
+  border-radius: 10px;
+  background: var(--brand-light);
+  color: var(--text);
+  text-align: left;
+}
+
+.wf-sort-table {
+  width: 100%;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 12px;
+}
+
+.wf-sort-table > div {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.8fr;
+  gap: 8px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border-light);
+  align-items: center;
+}
+
+.wf-sort-table > div:last-child {
+  border-bottom: 0;
+}
+
+.wf-sort-head {
+  background: var(--bg-soft);
+  color: var(--text-3);
+  font-size: 10.5px;
+}
+
+.wf-sort-head span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wf-sort-head .is-active {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.wf-sort-head i {
+  font-style: normal;
+  color: var(--brand);
+}
+
+.wf-io-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) 24px minmax(0, 0.9fr) 24px minmax(0, 0.9fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.wf-io-flow > div {
+  display: grid;
+  gap: 7px;
+  opacity: 0.45;
+}
+
+.wf-io-flow > div.on {
+  opacity: 1;
+}
+
+.wf-io-flow > span {
+  color: var(--brand);
+  text-align: center;
+}
+
+.wf-io-flow small {
+  color: var(--text-3);
+  font-size: 10.5px;
+}
+
+.wf-io-table {
+  display: grid;
+  gap: 5px;
+  padding: 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.wf-io-table b {
+  color: var(--text-3);
+  font-size: 10px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.wf-io-table i {
+  color: var(--border);
+  letter-spacing: 2px;
+  font-style: normal;
+  font-size: 10px;
+  text-align: center;
+}
+
+.wf-io-table.is-excel {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.wf-io-table.is-excel b {
+  text-align: center;
+  padding: 5px 0;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  background: var(--bg-soft);
+  color: var(--text-2);
+}
+
+.wf-io-file {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border: 1.5px dashed var(--border);
+  border-radius: 8px;
+  background: var(--bg-soft);
+}
+
+.wf-io-file b {
+  color: var(--text);
+  font-size: 11.5px;
+}
+
+.wf-io-file span {
+  color: var(--text-3);
+  font-size: 10px;
+}
+
+.wf-ph-demo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wf-ph-form {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 14px;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.wf-ph-form.is-bad {
+  border-color: #dcaaaa;
+}
+
+.wf-ph-form > small {
+  color: var(--text-3);
+  font-size: 10.5px;
+}
+
+.wf-ph-form > span {
+  color: var(--text-2);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.wf-ph-form.is-bad > span {
+  color: var(--red);
+}
+
+.wf-ph-field {
+  display: grid;
+  gap: 5px;
+}
+
+.wf-ph-field label {
+  color: var(--text-2);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.wf-ph-box {
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+}
+
+.wf-ph-box i {
+  color: var(--text-3);
+  font-style: normal;
+  font-size: 11px;
+}
+
+.wf-ph-box b {
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.wf-undo-demo {
+  display: grid;
+  gap: 12px;
+}
+
+.wf-undo-demo .wf-crud-head {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 8px;
+}
+
+.wf-undo-table > div:not(.wf-crud-head) {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 8px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border-light);
+  align-items: center;
+  font-size: 12px;
+}
+
+.wf-undo-table > div:last-child {
+  border-bottom: 0;
+}
+
+.wf-undo-table .is-restored {
+  background: #f0f9f3;
+}
+
+.wf-undo-table .is-gone {
+  opacity: 0.6;
+}
+
+.wf-undo-table del {
+  color: var(--text-3);
+}
+
+.wf-undo-table .is-gone b {
+  margin-left: 6px;
+  color: var(--red);
+  font-size: 10px;
+}
+
+.wf-undo-keys {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wf-undo-keys kbd {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+  font:
+    600 11px ui-monospace,
+    monospace;
+  color: var(--text-2);
+}
+
+.wf-undo-keys kbd.is-active {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--brand-light);
+}
+
+.wf-undo-keys small {
+  color: var(--text-3);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.wf-key-demo {
+  display: grid;
+  gap: 10px;
+}
+
+.wf-key-row {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.wf-key-row.is-ok {
+  border-color: #bfe3cc;
+  background: var(--green-light);
+}
+
+.wf-key-row.is-bad {
+  border-color: #dcaaaa;
+  background: #fdf8f8;
+}
+
+.wf-key-row small {
+  color: var(--text-3);
+  font-size: 10.5px;
+}
+
+.wf-key-row code {
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border-light);
+  color: var(--text);
+  font:
+    600 11.5px ui-monospace,
+    monospace;
+}
+
+.wf-key-row.is-ok code {
+  color: var(--green);
+}
+
+.wf-key-row.is-bad code {
+  color: var(--red);
+}
+
+.wf-prompt-demo {
+  display: grid;
+  gap: 10px;
+}
+
+.wf-prompt-layer {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  opacity: 0.5;
+  transition: opacity 0.2s var(--ease);
+}
+
+.wf-prompt-layer.on {
+  opacity: 1;
+}
+
+.wf-prompt-layer.is-system {
+  border: 1px dashed var(--border);
+  background: var(--bg-soft);
+}
+
+.wf-prompt-layer.is-user {
+  border: 1px solid #b9c4f0;
+  background: var(--brand-light);
+}
+
+.wf-prompt-layer.is-output {
+  border: 1px solid var(--border-light);
+  background: var(--bg);
+}
+
+.wf-prompt-layer small {
+  color: var(--text-3);
+  font-size: 10px;
+}
+
+.wf-prompt-layer code {
+  color: var(--text-2);
+  font:
+    500 11px ui-monospace,
+    monospace;
+}
+
+.wf-prompt-layer b {
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.wf-prompt-layer span {
+  color: var(--green);
+  font-size: 11.5px;
+}
+
+@media (max-width: 560px) {
+  .wf-io-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wf-io-flow > span {
+    display: none;
+  }
+
+  .wf-ph-demo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+

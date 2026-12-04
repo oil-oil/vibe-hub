@@ -1,0 +1,52 @@
+/* Git core operations module：Git 专区（commit / branch / merge / pull / push / clone） */
+
+/* ---- 提交 Commit ---- */
+.commit-anat { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--text-2); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; width: 100%; }
+.commit-hash { color: var(--warning); }
+.commit-msg { color: var(--text); font-weight: 600; }
+.commit-meta { color: var(--text-3); font-size: 12px; }
+
+/* ---- 分支 Branch（branch / merge 共用的分支图：圆点 + 连线） ---- */
+.branch-graph { display: flex; flex-direction: column; gap: 7px; width: 100%; }
+.branch-row { display: flex; align-items: center; min-width: 0; }
+.branch-tag { flex: none; font-size: 12px; padding: 1px 6px; border-radius: 4px; background: var(--brand-light); color: var(--brand); margin-right: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.branch-tag.green { background: var(--green-light); color: var(--green); }
+.branch-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 2px var(--brand-light); }
+.branch-dot.green { background: #22c55e; box-shadow: 0 0 0 2px #dcfce7; }
+.branch-dot.red { background: var(--red); box-shadow: 0 0 0 2px var(--red-light); }
+.branch-dot.merge { background: #a855f7; box-shadow: 0 0 0 3px #f3e8ff; }
+.branch-link { flex: 1; min-width: 6px; max-width: 26px; height: 2px; background: var(--border); }
+.branch-pad { flex: none; }
+.branch-note { font-size: 12px; color: var(--text-3); }
+.branch-head { align-self: flex-start; font-size: 12px; color: var(--code-keyword); border: 1px dashed #a855f7; border-radius: 4px; padding: 1px 6px; }
+
+/* ---- 合并 Merge（冲突文件标记） ---- */
+.merge-cf { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; display: flex; flex-direction: column; width: 100%; text-align: left; }
+.merge-cf > span { display: block; padding: 3px 10px; }
+.merge-cf-mark { color: var(--warning); background: var(--warning-light); }
+.merge-cf-yours { color: var(--green); background: var(--green-light); }
+.merge-cf-sep { color: var(--text-3); background: var(--bg-soft); }
+.merge-cf-theirs { color: var(--info); background: var(--info-light); }
+
+/* ---- 推送 Push ---- */
+.push-anat { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; color: var(--text); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; width: 100%; }
+.push-cmd { color: var(--warning); }
+.push-origin { color: var(--code-keyword); }
+.push-branch { color: var(--green); }
+
+/* ---- 克隆 Clone ---- */
+.clone-demo { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.clone-gh { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.clone-code-btn { display: inline-block; background: #1f883d; color: #fff; font-size: 12px; border-radius: 6px; padding: 4px 12px; font-weight: 600; }
+.clone-drop { margin-top: 8px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(15, 23, 42, .06); }
+.clone-drop-tabs { display: flex; gap: 10px; padding: 7px 10px 0; border-bottom: 1px solid var(--border-light); font-size: 12px; color: var(--text-3); }
+.clone-drop-tabs b { color: var(--text); border-bottom: 2px solid #fd8c73; padding-bottom: 5px; font-weight: 600; }
+.clone-url-row { display: flex; align-items: center; gap: 6px; padding: 8px 10px; }
+.clone-url { flex: 1; min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; color: var(--text-2); background: var(--bg-soft); border: 1px solid var(--border-light); border-radius: 5px; padding: 4px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.clone-copy { flex: none; font-size: 12px; color: var(--text-3); border: 1px solid var(--border); border-radius: 5px; padding: 3px 7px; }
+.clone-arrow { align-self: center; color: var(--text-3); font-size: 12px; }
+.clone-anat { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--text); display: flex; align-items: center; gap: 1px; flex-wrap: wrap; width: 100%; }
+.clone-proto { color: var(--text-3); }
+.clone-host { color: var(--code-keyword); }
+.clone-user { color: var(--warning); }
+.clone-repo { color: var(--brand); font-weight: 600; }

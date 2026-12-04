@@ -1,0 +1,52 @@
+/* 可附加在组件与 SpecialDetails 页末尾的一题一问。 */
+.lesson-extras { display: grid; gap: 32px; margin: 42px 0 46px; }
+.lesson-practice { padding: 22px; border: 1px solid var(--border); border-radius: 15px; background: color-mix(in srgb, var(--bg-soft) 68%, var(--bg)); }
+.lesson-practice h2,
+.lesson-agent-prompt h2 { margin: 0 0 14px; color: var(--text); font-size: 18px; letter-spacing: -.02em; line-height: 1.35; }
+.lesson-practice-heading { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+.lesson-practice-kicker { display: inline-flex; align-items: center; min-height: 24px; padding: 3px 9px; border-radius: 999px; color: var(--brand); background: var(--brand-light); font-size: 12px; font-weight: 750; line-height: 1; }
+.lesson-practice-hint { color: var(--text-3); font-size: 12px; }
+.lesson-practice-options { display: grid; gap: 9px; }
+.lesson-practice-option { position: relative; min-width: 0; display: grid; grid-template-columns: 28px minmax(0, 1fr) 24px; align-items: center; gap: 11px; padding: 13px 14px; border: 1px solid var(--border); border-radius: 11px; color: var(--text); background: var(--bg); font-size: 14px; font-weight: 580; line-height: 1.55; cursor: pointer; transition: border-color .18s ease, background-color .18s ease; }
+.lesson-practice-option:hover { border-color: color-mix(in srgb, var(--brand) 28%, var(--border)); background: var(--bg-hover); }
+.lesson-practice-option input { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.lesson-practice-option:has(input:focus-visible) { outline: 3px solid color-mix(in srgb, var(--brand) 24%, transparent); outline-offset: 2px; }
+.lesson-practice-marker { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 50%; color: var(--text-2); background: var(--bg); font-size: 12px; font-weight: 750; line-height: 1; }
+.lesson-practice-label { min-width: 0; overflow-wrap: anywhere; }
+.lesson-practice-state { width: 22px; height: 22px; display: grid; place-items: center; justify-self: end; border-radius: 50%; color: var(--on-status); font-size: 13px; font-weight: 800; line-height: 1; }
+.lesson-practice-option.is-correct { border-color: color-mix(in srgb, var(--green) 44%, var(--border)); background: color-mix(in srgb, var(--green) 7%, var(--bg)); }
+.lesson-practice-option.is-correct .lesson-practice-marker { border-color: color-mix(in srgb, var(--green) 55%, var(--border)); color: color-mix(in srgb, var(--green) 78%, var(--text)); }
+.lesson-practice-option.is-correct .lesson-practice-state { background: color-mix(in srgb, var(--green) 80%, var(--text)); }
+.lesson-practice-option.is-incorrect { border-color: color-mix(in srgb, var(--red) 38%, var(--border)); background: color-mix(in srgb, var(--red) 6%, var(--bg)); }
+.lesson-practice-option.is-incorrect .lesson-practice-marker { border-color: color-mix(in srgb, var(--red) 48%, var(--border)); color: var(--red); }
+.lesson-practice-option.is-incorrect .lesson-practice-state { background: var(--red); }
+.lesson-practice-feedback { display: flex; align-items: flex-start; gap: 11px; margin-top: 11px; padding: 13px 14px; border: 1px solid var(--border); border-radius: 11px; color: var(--text); background: var(--bg); font-size: 13px; line-height: 1.7; }
+.lesson-practice-feedback-icon { width: 24px; height: 24px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 50%; color: var(--on-status); font-size: 13px; font-weight: 800; line-height: 1; }
+.lesson-practice-feedback strong { display: block; margin-bottom: 2px; color: var(--text); font-size: 13px; }
+.lesson-practice-feedback p { margin: 0; color: var(--text-2); }
+.lesson-practice-feedback.is-correct { border-color: color-mix(in srgb, var(--green) 34%, var(--border)); background: color-mix(in srgb, var(--green) 6%, var(--bg)); }
+.lesson-practice-feedback.is-correct .lesson-practice-feedback-icon { background: color-mix(in srgb, var(--green) 80%, var(--text)); }
+.lesson-practice-feedback.is-incorrect { border-color: color-mix(in srgb, var(--red) 30%, var(--border)); background: color-mix(in srgb, var(--red) 5%, var(--bg)); }
+.lesson-practice-feedback.is-incorrect .lesson-practice-feedback-icon { background: var(--red); }
+
+.lesson-agent-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.lesson-agent-head h2 { margin: 0; }
+.lesson-agent-head .prompt-lang-toggle { margin-bottom: 0; }
+.lesson-agent-prompt blockquote { position: relative; display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 18px 16px 18px 39px; border: 1px solid var(--border-light); border-radius: 13px; color: var(--text-2); background: var(--bg); box-shadow: 0 10px 28px rgba(29, 33, 41, .05); }
+.lesson-agent-prompt blockquote::after { content: ""; position: absolute; left: 22px; bottom: -7px; width: 14px; height: 14px; border-right: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); background: var(--bg); transform: rotate(45deg); }
+.lesson-agent-prompt p { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; font-size: 14px; font-style: normal; line-height: 1.75; white-space: pre-wrap; }
+.lesson-agent-quote { position: absolute; top: 12px; left: 15px; color: var(--brand); font-family: Georgia, serif; font-size: 22px; font-weight: 800; line-height: 1; }
+.lesson-agent-copy { margin-top: -2px; }
+
+@media (max-width: 620px) {
+  .lesson-extras { gap: 26px; margin-top: 34px; }
+  .lesson-practice { padding: 18px 14px; }
+  .lesson-practice-option { padding: 12px; }
+  .lesson-agent-prompt blockquote { padding: 16px 15px 16px 34px; }
+  .lesson-agent-quote { left: 12px; }
+}
+
+.lesson-practice-feedback > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

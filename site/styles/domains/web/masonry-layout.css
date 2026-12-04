@@ -1,0 +1,132 @@
+/* ---- Masonry 瀑布流 ---- */
+.masonry-demo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.masonry-panel {
+  margin: 0;
+}
+.masonry-panel figcaption {
+  margin-bottom: 8px;
+}
+.masonry-panel figcaption b {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+}
+.masonry-panel figcaption span {
+  display: block;
+  font-size: 14px;
+  color: var(--text-2);
+  margin-top: 2px;
+}
+.masonry-wall {
+  display: flex;
+  gap: 8px;
+}
+.masonry-wall i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--h, 40px);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.masonry-wall.is-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.masonry-wall.is-grid .masonry-cell {
+  display: block;
+  height: var(--cell, 64px);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  padding: 3px;
+}
+.masonry-wall.is-grid .masonry-cell i {
+  width: 100%;
+}
+.masonry-wall.is-flow .masonry-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.masonry-wall.is-flow i.is-new {
+  background: var(--brand-light);
+  color: var(--brand);
+}
+.masonry-wall.is-phone {
+  flex-direction: column;
+  max-width: 120px;
+  margin: 0 auto;
+}
+@media (max-width: 720px) {
+  .masonry-demo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .masonry-wall.is-phone {
+    max-width: none;
+  }
+}
+
+.masonry-anat-wall {
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.masonry-anat-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 44px;
+}
+.masonry-anat-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 12px;
+  font-style: normal;
+  color: var(--text-2);
+}
+.masonry-anat-card.tall {
+  height: 34px;
+}
+.masonry-anat-card.short {
+  height: 14px;
+}
+.masonry-anat-card.on {
+  border-color: var(--text-3);
+  font-weight: 600;
+}
+.masonry-anat-card.fill {
+  height: 26px;
+  background: var(--brand-light);
+  color: var(--brand);
+}
+
+.masonry-v-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.masonry-v-col b {
+  display: block;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}

@@ -1,0 +1,55 @@
+name: Term Suggestion / 新增术语建议
+description: Suggest a new term for the VibeHub glossary / 建议收录一个适合初学者理解的新术语
+title: "[Term] "
+labels: ["term-suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for suggesting a term! VibeHub focuses on stable, reusable concepts that help beginners communicate clearly with AI Agents (not brand products or single-tool features).
+        感谢提交术语建议！VibeHub 只收录稳定、通用、能帮助初学者与 AI Agent 沟通的概念（不收录具体商业产品或单一工具功能）。
+  - type: input
+    id: term-name
+    attributes:
+      label: Term Name (Chinese & English) / 术语名称（中英文）
+      description: e.g., Rate Limiting / 限流
+      placeholder: "Rate Limiting / 限流"
+    validations:
+      required: true
+  - type: textarea
+    id: definition-and-boundary
+    attributes:
+      label: One-line Definition & Counterexample / 一句话定义与反例
+      description: |
+        1. What is it in plain language?
+        2. What is a common confusing concept that does NOT belong to this term?
+        请分别写出一句话定义，以及一个容易混淆但不属于它的反例。
+    validations:
+      required: true
+  - type: textarea
+    id: use-cases
+    attributes:
+      label: Two Independent Use Cases & Observable Check / 两个独立场景与可观察判断
+      description: |
+        Describe two different situations where a learner encounters this term, plus one observable thing they can verify after learning it.
+      placeholder: |
+        Scene 1: ...
+        Scene 2: ...
+        Observable check: ...
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Official References / 官方或一手参考资料
+      description: Official docs, standards, or primary sources (links).
+      placeholder: https://developer.mozilla.org/...
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Scope Check / 收录门槛自查
+      options:
+        - label: This is a stable, cross-tool concept rather than a specific product or brand feature. / 这是通用概念，而非具体产品或品牌功能。
+          required: true
+        - label: I checked existing terms in VibeHub and this is not just an alias of an existing entry. / 已确认站内尚无同一概念的词条或别名。
+          required: true

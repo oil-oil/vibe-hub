@@ -1,0 +1,35 @@
+name: Bug Report / 缺陷反馈
+description: Report a rendering, navigation, API, or script bug / 报告页面渲染、导航交互、API 或构建脚本问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: route
+    attributes:
+      label: Page URL / Route or Command / 页面路径或执行命令
+      placeholder: "/en/flex or pnpm run check:pr"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce / 复现步骤
+      placeholder: |
+        1. Open ...
+        2. Click / run ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected vs Actual Behavior / 预期与实际结果
+      description: Describe what you expected to happen and what actually happened.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment / 运行环境
+      description: OS, browser, viewport width (desktop/mobile), color mode, or Node.js version.
+      placeholder: "macOS / Chrome 135 / 375px dark mode / Node 22"

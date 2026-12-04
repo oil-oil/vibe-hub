@@ -1,0 +1,638 @@
+/* Product & Analytics expansion interactive visuals (scoped CSS Module). */
+
+.stage {
+  display: grid;
+  gap: 16px;
+}
+
+.workbench {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.workbenchHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-soft);
+}
+
+.headerMeta {
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.statusNeutral {
+  color: var(--text-2);
+  background: var(--bg-hover);
+}
+
+.statusBrand {
+  color: var(--brand);
+  background: var(--brand-light);
+}
+
+.statusGood {
+  color: var(--green);
+  background: var(--green-light);
+}
+
+.statusWarn {
+  color: var(--warning);
+  background: var(--warning-light);
+}
+
+.statusBad {
+  color: var(--red);
+  background: var(--red-light);
+}
+
+.subControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.subButton {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.subButton:hover {
+  color: var(--text);
+  border-color: var(--border-hover);
+}
+
+.subButtonActive {
+  color: var(--brand);
+  background: var(--brand-light);
+  border-color: var(--border-hover);
+}
+
+.subButton:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* 1. User Interview */
+
+.transcript {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+.turn {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+
+.turnLabel {
+  color: var(--text-3);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.turnText {
+  margin: 0;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.verdictGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--border-light);
+}
+
+.verdictCell {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  padding: 16px 20px;
+}
+
+.verdictCell + .verdictCell {
+  border-left: 1px solid var(--border-light);
+}
+
+.verdictCell p {
+  margin: 0;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* 2. Onboarding */
+
+.appShell {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  min-height: 230px;
+}
+
+.appSidebar {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 14px;
+  border-right: 1px solid var(--border-light);
+  background: var(--bg-soft);
+}
+
+.appSidebarTitle {
+  color: var(--text-3);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sidebarItem {
+  padding: 8px 10px;
+  border-radius: 7px;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.sidebarItemActive {
+  color: var(--brand);
+  background: var(--brand-light);
+  font-weight: 650;
+}
+
+.appMain {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+.blankState {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.blankState strong {
+  color: var(--text);
+  font-size: 16px;
+}
+
+.blankState p {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 16px;
+}
+
+.tourBackdrop {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 10px;
+  background: var(--bg-hover);
+}
+
+.tourCard {
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.tourStep {
+  color: var(--text-3);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tourCard strong {
+  color: var(--text);
+  font-size: 16px;
+}
+
+.tourCard p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.tourActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mutedChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: var(--bg-soft);
+  color: var(--text-3);
+  font-size: 14px;
+}
+
+.checklistBar {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+
+.checklistHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.checklistHead strong {
+  color: var(--text);
+  font-size: 15px;
+}
+
+.skipButton {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.skipButton:hover {
+  color: var(--text);
+}
+
+.skipButton:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.checklistSteps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stepToggle {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stepToggleDone {
+  color: var(--green);
+  background: var(--green-light);
+}
+
+.stepToggle:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.sampleDoc {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.sampleDoc strong {
+  color: var(--text);
+  font-size: 16px;
+}
+
+.sampleDoc p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.previewPill {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: var(--brand);
+  background: var(--brand-light);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 3. Information Architecture */
+
+.navBody {
+  display: grid;
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+.flatNavStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+
+.flatNavLink {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.flatNavAmbiguous {
+  color: var(--warning);
+  background: var(--warning-light);
+}
+
+.iaGroups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.iaGroup {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+
+.iaGroupTitle {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.iaItem {
+  padding: 7px 10px;
+  border-radius: 7px;
+  color: var(--text-2);
+  background: var(--bg);
+  font-size: 14px;
+}
+
+.iaItemHit {
+  color: var(--on-brand);
+  background: var(--brand);
+  font-weight: 650;
+}
+
+.verdictBanner {
+  padding: 14px 18px;
+  border-top: 1px solid var(--border-light);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* 4. Retention */
+
+.dauList {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+.dauRow {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) 110px;
+  align-items: center;
+  gap: 12px;
+}
+
+.dauWeek {
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.dauTrack {
+  display: flex;
+  height: 30px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+
+.dauReturning {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--on-brand);
+  background: var(--brand);
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.dauNew {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  background: var(--bg-hover);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dauTotal {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.legendRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 0 20px 14px;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legendSwatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.swatchReturning {
+  background: var(--brand);
+}
+
+.swatchNew {
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+}
+
+.scrollHint {
+  display: none;
+  margin: 0;
+  padding: 10px 18px 0;
+  color: var(--text-3);
+  font-size: 14px;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  padding: 14px 18px 18px;
+}
+
+.cohortTable {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: separate;
+  border-spacing: 6px;
+  font-size: 14px;
+}
+
+.cohortTable th {
+  padding: 8px 10px;
+  color: var(--text-3);
+  font-weight: 700;
+  text-align: center;
+}
+
+.cohortTable th:first-child {
+  text-align: left;
+}
+
+.cohortTable td {
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.cohortTable td:first-child {
+  text-align: left;
+  background: var(--bg-soft);
+  font-weight: 600;
+}
+
+.cohortSize {
+  background: var(--bg-soft);
+  color: var(--text-2);
+}
+
+.cellHigh {
+  background: color-mix(in srgb, var(--brand) 22%, var(--bg));
+  color: var(--text);
+}
+
+.cellMid {
+  background: color-mix(in srgb, var(--brand) 12%, var(--bg));
+  color: var(--text);
+}
+
+.cellLow {
+  background: var(--bg-soft);
+  color: var(--text-2);
+}
+
+@media (max-width: 720px) {
+  .verdictGrid,
+  .appShell,
+  .iaGroups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .verdictCell + .verdictCell {
+    border-left: 0;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .appSidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-light);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .appSidebarTitle {
+    grid-column: 1 / -1;
+  }
+
+  .dauRow {
+    grid-template-columns: 74px minmax(0, 1fr) 82px;
+    gap: 8px;
+  }
+
+  .scrollHint {
+    display: block;
+  }
+}

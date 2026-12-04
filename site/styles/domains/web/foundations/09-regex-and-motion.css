@@ -1,0 +1,516 @@
+/* 正则表达式：模式展示与用例判定。 */
+
+.aic-regex-pattern {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.aic-regex-pattern code {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--border));
+  border-radius: 7px;
+  background: var(--brand-light);
+  color: var(--brand);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.aic-regex-cases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.aic-regex-cases > span {
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg-soft);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.aic-regex-cases > span i {
+  color: var(--text-3);
+  font-style: normal;
+}
+.aic-regex-cases > span.ok {
+  border-color: color-mix(in srgb, var(--green) 35%, var(--border));
+  background: var(--green-light);
+  color: var(--green);
+}
+.aic-regex-cases > span.ok i {
+  color: var(--green);
+}
+.aic-regex-cases > span.fail {
+  border-color: color-mix(in srgb, var(--red) 30%, var(--border));
+}
+.aic-regex-cases > span.fail i {
+  color: var(--red);
+}
+
+.wf-regex-pattern {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+.wf-regex-pattern small {
+  color: var(--text-3);
+  font-size: 14px;
+}
+.wf-regex-pattern code {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid color-mix(in srgb, var(--brand) 40%, var(--border));
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--brand);
+  font:
+    700 16px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.wf-regex-cases {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.wf-regex-case {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  cursor: pointer;
+  text-align: left;
+}
+.wf-regex-case:hover {
+  border-color: color-mix(in srgb, var(--brand) 35%, var(--border));
+}
+.wf-regex-case code {
+  min-width: 0;
+  color: var(--text-2);
+  font:
+    600 16px/1.4 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.wf-regex-case span {
+  font-size: 14px;
+  font-weight: 700;
+}
+.wf-regex-case.pass {
+  border-color: color-mix(in srgb, var(--green) 35%, var(--border));
+  background: var(--green-light);
+}
+.wf-regex-case.pass span {
+  color: var(--green);
+}
+.wf-regex-case.reject {
+  border-color: color-mix(in srgb, var(--red) 30%, var(--border));
+}
+.wf-regex-case.reject span {
+  color: var(--red);
+}
+.wf-regex-case.on {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 45%, transparent);
+}
+.wf-regex-verdict {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.wf-regex-verdict code {
+  color: var(--brand);
+  font:
+    700 16px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+
+@media (max-width: 620px) {
+  .wf-regex-cases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 关键帧：列表缩略图的旋转演示与状态点。 */
+
+.aic-kf-demo {
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+}
+.aic-kf-spin {
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--brand);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: aic-kf-spin 1.6s linear infinite;
+}
+@keyframes aic-kf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aic-kf-spin {
+    animation: none;
+  }
+}
+.aic-kf-states {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font:
+    700 10px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: var(--text-2);
+}
+.aic-kf-states i {
+  color: var(--text-3);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.wf-kf-window {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.wf-kf-stage-box {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+.wf-kf-shape {
+  width: 44px;
+  height: 44px;
+  border: 4px solid var(--brand);
+  border-top-color: transparent;
+  border-radius: 50%;
+}
+.wf-kf-stage-box.looping .wf-kf-shape {
+  animation: wf-kf-spin 2s linear infinite;
+}
+@keyframes wf-kf-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.wf-kf-stage-box small {
+  color: var(--text-3);
+  font-size: 14px;
+}
+.wf-kf-code {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.wf-kf-code-head {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-soft);
+}
+.wf-kf-code-head b {
+  font-size: 14px;
+}
+.wf-kf-code pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  color: var(--text-2);
+  font:
+    600 16px/1.8 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.wf-kf-states {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font:
+    700 16px/1.4 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.wf-kf-states span {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-3);
+}
+.wf-kf-states span.on {
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--border));
+  background: var(--brand-light);
+  color: var(--brand);
+}
+.wf-kf-states i {
+  color: var(--text-3);
+  font-style: normal;
+  font-size: 14px;
+}
+
+@media (max-width: 620px) {
+  .wf-kf-window {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 减少动效：列表缩略图的系统开关与结果。 */
+
+.aic-rm-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.aic-rm-toggle {
+  width: 30px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--border);
+  position: relative;
+}
+.aic-rm-toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+.aic-rm-toggle.on {
+  background: var(--brand);
+}
+.aic-rm-toggle.on::after {
+  left: auto;
+  right: 2px;
+}
+.aic-rm-switch span {
+  flex: 1;
+  min-width: 0;
+  font-size: 10px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.aic-rm-result {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.aic-rm-badge {
+  padding: 5px 8px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg-soft);
+  font-size: 10px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.aic-rm-badge.fail {
+  border-color: color-mix(in srgb, var(--warning) 35%, var(--border));
+  background: var(--warning-light);
+  color: var(--warning);
+}
+.aic-rm-badge.ok {
+  border-color: color-mix(in srgb, var(--green) 35%, var(--border));
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.wf-rm-window {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.wf-rm-page {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.wf-rm-page-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-soft);
+}
+.wf-rm-page-head i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+.wf-rm-page-head span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    600 16px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: var(--text-2);
+}
+.wf-rm-page-body {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 12px;
+}
+.wf-rm-banner {
+  min-height: 56px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg-soft);
+  color: var(--text-2);
+  font-size: 14px;
+}
+.wf-rm-banner.animated {
+  background: linear-gradient(90deg, var(--brand-light), var(--bg-soft), var(--brand-light));
+  background-size: 200% 100%;
+  animation: wf-rm-slide 2.4s ease-in-out infinite;
+}
+@keyframes wf-rm-slide {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+.wf-rm-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.wf-rm-card {
+  padding: 8px 6px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--text-3);
+  font-size: 14px;
+  text-align: center;
+}
+.wf-rm-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wf-rm-spinner {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--brand);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: wf-rm-spin 1s linear infinite;
+}
+.wf-rm-spinner.still {
+  animation: none;
+}
+@keyframes wf-rm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.wf-rm-loading small {
+  color: var(--text-3);
+  font-size: 14px;
+}
+.wf-rm-verdict {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+.wf-rm-verdict-head strong {
+  font-size: 15px;
+}
+.wf-rm-verdict ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+.wf-rm-verdict li {
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wf-rm-verdict.reduced {
+  border-color: color-mix(in srgb, var(--green) 35%, var(--border));
+}
+.wf-rm-verdict.reduced .wf-rm-verdict-head strong {
+  color: var(--green);
+}
+
+@media (max-width: 620px) {
+  .wf-rm-window {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+

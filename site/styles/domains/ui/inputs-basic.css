@@ -1,0 +1,26 @@
+/* basic inputs module 场景样式(sceneUI 仿真场景图) */
+
+/* input */
+.input-sc-field { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid var(--border-light); font-size: 12px; }
+.input-sc-field > span:first-child { width: 44px; flex-shrink: 0; color: var(--text-3); }
+
+/* input-number */
+.input-number-sc-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--border-light); font-size: 12px; }
+.input-number-sc-row > span:first-child { width: 56px; flex-shrink: 0; color: var(--text-3); }
+.input-number-sc-row em { font-style: normal; font-size: 12px; color: var(--text-3); }
+
+/* radio */
+.radio-sc-opt { display: flex; width: 100%; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--border-light); font-size: 13px; }
+.radio-sc-field { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--border-light); font-size: 12px; }
+.radio-sc-field > span:first-child { width: 36px; flex-shrink: 0; color: var(--text-3); }
+
+/* checkbox */
+.checkbox-sc-li { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-bottom: 1px solid var(--border-light); }
+
+/* switch */
+.switch-sc-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border-light); }
+.switch-sc-row > span:first-child { flex: 1; display: flex; flex-direction: column; font-size: 13px; color: var(--text); }
+.switch-sc-row small { font-size: 12px; color: var(--text-3); margin-top: 1px; }
+
+/* slider */
+.slider-sc-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border-light); font-size: 12px; color: var(--text-2); }

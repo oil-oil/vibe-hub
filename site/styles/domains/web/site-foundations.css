@@ -1,0 +1,10 @@
+@import "./foundations/01-identity-and-card-base.css";
+@import "./foundations/02-site-identity-and-metadata.css";
+@import "./foundations/03-browser-and-crawler-basics.css";
+@import "./foundations/04-crud-and-input-helpers.css";
+@import "./foundations/05-wireframe-contrast-accessibility.css";
+@import "./foundations/06-http-status-and-call-stack.css";
+@import "./foundations/07-timeout-node-and-dependency.css";
+@import "./foundations/08-semver-ip-and-websocket.css";
+@import "./foundations/09-regex-and-motion.css";
+@import "./foundations/10-semantic-tags-and-recent.css";

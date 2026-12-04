@@ -1,0 +1,237 @@
+@import "./motion-expansion-cards.css";
+
+/* motion module：交互与动效术语（transition / animation / easing / spring / fade） */
+/* 特例：本模块 demo 允许纯 CSS 动画（无 JS），并尊重 prefers-reduced-motion */
+
+/* ---- Transition 过渡 ---- */
+.trans-demo { display: flex; flex-direction: column; gap: 14px; }
+.trans-live { display: flex; align-items: center; gap: 10px; }
+.trans-live-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 8px 22px; border-radius: 8px; cursor: default;
+  background: var(--bg-hover); color: var(--text-2); font-size: 13px;
+  transition: background .25s ease-out, color .25s ease-out, box-shadow .25s ease-out;
+}
+.trans-live:hover .trans-live-btn {
+  background: var(--brand); color: var(--on-brand);
+  box-shadow: 0 4px 14px rgba(22,93,255,.3);
+}
+.trans-live-hint { font-size: 12px; color: var(--text-3); }
+.trans-frames { display: flex; align-items: center; gap: 6px; }
+.trans-f { width: 26px; height: 18px; border-radius: 4px; background: var(--brand); }
+.trans-f1 { opacity: .12; }
+.trans-f2 { opacity: .32; }
+.trans-f3 { opacity: .55; }
+.trans-f4 { opacity: .78; }
+.trans-frames-label { font-size: 12px; color: var(--text-3); margin-left: 6px; }
+.trans-anat { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.trans-anat-state { display: inline-flex; align-items: center; gap: 6px; }
+.trans-anat-s {
+  font-style: normal; font-size: 12px; padding: 4px 12px; border-radius: 6px;
+  background: var(--bg-hover); color: var(--text-2);
+}
+.trans-anat-on { background: var(--brand); color: var(--on-brand); }
+.trans-anat-arr { font-style: normal; color: var(--text-3); font-size: 12px; }
+.trans-anat-tag {
+  font-size: 12px; color: var(--brand); background: var(--brand-light);
+  border-radius: 999px; padding: 4px 10px;
+  font-family: ui-monospace, monospace;
+}
+.trans-v-row { display: inline-flex; align-items: center; gap: 6px; }
+.trans-v-chip {
+  width: 26px; height: 18px; border-radius: 4px;
+  background: var(--bg-hover); border: 1px solid var(--border);
+}
+.trans-v-on { background: var(--brand); border-color: var(--brand); }
+.trans-v-o1 { background: var(--brand); border-color: var(--brand); opacity: .2; }
+.trans-v-o2 { background: var(--brand); border-color: var(--brand); opacity: .55; }
+.trans-v-arr { font-size: 12px; color: var(--text-3); }
+.trans-v-card {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 58px; height: 30px; border-radius: 6px; font-size: 12px; color: var(--text-2);
+  background: var(--bg); border: 1px solid var(--border-light);
+  box-shadow: 0 6px 16px rgba(29,33,41,.14); transform: translateY(-2px);
+}
+
+/* ---- Animation 动画 ---- */
+.anim-demo { display: flex; flex-direction: column; gap: 12px; }
+.anim-track {
+  position: relative; height: 34px; border-radius: 8px;
+  background: var(--bg-soft); border: 1px dashed var(--border);
+}
+.anim-ball {
+  position: absolute; top: 8px; left: 8px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand), #722ed1);
+  animation: anim-demo-move 2.4s ease-in-out infinite alternate;
+}
+@keyframes anim-demo-move {
+  0% { left: 8px; transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { left: calc(100% - 26px); transform: scale(1); }
+}
+.anim-tl { display: flex; align-items: center; gap: 6px; }
+.anim-kf {
+  font-size: 12px; color: var(--brand); background: var(--brand-light);
+  border-radius: 4px; padding: 2px 8px; font-family: ui-monospace, monospace;
+}
+.anim-kf-line { flex: 1; height: 2px; background: var(--border); border-radius: 1px; }
+.anim-tl-note { font-size: 12px; color: var(--text-3); margin-left: 6px; }
+.anim-anat { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.anim-anat-tl { display: inline-flex; align-items: center; gap: 6px; }
+.anim-anat-node {
+  font-style: normal; font-size: 12px; color: var(--brand);
+  background: var(--brand-light); border-radius: 4px; padding: 2px 8px;
+  font-family: ui-monospace, monospace;
+}
+.anim-anat-bar { display: inline-block; width: 48px; height: 2px; background: var(--border); }
+.anim-anat-tag {
+  font-size: 12px; color: var(--text-2); background: var(--bg-soft);
+  border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px;
+  font-family: ui-monospace, monospace;
+}
+.anim-v-track {
+  position: relative; display: inline-block; width: 92px; height: 22px;
+  border-radius: 999px; background: var(--bg-soft); border: 1px dashed var(--border);
+}
+.anim-v-ball {
+  position: absolute; top: 4px;
+  width: 14px; height: 14px; border-radius: 50%; background: var(--brand);
+}
+.anim-v-arr {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  font-size: 12px; color: var(--text-3);
+}
+.anim-v-loop {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 2px dashed var(--brand); color: var(--brand); font-size: 16px;
+}
+
+/* ---- Easing 缓动 ---- */
+.easing-demo { display: flex; flex-direction: column; gap: 8px; }
+.easing-svg { width: 220px; height: 145px; }
+.easing-axis { stroke: var(--border); stroke-width: 1.5; }
+.easing-curve-linear { fill: none; stroke: var(--text-3); stroke-width: 2; stroke-dasharray: 5 4; }
+.easing-curve-out { fill: none; stroke: var(--brand); stroke-width: 2.5; }
+.easing-curve-in { fill: none; stroke: #f7ba1e; stroke-width: 2.5; }
+.easing-legend { display: flex; gap: 8px; flex-wrap: wrap; }
+.easing-lg { font-size: 12px; padding: 3px 9px; border-radius: 999px; }
+.easing-lg-eo { color: var(--brand); background: var(--brand-light); }
+.easing-lg-ei { color: var(--warning); background: var(--warning-light); }
+.easing-lg-ln { color: var(--text-3); background: var(--bg-hover); }
+.easing-anat { display: flex; align-items: center; gap: 12px; }
+.easing-anat-svg { width: 110px; height: 80px; }
+.easing-anat-axis { stroke: var(--border); stroke-width: 1.5; }
+.easing-anat-path { fill: none; stroke: var(--brand); stroke-width: 2.5; }
+.easing-anat-axislabel {
+  font-size: 12px; color: var(--text-2);
+  border: 1px dashed var(--border); background: var(--bg-soft);
+  border-radius: 999px; padding: 4px 10px; white-space: nowrap;
+}
+.easing-v-svg { width: 60px; height: 50px; }
+.easing-v-svg path { fill: none; stroke: var(--brand); stroke-width: 2.5; }
+
+/* ---- Spring 弹性 ---- */
+.spring-demo { display: flex; flex-direction: column; gap: 10px; }
+.spring-track {
+  position: relative; height: 36px; border-radius: 8px;
+  background: var(--bg-soft); border: 1px dashed var(--border);
+}
+.spring-target {
+  position: absolute; left: 70%; top: 4px; bottom: 4px;
+  width: 0; border-left: 2px dashed var(--text-3);
+}
+.spring-ball {
+  position: absolute; top: 9px; left: 8px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: linear-gradient(135deg, #f76965, #f7ba1e);
+  animation: spring-demo-pop 2.2s ease-out infinite;
+}
+@keyframes spring-demo-pop {
+  0% { left: 8px; }
+  42% { left: calc(70% + 26px); }
+  58% { left: calc(70% - 14px); }
+  72% { left: calc(70% + 5px); }
+  82%, 100% { left: calc(70% - 9px); }
+}
+.spring-curve { width: 240px; height: 62px; }
+.spring-curve-target { stroke: var(--text-3); stroke-width: 1; stroke-dasharray: 4 3; }
+.spring-curve-path { fill: none; stroke: var(--brand); stroke-width: 2.5; }
+.spring-demo-note { font-size: 12px; color: var(--text-3); }
+.spring-anat { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.spring-anat-tag {
+  font-size: 12px; color: var(--brand); background: var(--brand-light);
+  border-radius: 999px; padding: 4px 10px; white-space: nowrap;
+}
+.spring-anat-svg { width: 100px; height: 52px; }
+.spring-anat-targetline { stroke: var(--text-3); stroke-width: 1; stroke-dasharray: 3 3; }
+.spring-anat-path { fill: none; stroke: var(--brand); stroke-width: 2.5; }
+.spring-v-svg { width: 110px; height: 42px; }
+.spring-v-target { stroke: var(--text-3); stroke-width: 1; stroke-dasharray: 3 3; }
+.spring-v-path { fill: none; stroke: var(--brand); stroke-width: 2; }
+
+/* ---- Fade 渐入渐出 ---- */
+.fade-demo { display: flex; align-items: center; gap: 20px; }
+.fade-card {
+  width: 74px; height: 48px; border-radius: 8px;
+  background: var(--bg); border: 1px solid var(--brand);
+  box-shadow: var(--shadow-card);
+  animation: fade-demo-in 2.6s ease-out infinite;
+}
+@keyframes fade-demo-in {
+  0% { opacity: 0; transform: translateY(10px); }
+  28% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.fade-frames { display: flex; align-items: flex-end; gap: 6px; }
+.fade-f {
+  width: 24px; height: 17px; border-radius: 3px;
+  background: var(--bg); border: 1px solid var(--brand);
+}
+.fade-f1 { opacity: .15; transform: translateY(6px); }
+.fade-f2 { opacity: .4; transform: translateY(4px); }
+.fade-f3 { opacity: .7; transform: translateY(2px); }
+.fade-frames-label { font-size: 12px; color: var(--text-3); margin-left: 6px; align-self: center; }
+.fade-anat { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.fade-anat-frames { display: inline-flex; align-items: flex-end; gap: 6px; }
+.fade-anat-fr {
+  width: 26px; height: 18px; border-radius: 4px;
+  background: var(--bg); border: 1px solid var(--brand);
+}
+.fade-anat-f1 { opacity: .2; transform: translateY(5px); }
+.fade-anat-f2 { opacity: .55; transform: translateY(2px); }
+.fade-anat-tag {
+  font-size: 12px; color: var(--brand); background: var(--brand-light);
+  border-radius: 999px; padding: 4px 10px; white-space: nowrap;
+}
+.fade-v-row { display: inline-flex; align-items: flex-end; gap: 5px; }
+.fade-v-fr {
+  width: 22px; height: 16px; border-radius: 3px;
+  background: var(--bg); border: 1px solid var(--brand);
+}
+.fade-v-o1 { opacity: .2; }
+.fade-v-o2 { opacity: .55; }
+.fade-v-u3 { opacity: .2; transform: translateY(6px); }
+.fade-v-u1 { opacity: .55; transform: translateY(3px); }
+.fade-v-cross { position: relative; display: inline-block; width: 40px; height: 20px; }
+.fade-v-old, .fade-v-new { position: absolute; inset: 0; border-radius: 3px; }
+.fade-v-old { background: var(--bg-hover); border: 1px solid var(--border); opacity: .45; }
+.fade-v-new { background: var(--brand-light); border: 1px solid var(--brand); opacity: .85; }
+
+/* ---- 尊重「减弱动态效果」：停掉本模块所有 CSS 动画 ---- */
+@media (prefers-reduced-motion: reduce) {
+  .trans-live-btn { transition: none; }
+  .anim-ball, .spring-ball, .fade-card { animation: none; }
+}
+
+@media (max-width: 720px) {
+  .detail .easing-anat {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .detail-entry-spring .sc-body-inner .demo-input {
+    min-width: 0;
+  }
+}

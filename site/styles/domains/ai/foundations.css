@@ -1,0 +1,6 @@
+@import "./foundations/01-agent-and-tool-cards.css";
+@import "./foundations/02-ai-basics-and-context.css";
+@import "./foundations/03-runtime-loop-and-limits.css";
+@import "./foundations/04-tool-config-and-permissions.css";
+@import "./foundations/05-tool-detail-visuals.css";
+@import "./foundations/06-ai-expansion.css";

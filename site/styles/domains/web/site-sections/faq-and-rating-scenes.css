@@ -1,0 +1,27 @@
+/* 场景中的 FAQ 和评分结构也要重排，不能只适配详情页主图。 */
+.user-voice-rating-scene {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: var(--bg);
+  padding: 14px 22px;
+}
+@media (max-width: 720px) {
+  .detail .scene-shot .faq-demo {
+    flex-direction: column;
+  }
+  .detail .scene-shot .faq-d-side {
+    flex: auto;
+    max-width: none;
+  }
+  .detail .scene-shot :is(.faq-q, .faq-a, .faq-d-list > small) {
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+  .detail .user-voice-rating-scene {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px;
+  }
+}

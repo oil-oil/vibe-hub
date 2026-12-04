@@ -1,0 +1,432 @@
+/* 语义化版本：版本号三段与升级风险。 */
+
+.wf-card .wf-semver-mini {
+  width: 100%;
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+.wf-card .wf-semver-mini-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wf-card .wf-semver-mini-head b {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+}
+.wf-card .wf-semver-mini-head code {
+  color: var(--brand);
+  font-size: 10px;
+}
+.wf-card .wf-semver-mini-num {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 15px;
+  font-weight: 700;
+}
+.wf-card .wf-semver-mini-num span {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.wf-card .wf-semver-mini-num i {
+  color: var(--text-3);
+  font-style: normal;
+}
+
+.wf-semver-window {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.wf-semver-manifest,
+.wf-semver-change {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.wf-semver-manifest-head {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-soft);
+}
+.wf-semver-manifest-head b {
+  font-size: 14px;
+}
+.wf-semver-manifest pre {
+  flex: 1;
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  color: var(--text-2);
+  font:
+    600 16px/1.8 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.wf-semver-manifest small {
+  padding: 9px 12px;
+  border-top: 1px solid var(--border-light);
+  color: var(--text-3);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.wf-semver-change {
+  padding: 14px;
+  gap: 12px;
+}
+.wf-semver-nums {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 16px;
+  font-weight: 700;
+}
+.wf-semver-nums .before {
+  color: var(--text-3);
+}
+.wf-semver-nums i {
+  color: var(--text-3);
+  font-style: normal;
+}
+.wf-semver-nums .after {
+  padding: 3px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+.wf-semver-nums .after.tone-ok {
+  color: var(--green);
+  border-color: color-mix(in srgb, var(--green) 35%, var(--border));
+  background: var(--green-light);
+}
+.wf-semver-nums .after.tone-mid {
+  color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 35%, var(--border));
+  background: var(--warning-light);
+}
+.wf-semver-nums .after.tone-high {
+  color: var(--red);
+  border-color: color-mix(in srgb, var(--red) 35%, var(--border));
+  background: var(--red-light);
+}
+.wf-semver-risk {
+  display: grid;
+  gap: 6px;
+  padding: 4px 0;
+}
+.wf-semver-risk strong {
+  font-size: 16px;
+}
+.wf-semver-risk p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.wf-semver-risk.tone-ok strong {
+  color: var(--green);
+}
+.wf-semver-risk.tone-mid strong {
+  color: var(--warning);
+}
+.wf-semver-risk.tone-high strong {
+  color: var(--red);
+}
+
+@media (max-width: 620px) {
+  .wf-semver-window {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* IP 地址：三类地址的可达范围。 */
+
+.wf-card .wf-ip-rows {
+  width: 100%;
+  display: grid;
+  gap: 5px;
+}
+.wf-card .wf-ip-rows > span {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 9px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg-soft);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+.wf-card .wf-ip-rows > span i {
+  color: var(--text-3);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 10px;
+}
+.wf-card .wf-ip-rows > span.local {
+  border-color: color-mix(in srgb, var(--red) 30%, var(--border));
+}
+.wf-card .wf-ip-rows > span.lan {
+  border-color: color-mix(in srgb, var(--warning) 35%, var(--border));
+}
+.wf-card .wf-ip-rows > span.public {
+  border-color: color-mix(in srgb, var(--green) 35%, var(--border));
+}
+
+.wf-ip-window {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.wf-ip-browser {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.wf-ip-url {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-soft);
+}
+.wf-ip-url i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+.wf-ip-url span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  font:
+    600 16px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: var(--text-2);
+}
+.wf-ip-scope {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  padding: 16px 14px;
+  text-align: center;
+}
+.wf-ip-scope strong {
+  font-size: 16px;
+}
+.wf-ip-scope span {
+  color: var(--text-2);
+  font-size: 16px;
+}
+.wf-ip-scope:is(.tone-local, .tone-lan, .tone-public) {
+  background: var(--bg-soft);
+  color: var(--text);
+}
+.wf-ip-verdict {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+.wf-ip-verdict .record-content {
+  width: 100%;
+  padding: 0;
+}
+.wf-ip-verdict .record-header {
+  padding: 0 0 12px;
+  background: none;
+  gap: 8px;
+}
+.wf-ip-verdict :is(span, strong, code) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wf-ip-verdict p {
+  margin: 0;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+@media (max-width: 620px) {
+  .wf-ip-window {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* WebSocket：一问一答与长连接的对比。 */
+
+.aic-ws-compare {
+  display: grid;
+  gap: 5px;
+}
+.aic-ws-compare > span {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 9px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg-soft);
+  font-size: 11px;
+}
+.aic-ws-compare > span b {
+  font-size: 12px;
+}
+.aic-ws-compare > span i {
+  color: var(--text-3);
+  font-style: normal;
+}
+.aic-ws-compare > span.ws.on {
+  border-color: color-mix(in srgb, var(--green) 35%, var(--border));
+  background: var(--green-light);
+}
+.aic-ws-compare > span.ws.on i {
+  color: var(--green);
+}
+
+.wf-ws-window {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 0.8fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.wf-ws-side {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+.wf-ws-side b {
+  font-size: 16px;
+}
+.wf-ws-link {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.wf-ws-exchange {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 9px;
+  background: var(--bg-soft);
+  font-size: 14px;
+}
+.wf-ws-exchange i {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text-3);
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 700;
+}
+.wf-ws-exchange code {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-2);
+  font:
+    600 16px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.wf-ws-open {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid color-mix(in srgb, var(--green) 40%, var(--border));
+  border-radius: 9px;
+  background: var(--green-light);
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+}
+.wf-ws-open i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+}
+.wf-ws-push {
+  padding: 7px 10px;
+  border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--border));
+  border-radius: 9px;
+  background: var(--brand-light);
+}
+.wf-ws-push code {
+  color: var(--text-2);
+  font:
+    600 16px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.wf-ws-push.back {
+  border-color: var(--border);
+  background: var(--bg-soft);
+}
+.wf-ws-note {
+  color: var(--text-3);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+@media (max-width: 620px) {
+  .wf-ws-window {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+

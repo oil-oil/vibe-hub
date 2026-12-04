@@ -1,0 +1,185 @@
+import { defineTerm } from "../../define-term.ts";
+
+export default defineTerm({
+  id: "transaction",
+  name: "Transaction",
+  cn: "事务",
+  cat: "数据库",
+  tagline: "作为一个整体提交或回滚的一组数据库操作。",
+  desc: "例如创建订单时要同时写入订单记录并扣减库存；如果库存不足，订单也不应留下。事务能把同一数据库中的这组操作一起撤销，但不会自动撤销已经发出的支付、邮件等外部动作。",
+  demo: '<div style="max-width:520px;margin:0 auto;font-size:14px"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="border:1px solid var(--border);border-radius:8px;padding:12px;background:var(--bg);flex:1;min-width:150px"><b>orders</b><div style="margin-top:8px;color:var(--text-2)">order_42 · 待提交</div></div><span style="font-size:20px;color:var(--brand)">＋</span><div style="border:1px solid var(--border);border-radius:8px;padding:12px;background:var(--bg);flex:1;min-width:150px"><b>inventory</b><div style="margin-top:8px;color:var(--text-2)">item_7 · 还剩 0 件</div></div></div><div style="text-align:center;margin:12px 0;color:var(--text-2)">库存不足 → <span style="color:var(--red);font-weight:600">ROLLBACK：两边都不保存</span></div></div>',
+  quote: "创建订单和扣库存必须一起成功，任何一步失败都不能留下半个订单。",
+  aliases: ["数据库事务", "DB 事务", "ACID 事务"],
+  distinctions: [
+    {
+      targetId: "atomicity",
+      label: "原子性",
+      text: "{c:atomicity} 是 {c:transaction} 必须具备的核心特征之一（即 ACID 里的 A），确保事务内的一组操作全成功或全撤销。",
+    },
+    {
+      targetId: "database-write",
+      label: "写入数据库",
+      text: "{c:database-write} 是单条或多条记录的持久化动作；{c:transaction} 为多步写入操作划定提交或回滚的安全边界。",
+    },
+  ],
+  references: [
+    {
+      title: "事务教程",
+      source: "PostgreSQL",
+      url: "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      title_en: "Transactions",
+    },
+    {
+      title: "COMMIT 命令",
+      source: "PostgreSQL",
+      url: "https://www.postgresql.org/docs/current/sql-commit.html",
+      title_en: "COMMIT",
+    },
+  ],
+  learning: {
+    assumes: "知道订单和库存是数据库里可以分别保存的数据。",
+    outcome: "能判断哪些数据库操作应放进同一个事务，并在失败时检查是否真的没有留下部分更新。",
+  },
+  detailKind: "foundation-concept",
+  lessonPractice: {
+    title: "库存扣减失败，但页面已经显示下单成功。怎样修复？",
+    options: [
+      {
+        id: "same-transaction",
+        label: "把创建订单和扣减库存放进同一事务，失败就回滚并返回失败",
+        feedback: "对。两次数据库修改共享同一个提交边界，扣库存失败时不会留下未完成的订单。",
+        correct: true,
+      },
+      {
+        id: "compensate-later",
+        label: "先保存订单，库存失败后再另写一条取消订单记录",
+        feedback:
+          "这仍然是两次独立写入，在补写取消记录期间可能暴露错误状态，不能提供同一个提交边界。",
+      },
+      {
+        id: "log-only",
+        label: "订单写入成功就显示成功，库存失败只记录日志供之后处理",
+        feedback:
+          "这样页面会把未完成的订单当作成功显示给用户，而且仅记录日志并不能撤销已经写入的订单。",
+      },
+    ],
+    en: {
+      title:
+        "Inventory deduction fails, but the page already reports success. How should the flow be fixed?",
+      options: [
+        {
+          id: "same-transaction",
+          label:
+            "Put order creation and inventory deduction in one transaction; roll back and return a failure if needed",
+          feedback:
+            "Correct. Both database changes share the same commit boundary, so a failed deduction will not leave an incomplete order behind.",
+          correct: true,
+        },
+        {
+          id: "compensate-later",
+          label: "Save the order first, then write a cancellation record if inventory fails",
+          feedback:
+            "These are still separate writes. Writing a cancellation record later can briefly expose an incorrect state and does not provide a shared commit boundary.",
+        },
+        {
+          id: "log-only",
+          label: "Show success after the order write and leave the inventory failure in logs",
+          feedback:
+            "The page would show an incomplete order as successful to the user, and logging the error does not undo the database change.",
+        },
+      ],
+    },
+  },
+  lessonAgentPrompt: {
+    title: "你可以这样告诉 AI Agent",
+    text: "请检查下单流程，把创建订单和扣减库存放进同一个数据库事务。模拟扣库存失败，确认订单记录和库存都没有留下部分改动；全部成功时再提交并返回订单号。不要假设外部支付或邮件能被这个事务自动回滚。",
+    en: {
+      title: "You can say this to an AI Agent",
+      text: "Inspect the checkout flow and put order creation and inventory deduction in the same database transaction. Simulate an inventory deduction failure and verify that neither an order record nor partial inventory changes remain. Commit and return the order ID only when both succeed. Do not assume external payments or emails will roll back automatically.",
+    },
+  },
+  modules: [
+    {
+      type: "concept-visual",
+      title: "订单和库存怎样一起成功或一起撤销？",
+      visualKind: "transaction",
+    },
+    {
+      type: "plain-explanation",
+      title: "这个案例怎样从失败变成可验收结果",
+      items: [
+        {
+          title: "问题与关键机制",
+          text: "创建订单和扣减库存分开处理时，扣库存失败可能留下半成品订单；把这两步放进同一个事务后，只要有一步失败，就会回滚已经写入的订单与库存修改。",
+        },
+        {
+          title: "怎样观察改善",
+          text: "订单与库存操作全部成功后才一起提交。成功时返回订单号，失败时返回具体原因，不能把未完成的订单显示成成功。",
+        },
+        {
+          title: "诊所预约也需要事务",
+          text: "新增预约记录与占用医生时段应放进同一个事务；如果时段已被占用就一起回滚，不能留下没有时段的预约。",
+        },
+      ],
+    },
+    {
+      type: "boundary-note",
+      title: "仍不保证什么",
+      text: "事务通常只保护同一个数据库中的这组操作；外部支付、邮件通知和其他服务不会随数据库事务自动回滚，需要单独设计状态或补偿流程。",
+    },
+  ],
+  en: {
+    quote:
+      "Creating an order and deducting stock must succeed together; if any step fails, it must not leave half an order behind.",
+    tagline: "A group of related database operations that are committed or rolled back as a whole",
+    desc: "When an order is created, the system usually writes the order record and deducts inventory together. If stock is unavailable, the order should not remain. A transaction rolls back this group of operations in the same database, but it does not automatically undo external actions like payments or emails.",
+    demo: '<div style="max-width:520px;margin:0 auto;font-size:14px"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="border:1px solid var(--border);border-radius:8px;padding:12px;background:var(--bg);flex:1;min-width:150px"><b>orders</b><div style="margin-top:8px;color:var(--text-2)">order_42 · pending</div></div><span style="font-size:20px;color:var(--brand)">+</span><div style="border:1px solid var(--border);border-radius:8px;padding:12px;background:var(--bg);flex:1;min-width:150px"><b>inventory</b><div style="margin-top:8px;color:var(--text-2)">item_7 · 0 left</div></div></div><div style="text-align:center;margin:12px 0;color:var(--text-2)">Out of stock → <span style="color:var(--red);font-weight:600">ROLLBACK: save neither change</span></div></div>',
+    learning: {
+      assumes: "You know that an order and inventory can be stored as separate database records.",
+      outcome:
+        "You can decide which database changes belong in one transaction and verify that a failure does not leave a partial update.",
+    },
+    modules: [
+      {
+        type: "concept-visual",
+        title: "How can an order and inventory succeed or roll back together?",
+        visualKind: "transaction",
+      },
+      {
+        type: "plain-explanation",
+        title: "How the case moves from failure to a verifiable result",
+        items: [
+          {
+            title: "Problem and key mechanism",
+            text: "When order creation and inventory deduction are handled separately, a stock failure can leave an incomplete order behind. Putting both in the same transaction ensures that if either step fails, all order and inventory changes are rolled back.",
+          },
+          {
+            title: "How to observe the improvement",
+            text: "Commit the order and inventory changes together only after both succeed. Return the order ID on success, and return a specific reason on failure instead of presenting partial work as success.",
+          },
+          {
+            title: "Clinic booking also needs a transaction",
+            text: "Creating an appointment record and reserving the doctor's time slot belong in the same transaction. If the slot is unavailable, both roll back so no appointment is left without a slot.",
+          },
+        ],
+      },
+      {
+        type: "boundary-note",
+        title: "What this still does not guarantee",
+        text: "A transaction usually protects operations within the same database. External payments, emails, and other services do not roll back automatically and need separate status tracking or compensation design.",
+      },
+    ],
+    distinctions: [
+      {
+        targetId: "atomicity",
+        label: "Atomicity",
+        text: "{c:atomicity} is a core ACID property guaranteeing all-or-nothing execution; a {c:transaction} is the full database boundary providing this guarantee.",
+      },
+      {
+        targetId: "database-write",
+        label: "Database Write",
+        text: "A {c:database-write} persists records; a {c:transaction} establishes the commit and rollback boundary for multi-step writes.",
+      },
+    ],
+  },
+});

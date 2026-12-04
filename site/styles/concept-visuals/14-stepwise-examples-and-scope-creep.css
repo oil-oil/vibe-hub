@@ -1,0 +1,592 @@
+/* 分步业务示例：数据与步骤由词条提供，真实记录共用一个工作面。 */
+.record-example {
+  width: 100%;
+  min-width: 0;
+  container: record-example / inline-size;
+}
+.record-example > .scene-controls {
+  flex-wrap: wrap;
+}
+.record-example > .scene-controls button {
+  min-height: 44px;
+  font-size: 16px;
+}
+.record-example-body {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.record-example-scene,
+.record-content,
+.record-tables {
+  min-width: 0;
+}
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 24px;
+  background: var(--bg-soft);
+  font-size: 16px;
+}
+.record-header > strong {
+  font-size: 18px;
+}
+.record-content {
+  padding: 12px 24px;
+}
+.record-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.record-row > span {
+  color: var(--text-2);
+}
+.record-row > strong {
+  text-align: right;
+}
+.record-example :is(span, strong, p, code, th, td) {
+  overflow-wrap: anywhere;
+}
+.record-status {
+  font-size: 14px;
+  font-weight: 600;
+}
+.record-example .is-success,
+.record-status.is-success {
+  color: var(--green);
+}
+.record-example .is-error,
+.record-status.is-error {
+  color: var(--red);
+}
+.record-log {
+  margin: 12px 0;
+  padding: 16px;
+  border-radius: 8px;
+  background: #191d25;
+  color: #e5e7eb;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    14px/1.7 ui-monospace,
+    monospace;
+}
+.record-example-feedback {
+  padding: 8px 24px 16px;
+}
+.record-example-feedback p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+.record-example-action {
+  display: block;
+  max-width: calc(100% - 48px);
+  margin: 0 24px 24px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  font-family: inherit;
+  color: var(--inverse-text);
+  background: var(--inverse-bg);
+  cursor: pointer;
+}
+.record-example-action:hover {
+  opacity: 0.85;
+}
+.record-example-action:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 4px;
+}
+.record-art {
+  max-width: 420px;
+  margin: 12px auto;
+}
+.record-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.record-content meter {
+  display: block;
+  width: 100%;
+  height: 16px;
+  accent-color: var(--brand);
+}
+.record-tables {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 40px;
+}
+.record-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.6;
+  table-layout: fixed;
+}
+.record-table caption {
+  text-align: left;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 14px 8px;
+}
+.record-table th,
+.record-table td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.record-table th {
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 500;
+}
+.record-table mark {
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: var(--brand-light);
+  color: var(--brand);
+}
+.record-relation {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 20px 0;
+  font-size: 16px;
+  color: var(--text-2);
+  text-align: center;
+}
+.record-tables > .record-table {
+  grid-row: 1;
+}
+.record-relation code {
+  color: var(--brand);
+  font-size: 14px;
+}
+.record-attempt {
+  padding-top: 12px;
+}
+.record-preview {
+  width: 100%;
+}
+.record-preview .record-table {
+  font-size: 14px;
+}
+.record-preview .record-table :is(caption, th, td) {
+  padding: 5px 8px;
+  font-size: 14px;
+}
+.record-preview .record-relation {
+  padding: 8px 0;
+}
+@media (max-width: 600px) {
+  .record-header {
+    padding: 16px;
+  }
+  .record-content {
+    padding: 8px 16px;
+  }
+  .record-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .record-row > strong {
+    text-align: left;
+  }
+  .record-example-feedback {
+    padding: 12px 16px;
+  }
+  .record-example-action {
+    margin: 0 16px 20px;
+    max-width: calc(100% - 32px);
+  }
+  .record-tables {
+    display: flex;
+    flex-direction: column;
+  }
+  .record-relation {
+    padding: 16px 0;
+  }
+}
+@container record-example (max-width: 600px) {
+  .record-header {
+    padding: 16px;
+  }
+  .record-content {
+    padding: 8px 16px;
+  }
+  .record-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .record-row > strong {
+    text-align: left;
+  }
+  .record-example-feedback {
+    padding: 12px 16px;
+  }
+  .record-example-action {
+    margin: 0 16px 20px;
+    max-width: calc(100% - 32px);
+  }
+  .record-tables {
+    display: flex;
+    flex-direction: column;
+  }
+  .record-relation {
+    padding: 16px 0;
+  }
+}
+.record-preview .is-success {
+  color: var(--green);
+}
+.record-preview .is-error {
+  color: var(--red);
+}
+
+/* 详情中的文件与浏览器证据保持正文尺寸，长文件名和网址直接换行。 */
+.record-example :is(.real-editor, .real-browser) {
+  box-shadow: none;
+}
+.record-example :is(.real-editor-head, .real-browser-bar) {
+  height: auto;
+  min-height: 44px;
+  padding: 10px 14px;
+}
+.record-example .real-editor-head b {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.record-example .real-browser-bar span {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.record-example .real-code {
+  font-size: 16px;
+}
+.record-example .real-browser-page {
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.record-example .real-browser-status {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.record-example .record-log {
+  font-size: 16px;
+}
+.record-example :is(input, textarea, select) {
+  min-width: 0;
+  color: var(--text);
+  background: var(--bg);
+  font: inherit;
+}
+
+/* 内容摘要与对象引用：复用 record 工作面，窄屏保持关系和结果可见。 */
+.hash-evidence {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: left;
+}
+.hash-file,
+.hash-page {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--bg-soft);
+}
+.hash-file > span,
+.hash-page > span,
+.hash-request > span {
+  color: var(--text-2);
+}
+.hash-file strong,
+.hash-file code,
+.hash-request code {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.hash-file pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    14px/1.7 ui-monospace,
+    monospace;
+  color: var(--text);
+}
+.hash-request {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  text-align: center;
+}
+.hash-request-arrow {
+  color: var(--brand);
+  font-size: 24px;
+  line-height: 1;
+}
+.hash-page > strong {
+  color: var(--text);
+  font-size: 24px;
+}
+.reference-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1.4fr);
+  gap: 16px 8px;
+  align-items: center;
+  min-width: 0;
+  padding-block: 16px;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: left;
+}
+.reference-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.reference-arrow {
+  color: var(--brand);
+  text-align: center;
+  font-size: 24px;
+}
+.reference-object {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  overflow-wrap: anywhere;
+}
+.reference-object > span {
+  color: var(--text-2);
+}
+.reference-object > strong {
+  color: var(--brand);
+  font-size: 18px;
+}
+.reference-object.is-shared {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+.reference-result {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-block: 16px;
+  font-size: 16px;
+}
+.reference-result > span {
+  color: var(--text-2);
+}
+.record-preview .reference-map {
+  gap: 12px 6px;
+}
+.record-preview .reference-object {
+  padding: 12px;
+}
+.record-evidence-code {
+  min-width: 0;
+  padding: 8px 24px 16px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.record-evidence-code summary {
+  padding-block: 10px;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.record-evidence-code summary:hover {
+  color: var(--brand);
+}
+.record-evidence-code summary:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+@media (max-width: 600px) {
+  .reference-map {
+    grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1.3fr);
+    gap: 16px 6px;
+  }
+  .reference-object {
+    padding: 12px;
+  }
+  .record-evidence-code {
+    padding-inline: 16px;
+  }
+}
+
+/* 范围蔓延：约定范围与范围外改动的对照。 */
+
+.scope-scene .scope-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) auto minmax(0, 1.1fr);
+  gap: 12px;
+  align-items: center;
+}
+.scope-request {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+.scope-request small {
+  color: var(--text-3);
+  font-size: 13px;
+}
+.scope-request strong {
+  font-size: 15px;
+  line-height: 1.55;
+}
+.scope-arrow {
+  color: var(--text-3);
+  font-size: 20px;
+  font-weight: 750;
+}
+.scope-result {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+.scope-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.scope-mark {
+  flex: 0 0 auto;
+  width: 22px;
+  color: var(--text-3);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+.scope-row b {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-2);
+  font-size: 14px;
+}
+.scope-row small {
+  flex: 0 0 auto;
+  color: var(--text-3);
+  font-size: 12px;
+}
+.scope-row.in {
+  border-color: color-mix(in srgb, var(--green) 35%, var(--border));
+  background: var(--green-light);
+}
+.scope-row.in .scope-mark {
+  color: var(--green);
+}
+.scope-row.in b {
+  color: var(--text);
+}
+.scope-row.in small {
+  color: var(--green);
+}
+.scope-row.out {
+  border-color: color-mix(in srgb, var(--red) 35%, var(--border));
+  background: var(--red-light);
+}
+.scope-row.out .scope-mark {
+  color: var(--red);
+}
+.scope-row.out small {
+  color: var(--red);
+}
+.scope-row.idle {
+  opacity: 0.55;
+}
+
+.ai-card-scope .aic-scope-rows {
+  display: grid;
+  gap: 5px;
+}
+.ai-card-scope .aic-scope-rows > span {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 9px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg-soft);
+  font-size: 11px;
+}
+.ai-card-scope .aic-scope-rows > span b {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.ai-card-scope .aic-scope-rows > span i {
+  color: var(--text-3);
+  font-style: normal;
+}
+.ai-card-scope .aic-scope-rows > span.in {
+  border-color: color-mix(in srgb, var(--green) 35%, var(--border));
+  background: var(--green-light);
+}
+.ai-card-scope .aic-scope-rows > span.in i {
+  color: var(--green);
+}
+.ai-card-scope .aic-scope-rows > span.out {
+  border-color: color-mix(in srgb, var(--red) 30%, var(--border));
+}
+.ai-card-scope .aic-scope-rows > span.out i {
+  color: var(--red);
+}
+
+@media (max-width: 620px) {
+  .scope-scene .scope-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scope-arrow {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+}
+

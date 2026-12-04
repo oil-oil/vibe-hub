@@ -1,0 +1,620 @@
+/* ============ 顶栏主题色切换器 ============ */
+.nav {
+  justify-content: space-between;
+}
+.ts-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: none;
+  background: var(--c);
+  cursor: pointer;
+  position: relative;
+  transition:
+    transform 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+.ts-dot:hover {
+  transform: scale(1.18);
+}
+.ts-dot.on {
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 4px var(--c);
+}
+
+/* ============ 搜索框下的分类筛选 ============ */
+.cat-chips {
+  max-width: 1080px;
+  margin: 14px auto 0;
+  padding: 0 32px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cat-chips button {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  transition: all 0.2s var(--ease);
+}
+.cat-chips button:hover {
+  border-color: var(--border);
+  color: var(--text);
+  background: var(--bg-soft);
+}
+.cat-chips button.on {
+  background: var(--bg-hover);
+  border-color: var(--border);
+  color: var(--text);
+  box-shadow: none;
+}
+@media (max-width: 720px) {
+  .cat-chips {
+    padding: 0 16px;
+    gap: 6px;
+  }
+  .cat-chips button {
+    font-size: 12px;
+    padding: 5px 11px;
+  }
+}
+
+/* ============ 主题色条(无间距分段 + 选中框) ============ */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ts-dot {
+  width: 26px;
+  height: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: var(--c);
+  cursor: pointer;
+  position: relative;
+  transition:
+    width 0.25s var(--ease),
+    filter 0.2s var(--ease);
+}
+.ts-dot:hover {
+  filter: brightness(1.1) saturate(1.05);
+  transform: none;
+}
+.ts-dot.on {
+  width: 38px;
+  box-shadow: inset 0 0 0 2.5px #fff;
+}
+
+/* 筛选切换:新内容轻微上浮淡入 */
+html[data-fx="soft"]::view-transition-old(root) {
+  animation: none;
+}
+html[data-fx="soft"]::view-transition-new(root) {
+  animation: vt-soft-in 0.32s var(--ease) both;
+}
+@keyframes vt-soft-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-left {
+    gap: 8px;
+  }
+  .ts-dot {
+    width: 22px;
+  }
+  .ts-dot.on {
+    width: 32px;
+  }
+}
+
+/* ============ 典型使用场景:仿真 UI 场景图(纵向全宽) ============ */
+.scene-list {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  margin-bottom: 40px;
+}
+
+/* ============ 延伸阅读:权威出处外链 ============ */
+.reference-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+.reference-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  padding: 10px 14px;
+  text-decoration: none;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease);
+}
+.reference-link:hover {
+  border-color: color-mix(in srgb, var(--brand) 35%, var(--border));
+  background: var(--brand-light);
+}
+.reference-title {
+  font-size: 13.5px;
+  color: var(--text);
+}
+.reference-source {
+  flex: none;
+  font-size: 12px;
+  color: var(--text-3);
+}
+.reference-link:hover .reference-source {
+  color: var(--brand);
+}
+.scene-cap {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.scene-cap::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+  flex: none;
+}
+.scene-shot {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  overflow: hidden;
+}
+.scene-shot.is-plain {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+/* 浏览器窗口相框 */
+.sc-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-soft);
+}
+.sc-bar > i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+}
+.sc-bar .sc-url {
+  flex: none;
+  width: 180px;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--bg);
+  border: 1px solid var(--border-light);
+  margin-left: 8px;
+}
+.sc-body {
+  min-height: 0;
+  padding: 20px 24px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+}
+.scene-shot.is-plain .sc-body {
+  align-items: stretch;
+  padding: 0;
+}
+.sc-body-inner {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 720px) {
+  .scene-list {
+    gap: 30px;
+  }
+  .sc-body {
+    min-height: 0;
+    padding: 14px 16px;
+  }
+  .scene-shot.is-plain .sc-body {
+    padding: 0;
+  }
+}
+
+/* ============ 导航弹层选择器(主题色 / 字体) ============ */
+.nav-left {
+  position: relative;
+}
+.nav-circle {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease),
+    background 0.2s var(--ease);
+}
+.nav-circle::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 58% 42% 54% 46% / 46% 55% 45% 54%;
+  background: var(--brand);
+  transform: rotate(-7deg);
+}
+.nav-circle:hover {
+  transform: translateY(-1px);
+  background: var(--bg-soft);
+}
+.nav-oil-link {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    transform 0.12s var(--ease);
+}
+.nav-oil-link > img {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  object-fit: contain;
+}
+.nav-oil-link:hover {
+  color: var(--text);
+  background: var(--bg-soft);
+}
+.nav-oil-link:active {
+  background: var(--bg-hover);
+  transform: translateY(1px);
+}
+.nav-oil-link:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.nav-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
+  border: 1px solid var(--border-light);
+  border-radius: 13px;
+  box-shadow: 0 12px 32px rgba(29, 33, 41, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: pop-in 0.18s var(--ease);
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+}
+.nav-popover .ts-dot {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease),
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+.nav-popover .ts-dot::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 58% 42% 54% 46% / 46% 55% 45% 54%;
+  background: var(--c);
+  transform: rotate(-8deg);
+  box-shadow: inset 0 -1px 0 rgba(20, 20, 24, 0.08);
+}
+.nav-popover .ts-dot:nth-child(2n)::before {
+  border-radius: 43% 57% 47% 53% / 55% 44% 56% 45%;
+  transform: rotate(9deg);
+}
+.nav-popover .ts-dot:nth-child(3n)::before {
+  border-radius: 52% 48% 61% 39% / 42% 58% 45% 55%;
+  transform: rotate(-3deg);
+}
+.nav-popover .ts-dot:hover {
+  transform: translateY(-1px);
+  filter: none;
+  background: color-mix(in srgb, var(--c) 10%, var(--bg));
+}
+.nav-popover .ts-dot.on {
+  width: 30px;
+  background: var(--bg-hover);
+  border-color: var(--border);
+  box-shadow: none;
+}
+@media (max-width: 480px) {
+  .nav-popover.right {
+    position: fixed;
+    top: 64px;
+    left: 16px;
+    right: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}
+
+/* 筛选切换:纯渐入,去掉位移抖动 */
+@keyframes vt-soft-in {
+  from {
+    opacity: 0;
+  }
+}
+html[data-fx="soft"]::view-transition-new(root) {
+  animation: vt-soft-in 0.28s ease-out both;
+}
+
+/* ============ 顶栏大类文字导航 ============ */
+.nav-right {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-primary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 18px;
+}
+
+.nav-primary-item {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-2);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+
+.nav-primary-item:hover {
+  color: var(--text);
+  background: var(--bg-soft);
+}
+
+.nav-primary-item.is-current {
+  color: var(--text);
+  background: var(--bg-hover);
+  font-weight: 650;
+}
+
+.nav-primary-item:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Skill 是常驻导航项，样式必须随首屏加载，不能放在 /vibehub-skill 的懒加载样式包中。 */
+.nav-skill-link {
+  position: relative;
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  min-height: 34px;
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--brand);
+  font-family:
+    "Manrope Variable",
+    "Avenir Next",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s var(--ease);
+}
+.nav-skill-link > i {
+  flex: none;
+  font-size: 17px;
+  line-height: 1;
+}
+.nav-skill-link::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--brand-light);
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 0.2s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-skill-link:hover {
+  color: var(--brand-hover);
+  background: transparent;
+}
+.nav-skill-link:hover::before,
+.nav-skill-link.is-current::before {
+  opacity: 1;
+  transform: scale(1);
+}
+.nav-skill-link.is-current {
+  color: var(--brand);
+  background: transparent;
+  font-weight: 700;
+}
+.nav-skill-link:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.nav-language {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.nav-lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 34px;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-2);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+.nav-lang > i {
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.18s var(--ease);
+}
+.nav-lang[aria-expanded="true"] > i {
+  transform: translateY(1px) rotate(225deg);
+}
+.nav-lang:hover {
+  color: var(--text);
+  background: var(--bg-soft);
+}
+.nav-lang:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.nav-language-popover {
+  min-width: 148px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  padding: 6px;
+}
+.nav-language-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-2);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 0.18s var(--ease),
+    background-color 0.18s var(--ease);
+}
+.nav-language-option:hover {
+  color: var(--text);
+  background: var(--bg-soft);
+}
+.nav-language-option.is-selected {
+  color: var(--brand);
+  background: var(--brand-light);
+}
+.nav-language-option > i {
+  width: 14px;
+  color: var(--brand);
+  font-size: 12px;
+  font-style: normal;
+  text-align: center;
+}
+.nav-language-option:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-skill-link::before {
+    transition: opacity 0.16s ease;
+  }
+}
+@media (max-width: 1320px) and (min-width: 1121px) {
+  .nav-primary {
+    margin-left: 10px;
+  }
+  .nav .nav-search {
+    width: min(320px, 26vw);
+  }
+}
+

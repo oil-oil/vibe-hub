@@ -1,0 +1,562 @@
+/* 浏览器存储：设备边界与服务器边界同时可见。 */
+.storage-scope-board {
+  width: min(850px, 100%);
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 190px minmax(180px, 0.72fr);
+  align-items: center;
+  gap: 24px;
+  margin: 0 auto;
+}
+.storage-device-frame {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--text) 5%, transparent);
+}
+.storage-device-frame.laptop {
+  border-radius: 10px 10px 5px 5px;
+}
+.storage-device-frame.phone {
+  width: min(210px, 100%);
+  justify-self: center;
+  border-width: 5px;
+  border-color: color-mix(in srgb, var(--text) 70%, var(--border));
+  border-radius: 22px;
+}
+.storage-device-frame.active {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent),
+    0 14px 32px color-mix(in srgb, var(--text) 5%, transparent);
+}
+.storage-device-frame > header {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+.storage-device-frame > header span {
+  color: var(--text-3);
+  font-size: 9px;
+}
+.storage-device-frame > header strong {
+  font-size: 14px;
+}
+.storage-device-frame > div {
+  min-height: 124px;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  padding: 18px;
+  text-align: center;
+}
+.storage-device-frame p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.storage-device-frame code {
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.storage-server {
+  min-height: 150px;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  position: relative;
+  text-align: center;
+}
+.storage-server::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -24px;
+  right: -24px;
+  border-top: 2px dashed var(--border);
+  z-index: -1;
+}
+.storage-server > span {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--brand);
+  background: var(--bg);
+  font-size: 22px;
+}
+.storage-server strong {
+  font-size: 14px;
+}
+.storage-server small {
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.storage-scope-board > .visual-outcome {
+  grid-column: 1 / -1;
+}
+
+/* SEO：真实页面与搜索系统状态并排，不把“可发现”画成保证排名。 */
+.seo-workbench {
+  width: min(820px, 100%);
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(280px, 1fr);
+  align-items: stretch;
+  gap: 28px;
+  margin: 0 auto;
+}
+.seo-article {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--text) 5%, transparent);
+}
+.seo-article header {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+.seo-article header span,
+.seo-article header code {
+  font-size: 13px;
+}
+.seo-article h3 {
+  margin: 24px 22px 8px;
+  font-size: 22px;
+}
+.seo-article p {
+  margin: 0 22px 20px;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.seo-article > a {
+  display: block;
+  margin: 0 22px 24px;
+  color: var(--brand);
+  font-size: 14px;
+}
+.seo-search-surface {
+  min-height: 238px;
+  display: grid;
+  place-content: center;
+  gap: 14px;
+  padding: 24px;
+  background: color-mix(in srgb, var(--bg-soft) 80%, transparent);
+}
+.seo-search-surface > strong {
+  font-size: 18px;
+}
+.seo-search-surface > code,
+.seo-search-surface > span {
+  color: var(--text-2);
+  font-size: 14px;
+}
+.seo-index-meter {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--border-light);
+}
+.seo-index-meter i {
+  display: block;
+  width: 58%;
+  height: 100%;
+  background: var(--brand);
+}
+.seo-result {
+  display: grid;
+  gap: 6px;
+}
+.seo-result small {
+  color: var(--text-2);
+  font-size: 13px;
+}
+.seo-result a {
+  color: #1a0dab;
+  font-size: 19px;
+  line-height: 1.35;
+}
+.seo-result code {
+  color: var(--text-2);
+  font-size: 13px;
+}
+.seo-result p {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Redirect：地址栏与 Network 记录同步前进。 */
+.redirect-browser {
+  width: min(820px, 100%);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 16px 38px color-mix(in srgb, var(--text) 6%, transparent);
+}
+.redirect-browser > header {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+.redirect-browser > header span {
+  color: var(--text-3);
+  font-size: 10px;
+}
+.redirect-browser > header code {
+  font-size: 14px;
+  font-weight: 680;
+}
+.redirect-browser > main {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  min-height: 226px;
+}
+.redirect-page {
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  padding: 24px;
+  border-right: 1px solid var(--border-light);
+  text-align: center;
+}
+.redirect-page small {
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 760;
+}
+.redirect-page h3 {
+  margin: 0;
+  font-size: 22px;
+}
+.redirect-network {
+  display: grid;
+  align-content: center;
+  gap: 9px;
+  padding: 22px;
+  background: var(--bg-soft);
+}
+.redirect-network > div {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 58px;
+  align-items: center;
+  min-height: 45px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 14px;
+}
+.redirect-network > div.active {
+  color: var(--text);
+  background: var(--bg);
+}
+.redirect-network > div.location-row {
+  color: var(--brand);
+  background: var(--brand-light);
+}
+.redirect-network > div.success strong {
+  color: var(--brand);
+}
+
+/* 幻觉：说法保持横向完整，三份证据逐行核对。 */
+.verification-workbench {
+  width: min(850px, 100%);
+  margin: 0 auto;
+}
+.claim-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px 18px;
+  padding: 15px 18px;
+  background: var(--bg-soft);
+  color: var(--text);
+}
+.claim-bar small {
+  grid-column: 1 / -1;
+  color: var(--text-2);
+  font-size: 13px;
+}
+.claim-bar p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 730;
+  line-height: 1.5;
+}
+.claim-bar span {
+  align-self: center;
+  color: var(--text-2);
+  font-size: 13px;
+}
+.claim-focus {
+  min-height: 190px;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  text-align: center;
+}
+.claim-focus > span {
+  color: var(--brand);
+  font-size: 26px;
+  font-weight: 800;
+}
+.claim-focus strong {
+  color: var(--text-2);
+  font-size: 16px;
+}
+.evidence-list {
+  display: grid;
+  margin-top: 18px;
+}
+.evidence-list > div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 30px;
+  align-items: center;
+  gap: 14px;
+  min-height: 62px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.evidence-list span {
+  font-size: 14px;
+  font-weight: 730;
+}
+.evidence-list code {
+  overflow-wrap: anywhere;
+  color: var(--text-2);
+  font-size: 14px;
+}
+.evidence-list b {
+  color: var(--red);
+  font-size: 20px;
+  text-align: center;
+}
+.verification-verdict {
+  min-height: 205px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  gap: 10px 18px;
+  padding: 26px;
+  background: var(--brand-light);
+}
+.verification-verdict span {
+  grid-column: 1 / -1;
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 780;
+}
+.verification-verdict del {
+  color: var(--red);
+  font-size: 16px;
+}
+.verification-verdict strong {
+  font-size: 20px;
+}
+.verification-verdict small {
+  grid-column: 2;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+/* Chat UI：消息区、输入区和请求状态在同一窗口内改变。 */
+.chat-ui-window {
+  width: min(650px, 100%);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--bg);
+  box-shadow: 0 16px 38px color-mix(in srgb, var(--text) 6%, transparent);
+}
+.chat-ui-window > header {
+  min-height: 49px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+.chat-ui-window > header > span {
+  color: var(--green);
+  font-size: 12px;
+}
+.chat-ui-window > header strong {
+  font-size: 15px;
+}
+.chat-ui-window > header small {
+  color: var(--text-2);
+  font-size: 13px;
+}
+.chat-ui-window > main {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background: var(--bg-soft);
+}
+.chat-ui-window main p {
+  max-width: 78%;
+  margin: 0;
+  padding: 10px 13px;
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.chat-user {
+  align-self: flex-end;
+  color: var(--on-brand);
+  background: var(--brand);
+}
+.chat-assistant {
+  align-self: flex-start;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.chat-assistant.error {
+  color: var(--red);
+  border-color: color-mix(in srgb, var(--red) 32%, var(--border));
+}
+.chat-ui-composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 14px 8px;
+  padding: 7px 7px 7px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-3);
+  font-size: 14px;
+}
+.chat-ui-composer button {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--on-brand);
+  background: var(--brand);
+  font-size: 14px;
+}
+.chat-ui-window > footer {
+  min-height: 34px;
+  padding: 0 16px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+/* 响应式：标尺变窄时，同一页面按断点重排。 */
+.responsive-canvas {
+  width: min(820px, 100%);
+  margin: 0 auto;
+}
+.viewport-ruler {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: var(--brand);
+  font-size: 14px;
+}
+.viewport-ruler i {
+  border-top: 2px solid currentColor;
+}
+.responsive-page {
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--text) 5%, transparent);
+  transition: width 0.2s ease;
+}
+.columns-2 .responsive-page {
+  width: 72%;
+}
+.columns-1 .responsive-page {
+  width: 390px;
+  max-width: 100%;
+}
+.responsive-page > header {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 14px;
+}
+.responsive-page nav {
+  color: var(--text-2);
+}
+.responsive-content {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+}
+.columns-2 .responsive-content {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.columns-1 .responsive-content {
+  grid-template-columns: 1fr;
+}
+.responsive-content article {
+  min-height: 145px;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-content: center;
+  gap: 9px 12px;
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.responsive-content article i {
+  grid-row: 1 / span 3;
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  background: var(--brand-light);
+}
+.responsive-content article strong {
+  font-size: 14px;
+}
+.responsive-content article span {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--border-light);
+}
+.responsive-content article button {
+  justify-self: start;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--brand);
+  background: var(--brand-light);
+  font-size: 13px;
+}
+

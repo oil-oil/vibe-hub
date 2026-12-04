@@ -1,0 +1,72 @@
+/* visual language module：视觉语言术语（serif-sans / gradient / corner-feel） */
+
+/* ---- Serif & Sans 衬线与非衬线 ---- */
+.serif-demo { display: flex; gap: 14px; }
+.serif-col {
+  flex: 1; min-width: 0;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 14px;
+}
+.serif-col b { display: block; font-size: 16px; color: var(--text); margin-bottom: 6px; }
+.serif-col p { font-size: 12px; line-height: 1.7; color: var(--text-2); margin: 0 0 8px; }
+.serif-serif-f { font-family: Georgia, "Songti SC", serif; }
+.serif-tag { font-size: 12px; color: var(--text-3); }
+.serif-anat { display: flex; align-items: center; gap: 16px; }
+.serif-anat-l { font-size: 46px; line-height: 1; color: var(--text); }
+.serif-anat-note {
+  font-size: 12px; color: var(--text-2);
+  border: 1px dashed var(--border); background: var(--bg-soft);
+  border-radius: 999px; padding: 4px 10px;
+}
+.serif-v { display: inline-block; }
+
+/* ---- Gradient 渐变 ---- */
+.grad-demo { display: flex; gap: 10px; }
+.grad-chip {
+  flex: 1; height: 60px; border-radius: 8px;
+  display: flex; align-items: flex-end; padding: 6px 8px;
+  font-size: 12px; color: #fff;
+}
+.grad-chip.grad-mono { color: var(--text-2); }
+.grad-linear { background: linear-gradient(120deg, #165dff, #722ed1); }
+.grad-radial { background: radial-gradient(circle at 35% 30%, #7fb2ff, #165dff); }
+.grad-duo { background: linear-gradient(120deg, #f76965, #722ed1); }
+.grad-mono { background: linear-gradient(160deg, #f2f7ff, #c2d6ff); }
+.grad-anat { display: flex; align-items: center; gap: 8px; }
+.grad-anat-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid var(--bg); box-shadow: 0 0 0 1px var(--text-3);
+  display: inline-block;
+}
+.grad-anat-arrow { font-size: 16px; color: var(--text-3); }
+.grad-anat-bar {
+  position: relative; width: 150px; height: 18px; border-radius: 999px;
+  background: linear-gradient(90deg, #165dff, #722ed1);
+  display: inline-block;
+}
+.grad-anat-stop {
+  position: absolute; left: 50%; top: -3px; bottom: -3px;
+  width: 2px; background: var(--text-2);
+}
+.grad-v { display: inline-block; width: 64px; height: 42px; border-radius: 8px; }
+
+/* ---- Corner Feel 圆角的气质 ---- */
+.corner-demo { display: flex; gap: 14px; align-items: flex-end; }
+.corner-item {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  font-size: 12px; color: var(--text-3);
+}
+.corner-btn {
+  width: 60px; height: 32px; background: var(--brand); color: var(--on-brand);
+  display: flex; align-items: center; justify-content: center; font-size: 12px;
+}
+.corner-anat { display: flex; align-items: center; gap: 14px; }
+.corner-anat-s {
+  width: 42px; height: 30px;
+  background: var(--brand-light); border: 1.5px solid var(--brand);
+  display: block;
+}
+.corner-v {
+  display: inline-block; width: 54px; height: 34px;
+  background: var(--brand-light); border: 1.5px solid var(--brand);
+}

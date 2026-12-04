@@ -1,0 +1,49 @@
+.practice-term-panel.is-revealed .practice-term-content {
+  animation: practice-detail-in 0.32s ease-out both;
+}
+
+html[data-practice-fx="next"]::view-transition-group(practice-question) {
+  animation-duration: 0.38s;
+  animation-timing-function: var(--ease);
+}
+
+html[data-practice-fx="next"]::view-transition-old(practice-question) {
+  animation: practice-question-out 0.18s ease-in both;
+}
+
+html[data-practice-fx="next"]::view-transition-new(practice-question) {
+  animation: practice-question-in 0.36s var(--ease) both;
+}
+
+@keyframes practice-feedback-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes practice-detail-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes practice-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes practice-question-out {
+  to {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+
+@keyframes practice-question-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+

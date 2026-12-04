@@ -1,0 +1,767 @@
+/* AI 工具详情图解：用真实的工具、配置和运行边界表达一条关系。 */
+.tool-flow-track {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) minmax(86px, 0.42fr) minmax(0, 1fr) minmax(86px, 0.42fr)
+    minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+}
+.tool-flow-node {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  min-height: 206px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+}
+.tool-flow-node.brand {
+  border-color: color-mix(in srgb, var(--brand) 34%, var(--border));
+  background: var(--brand-light);
+}
+.tool-flow-node.warning {
+  border-color: color-mix(in srgb, var(--orange) 38%, var(--border));
+  background: var(--orange-light);
+}
+.tool-flow-node strong {
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.tool-flow-node p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.tool-flow-object {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 8px;
+  min-height: 58px;
+  align-items: center;
+  padding: 9px 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg-soft) 76%, var(--bg));
+}
+.tool-flow-object-mark {
+  position: relative;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--text-3);
+  border-radius: 3px;
+}
+.tool-flow-object-mark::after {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 5px;
+  height: 5px;
+  border-top: 2px solid var(--text-3);
+  border-left: 2px solid var(--text-3);
+  background: var(--bg-soft);
+  content: "";
+}
+.tool-flow-object.request .tool-flow-object-mark,
+.tool-flow-object.terminal .tool-flow-object-mark {
+  border-radius: 50%;
+}
+.tool-flow-object.service .tool-flow-object-mark,
+.tool-flow-object.status .tool-flow-object-mark {
+  border-color: var(--brand);
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 16%, transparent);
+}
+.tool-flow-object.policy .tool-flow-object-mark,
+.tool-flow-object.boundary .tool-flow-object-mark {
+  border-color: var(--orange);
+  background: color-mix(in srgb, var(--orange) 22%, transparent);
+}
+.tool-flow-object-lines {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.tool-flow-object-lines span {
+  overflow-wrap: anywhere;
+}
+.tool-flow-object.code .tool-flow-object-lines,
+.tool-flow-object.file .tool-flow-object-lines,
+.tool-flow-object.terminal .tool-flow-object-lines {
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.tool-flow-object.tabs .tool-flow-object-lines {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+.tool-flow-object.tabs .tool-flow-object-lines span {
+  padding: 4px 5px;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  text-align: center;
+}
+.tool-flow-object.tabs .tool-flow-object-lines span:first-child {
+  border-color: color-mix(in srgb, var(--brand) 35%, var(--border));
+  color: var(--brand);
+  background: var(--brand-light);
+}
+.tool-flow-object.tree .tool-flow-object-lines span::before {
+  margin-right: 5px;
+  color: var(--brand);
+  content: ">";
+}
+.tool-flow-object.timeline .tool-flow-object-lines span::before {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 6px 1px 1px;
+  border: 1px solid var(--brand);
+  border-radius: 50%;
+  content: "";
+}
+.tool-flow-object.window .tool-flow-object-lines span {
+  padding: 3px 6px;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  background: var(--bg);
+}
+.tool-flow-object.policy .tool-flow-object-lines,
+.tool-flow-object.boundary .tool-flow-object-lines {
+  color: var(--text);
+}
+.tool-flow-relation {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 7px;
+  color: var(--brand);
+  text-align: center;
+}
+.tool-flow-relation span {
+  font-size: 24px;
+  line-height: 1;
+}
+.tool-flow-relation small {
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.tool-flow-conclusion {
+  max-width: 720px;
+  margin: 18px auto 0;
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* OpenAI 兼容 API：集中呈现常见能力及其请求格式。 */
+.openai-compatible-visual {
+  overflow: hidden;
+}
+.openai-compatible-capabilities {
+  margin-top: 0;
+}
+.openai-compatible-capability-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.openai-compatible-capability-tab {
+  min-width: 0;
+  min-height: 68px;
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  padding: 9px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-2);
+  background: var(--bg);
+  text-align: left;
+  cursor: pointer;
+}
+.openai-compatible-capability-tab:hover {
+  border-color: color-mix(in srgb, var(--brand) 35%, var(--border));
+}
+.openai-compatible-capability-tab:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--brand) 60%, transparent);
+  outline-offset: 2px;
+}
+.openai-compatible-capability-tab.is-active {
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--border));
+  color: var(--brand);
+  background: var(--brand-light);
+}
+.openai-compatible-capability-tab span {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.openai-compatible-capability-tab code {
+  min-width: 0;
+  color: var(--text-3);
+  font:
+    11px/1.35 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.openai-compatible-capability-panel {
+  display: grid;
+  gap: 5px;
+  margin-top: 10px;
+  padding: 11px 13px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg-soft) 70%, var(--bg));
+}
+.openai-compatible-capability-panel-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.openai-compatible-capability-panel-title strong {
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.openai-compatible-capability-panel-title code {
+  color: var(--brand);
+  font:
+    600 12px/1.4 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.openai-compatible-capability-panel p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.openai-compatible-capability-panel > span {
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.openai-compatible-conclusion {
+  max-width: 760px;
+  margin: 16px auto 0;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.65;
+  text-align: center;
+}
+
+/* API 代理：三个主体共享两段双向连接，直接对应一次模型调用。 */
+.proxy-network {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.92fr) minmax(126px, 0.72fr) minmax(0, 1.08fr) minmax(126px, 0.72fr)
+    minmax(0, 0.92fr);
+  align-items: stretch;
+  gap: 12px;
+}
+.proxy-network-node {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  min-height: 218px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.proxy-network-node-person {
+  grid-column: 1;
+  grid-row: 1;
+}
+.proxy-network-node-relay {
+  grid-column: 3;
+  grid-row: 1;
+  border-color: color-mix(in srgb, var(--orange) 38%, var(--border));
+  background: var(--orange-light);
+}
+.proxy-network-node-provider {
+  grid-column: 5;
+  grid-row: 1;
+  border-color: color-mix(in srgb, var(--brand) 34%, var(--border));
+  background: var(--brand-light);
+}
+.proxy-network-node strong {
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.proxy-network-node p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.proxy-network-channel {
+  min-width: 0;
+  display: grid;
+  grid-row: 1;
+  align-content: center;
+  gap: 10px;
+}
+.proxy-network-channel-person-relay {
+  grid-column: 2;
+}
+.proxy-network-channel-relay-provider {
+  grid-column: 4;
+}
+.proxy-network-transfer {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  padding: 9px 8px;
+  border: 1px solid color-mix(in srgb, var(--brand) 23%, var(--border));
+  border-radius: 9px;
+  color: var(--brand);
+  background: color-mix(in srgb, var(--bg) 90%, var(--brand-light));
+}
+.proxy-network-response {
+  border-color: color-mix(in srgb, var(--text-3) 28%, var(--border));
+  color: var(--text-2);
+  background: color-mix(in srgb, var(--bg-soft) 72%, var(--bg));
+}
+.proxy-network-transfer span {
+  font-size: 23px;
+  line-height: 1;
+}
+.proxy-network-transfer small {
+  min-width: 0;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.proxy-network-request {
+  border-color: color-mix(in srgb, var(--brand) 23%, var(--border));
+  color: var(--brand);
+  background: color-mix(in srgb, var(--bg) 90%, var(--brand-light));
+}
+.proxy-network-conclusion {
+  max-width: 760px;
+  margin: 18px auto 0;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .provider-call-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .provider-call-step {
+    gap: 10px;
+  }
+  .provider-call-connector {
+    grid-auto-flow: column;
+    justify-content: center;
+    gap: 7px;
+    min-height: 30px;
+  }
+  .provider-call-connector span {
+    transform: rotate(90deg);
+  }
+  .provider-call-conclusion {
+    margin-top: 16px;
+    text-align: left;
+  }
+  .base-url-reference-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .base-url-reference-note {
+    text-align: left;
+  }
+  .config-file-table {
+    min-width: 900px;
+  }
+  .config-file-table th,
+  .config-file-table td {
+    padding: 11px 12px;
+  }
+  .config-file-table tbody th {
+    font-size: 14px;
+  }
+  .permission-mode-composer {
+    min-height: 116px;
+    border-radius: 24px;
+  }
+  .permission-mode-composer-placeholder {
+    padding: 20px 24px 68px;
+    font-size: 15px;
+    line-height: 24px;
+  }
+  .permission-mode-toolbar {
+    gap: 8px;
+    padding: 0 20px 16px;
+  }
+  .permission-mode-toolbar-group-start {
+    gap: 4px;
+  }
+  .permission-mode-toolbar-group-end {
+    gap: 8px;
+  }
+  .permission-mode-model {
+    max-width: 112px;
+    font-size: 14px;
+  }
+  .permission-mode-selector-trigger {
+    max-width: min(190px, 46vw);
+    font-size: 14px;
+  }
+  .permission-mode-selector-menu {
+    left: -8px;
+    width: min(286px, calc(100vw - 32px));
+  }
+  .permission-mode-option {
+    font-size: 15px;
+  }
+  .permission-mode-details {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 24px;
+  }
+  .permission-mode-details h4 {
+    font-size: 18px;
+  }
+  .permission-mode-details dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .permission-mode-details dl > div {
+    padding: 14px;
+  }
+  .proxy-network {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .proxy-network-node {
+    min-height: 166px;
+    padding: 15px;
+  }
+  .proxy-network-node-person {
+    order: 1;
+  }
+  .proxy-network-channel-person-relay {
+    order: 2;
+  }
+  .proxy-network-node-relay {
+    order: 3;
+  }
+  .proxy-network-channel-relay-provider {
+    order: 4;
+  }
+  .proxy-network-node-provider {
+    order: 5;
+  }
+  .proxy-network-channel {
+    grid-row: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: stretch;
+    padding: 0 2px;
+  }
+  .proxy-network-transfer {
+    grid-template-columns: auto minmax(0, 1fr);
+    min-height: 42px;
+  }
+  .proxy-network-request span,
+  .proxy-network-response span {
+    transform: rotate(90deg);
+  }
+  .proxy-network-conclusion {
+    margin-top: 16px;
+    text-align: left;
+  }
+  .tool-flow-track {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .tool-flow-node {
+    min-height: 166px;
+    padding: 15px;
+  }
+  .tool-flow-relation {
+    grid-auto-flow: column;
+    justify-content: center;
+    gap: 7px;
+    min-height: 30px;
+  }
+  .tool-flow-relation span {
+    transform: rotate(90deg);
+  }
+  .tool-flow-relation small {
+    font-size: 14px;
+  }
+  .tool-flow-conclusion {
+    margin-top: 16px;
+    font-size: 16px;
+    text-align: left;
+  }
+  .openai-compatible-capability-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .openai-compatible-capability-panel-title {
+    display: grid;
+    gap: 3px;
+  }
+  .openai-compatible-capability-panel-title code {
+    justify-self: start;
+  }
+  .openai-compatible-conclusion {
+    margin-top: 14px;
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .openai-compatible-capability-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 近期六词的列表证据：资料、样例、回复、请求和信息来源各有自己的结构。 */
+.ai-card-visual:is(
+  .ai-card-rag,
+  .ai-card-fine-tuning,
+  .ai-card-temperature,
+  .ai-card-reasoning,
+  .ai-card-injection,
+  .ai-card-memory
+) {
+  min-width: 0;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  container: recent-ai-card / inline-size;
+}
+.ai-card-visual:is(
+    .ai-card-rag,
+    .ai-card-fine-tuning,
+    .ai-card-temperature,
+    .ai-card-reasoning,
+    .ai-card-injection,
+    .ai-card-memory
+  )
+  :is(div, span, b, strong, code, i) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ai-card-visual:is(
+    .ai-card-rag,
+    .ai-card-fine-tuning,
+    .ai-card-temperature,
+    .ai-card-reasoning,
+    .ai-card-injection,
+    .ai-card-memory
+  )
+  small {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.ai-card-visual:is(
+    .ai-card-rag,
+    .ai-card-fine-tuning,
+    .ai-card-temperature,
+    .ai-card-reasoning,
+    .ai-card-injection,
+    .ai-card-memory
+  )
+  i {
+  font-style: normal;
+}
+.ai-card-visual:is(
+    .ai-card-rag,
+    .ai-card-fine-tuning,
+    .ai-card-temperature,
+    .ai-card-reasoning,
+    .ai-card-injection,
+    .ai-card-memory
+  )
+  .aic-foot {
+  padding: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.aic-rag-question,
+.aic-temp-question,
+.aic-rm-report,
+.aic-injection-request {
+  display: grid;
+  gap: 4px;
+}
+.aic-rag-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+.aic-rag-source,
+.aic-rag-answer {
+  align-self: stretch;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--bg-soft);
+}
+.aic-rag-answer b {
+  color: var(--brand);
+}
+.aic-rag-flow > i {
+  font-size: 20px;
+  color: var(--text-3);
+}
+.aic-ft-samples {
+  display: grid;
+  gap: 12px;
+}
+.aic-ft-pair,
+.aic-ft-new {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  background: var(--bg-soft);
+  border-radius: 8px;
+}
+.aic-ft-new {
+  background: var(--brand-light);
+}
+.aic-ft-samples strong {
+  font-weight: 500;
+}
+.aic-temp-answers {
+  display: grid;
+  gap: 8px;
+}
+.aic-temp-answers > span {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+}
+.aic-temp-answers .high {
+  background: var(--brand-light);
+}
+.aic-rm-compare {
+  display: grid;
+  gap: 12px;
+}
+.aic-rm-compare .row {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+.aic-rm-compare .evidence {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.aic-injection-content {
+  display: grid;
+  gap: 8px;
+  padding-block: 10px;
+}
+.aic-injection-content .untrusted {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+  color: var(--red);
+}
+.aic-injection-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.aic-injection-action > b {
+  color: var(--brand);
+}
+.aic-mem-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.aic-mem-slots .slot {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+}
+.aic-mem-check {
+  display: grid;
+  gap: 6px;
+  text-align: center;
+  color: var(--brand);
+}
+@container recent-ai-card (max-width: 340px) {
+  .aic-rag-flow,
+  .aic-mem-slots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aic-rag-flow > i {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+  .aic-rm-compare .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.aic-ft-policy {
+  display: block;
+  padding: 8px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.catalog-layout
+  .card-demo:not(.scaled-preview)
+  > .card-demo-mount:has(
+    > :is(
+      .ai-card-rag,
+      .ai-card-fine-tuning,
+      .ai-card-temperature,
+      .ai-card-reasoning,
+      .ai-card-injection,
+      .ai-card-memory
+    )
+  ) {
+  zoom: 1;
+}

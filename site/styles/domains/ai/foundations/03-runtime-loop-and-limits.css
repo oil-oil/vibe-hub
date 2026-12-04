@@ -1,0 +1,481 @@
+/* 结构化输出：自然语言内容被约束成固定字段，再进入业务检查。 */
+.aic-structured-mail::before {
+  content: "✉";
+  color: var(--brand);
+  font-size: 15px;
+}
+.aic-structured-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--brand) 24%, var(--border));
+  border-radius: 8px;
+  background: var(--bg);
+}
+.aic-structured-fields span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  border-right: 1px solid var(--border-light);
+}
+.aic-structured-fields span:last-child {
+  border-right: 0;
+}
+.aic-structured-fields small {
+  color: var(--brand);
+  font-family: ui-monospace, monospace;
+}
+.aic-structured-fields b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 流式响应：离散事件持续追加成同一个仍未完成的聊天气泡。 */
+.aic-stream-events {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.aic-stream-events small {
+  margin-right: auto;
+  color: var(--brand);
+}
+.aic-stream-events span {
+  padding: 4px 6px;
+  border: 1px solid var(--border-light);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 9px;
+}
+.aic-stream-events > i {
+  color: var(--brand);
+  font-style: normal;
+  letter-spacing: 2px;
+}
+.aic-stream-bubble {
+  width: min(290px, 86%);
+  align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 11px;
+  border-radius: 12px 12px 3px 12px;
+  background: var(--brand-light);
+}
+.aic-stream-bubble small {
+  color: var(--brand);
+}
+.aic-stream-bubble .cursor {
+  display: inline-block;
+  width: 2px;
+  height: 12px;
+  margin-left: 3px;
+  vertical-align: -2px;
+  background: var(--brand);
+}
+
+/* 工具调用：模型的结构化请求先过应用校验，真实执行结果再返回。 */
+.aic-tool-request {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.aic-tool-request code {
+  width: 100%;
+  overflow: hidden;
+  color: var(--text-2);
+  font-family: ui-monospace, monospace;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.aic-tool-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 7px;
+}
+.aic-tool-flow > span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px 9px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg);
+}
+.aic-tool-flow > i {
+  align-self: center;
+  color: var(--text-3);
+  font-style: normal;
+}
+
+/* ReAct：判断、行动、观察组成会被真实结果改写的闭环。 */
+.aic-react-loop {
+  position: relative;
+  min-height: 96px;
+}
+.aic-react-loop > span {
+  position: absolute;
+  width: 42%;
+  min-height: 43px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.aic-react-loop .think {
+  top: 0;
+  left: 0;
+}
+.aic-react-loop .act {
+  top: 0;
+  right: 0;
+}
+.aic-react-loop .observe {
+  right: 29%;
+  bottom: 0;
+}
+.aic-react-loop > i {
+  position: absolute;
+  color: var(--text-3);
+  font-style: normal;
+}
+.aic-react-loop > i.one {
+  top: 15px;
+  left: 48%;
+}
+.aic-react-loop > i.two {
+  top: 45px;
+  right: 19%;
+}
+.aic-react-loop > i.three {
+  bottom: 8px;
+  left: 23%;
+}
+
+/* Agent 循环：运行时记录轮次，并依据检查、上限和人工确认控制状态。 */
+.aic-loop-head {
+  justify-content: space-between;
+}
+.aic-loop-head > span {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 6px;
+}
+.aic-loop-head > span small {
+  color: var(--brand);
+}
+.aic-loop-head > strong {
+  flex: none;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: var(--brand-light);
+  color: var(--brand);
+  font-size: 9px;
+}
+.aic-loop-run {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.aic-loop-run span {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 5px;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  background: var(--bg);
+  text-align: center;
+}
+.aic-loop-run span.check {
+  border-color: color-mix(in srgb, var(--red) 25%, var(--border));
+  color: var(--red);
+}
+.aic-loop-run i {
+  color: var(--text-3);
+  font-style: normal;
+}
+.aic-loop-conditions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.aic-loop-conditions span {
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+  color: var(--text-2);
+  font-size: 9px;
+  text-align: center;
+}
+
+/* TTFT / TPS：第一段等待和之后的生成密度位于同一条时间线上。 */
+.aic-speed-axis {
+  min-height: 70px;
+  display: grid;
+  grid-template-columns: auto minmax(72px, 0.8fr) minmax(130px, 1.3fr) auto;
+  align-items: center;
+}
+.aic-speed-axis > span {
+  position: relative;
+  z-index: 1;
+}
+.aic-speed-axis .send,
+.aic-speed-axis .done {
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: var(--inverse-bg);
+  color: var(--inverse-text);
+  font-size: 9px;
+}
+.aic-speed-axis .wait {
+  height: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--border);
+}
+.aic-speed-axis .wait b,
+.aic-speed-axis .wait small,
+.aic-speed-axis .ticks small {
+  position: absolute;
+  white-space: nowrap;
+}
+.aic-speed-axis .wait b {
+  top: -24px;
+  color: var(--brand);
+}
+.aic-speed-axis .wait small {
+  top: 7px;
+}
+.aic-speed-axis .ticks {
+  height: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: color-mix(in srgb, var(--brand) 30%, var(--border));
+}
+.aic-speed-axis .ticks i {
+  width: 7px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--brand);
+}
+.aic-speed-axis .ticks small {
+  top: 19px;
+  color: var(--brand);
+}
+.aic-speed-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.aic-speed-legend span {
+  padding: 5px;
+  border-radius: 5px;
+  background: var(--bg-soft);
+  color: var(--text-3);
+  font-size: 9px;
+  text-align: center;
+}
+
+/* Token：原句被模型切成不等长片段，输入与输出分别计数。 */
+.aic-token-text {
+  align-self: center;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 640;
+}
+.aic-token-pieces {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.aic-token-pieces span {
+  padding: 7px 9px;
+  border: 1px solid color-mix(in srgb, var(--brand) 24%, var(--border));
+  border-radius: 6px;
+  background: var(--brand-light);
+  color: var(--brand);
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+}
+.aic-token-pieces span:nth-child(even) {
+  transform: translateY(4px);
+}
+.aic-token-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.aic-token-count > span {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+}
+.aic-token-count > i {
+  color: var(--text-3);
+  font-style: normal;
+}
+
+/* Token 成本：逐轮累计输入输出，再按不同单价计算。 */
+.aic-cost-turns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.aic-cost-turns span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg);
+}
+.aic-cost-turns span:nth-child(2) {
+  border-color: color-mix(in srgb, var(--brand) 22%, var(--border));
+}
+.aic-cost-turns span:nth-child(3) {
+  border-color: color-mix(in srgb, var(--brand) 34%, var(--border));
+}
+.aic-cost-turns span em {
+  color: var(--text-3);
+  font-size: 9px;
+  font-style: normal;
+}
+.aic-cost-total {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 7px;
+  background: var(--brand-light);
+  color: var(--text-2);
+  font-size: 9px;
+}
+.aic-cost-total i {
+  color: var(--text-3);
+  font-style: normal;
+}
+.aic-cost-total b {
+  color: var(--brand);
+}
+
+/* 速率限制：队列进入并发闸门，一部分执行，超限请求收到 429。 */
+.aic-rate-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 74px;
+  align-items: center;
+  gap: 8px;
+}
+.aic-rate-queue {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg);
+}
+.aic-rate-queue small {
+  margin-right: auto;
+  color: var(--brand);
+}
+.aic-rate-queue span {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  background: var(--bg-soft);
+  color: var(--text-2);
+  font-size: 9px;
+}
+.aic-rate-main > i {
+  color: var(--text-3);
+  font-style: normal;
+}
+.aic-rate-gate {
+  display: flex;
+  height: 50px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 1px solid color-mix(in srgb, var(--brand) 28%, var(--border));
+  border-radius: 8px;
+  background: var(--brand-light);
+}
+.aic-rate-gate b {
+  color: var(--brand);
+  font-size: 16px;
+}
+.aic-rate-branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.aic-rate-branches span {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+  font-size: 9px;
+  text-align: center;
+}
+
+@media (max-width: 420px) {
+  .ai-card-visual {
+    gap: 6px;
+  }
+  .ai-card-openai-compatible-api {
+    padding: 10px 11px;
+  }
+  .ai-card-openai-compatible-row {
+    grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr);
+    gap: 6px;
+    font-size: 10px;
+  }
+  .ai-card-openai-compatible-row > b {
+    font-size: 13px;
+  }
+  .ai-card-openai-compatible-row > code {
+    font-size: 10px;
+  }
+  .aic-agent-work {
+    grid-template-columns: minmax(94px, 0.8fr) minmax(0, 1.2fr);
+  }
+  .aic-harness-frame {
+    grid-template-columns: minmax(0, 1fr) minmax(88px, 1.1fr) minmax(0, 1fr);
+  }
+  .aic-skill-layout {
+    grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr);
+  }
+  .aic-modal-sides {
+    grid-template-columns: minmax(0, 0.8fr) minmax(86px, 1fr) minmax(0, 0.8fr);
+  }
+  .aic-vibe-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(90px, 1.05fr) minmax(0, 1fr);
+  }
+  .aic-rate-queue span:nth-last-child(-n + 2) {
+    display: none;
+  }
+}
+

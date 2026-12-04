@@ -1,0 +1,479 @@
+/* AI 基础：界面、模型与真实工具不是同一层。 */
+.aic-app-query,
+.aic-hall-claim,
+.aic-structured-mail,
+.aic-system-rule,
+.aic-tool-request,
+.aic-loop-head {
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg);
+}
+.aic-app-query small,
+.aic-structured-mail small,
+.aic-tool-request small {
+  flex: none;
+  color: var(--brand);
+}
+.aic-basics-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 5px;
+}
+.aic-basics-map > span {
+  min-height: 48px;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg);
+  text-align: center;
+}
+.aic-basics-map > span.model {
+  border-color: color-mix(in srgb, var(--brand) 30%, var(--border));
+  background: var(--brand-light);
+}
+.aic-basics-map > span.model small,
+.aic-basics-map > span.tool small {
+  color: var(--brand);
+}
+.aic-basics-map > i {
+  color: var(--text-3);
+  font-style: normal;
+}
+
+/* AI 幻觉：有疑问的生成内容必须与一手来源对照后再改正。 */
+.aic-hall-claim {
+  position: relative;
+  padding-right: 34px;
+}
+.aic-hall-claim small {
+  flex: none;
+  color: var(--red);
+}
+.aic-hall-claim > i {
+  position: absolute;
+  right: 8px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--red) 10%, var(--bg));
+  color: var(--red);
+  font-style: normal;
+  font-weight: 750;
+}
+.aic-hall-verify {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 6px;
+}
+.aic-hall-verify > span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 8px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg);
+}
+.aic-hall-verify > em {
+  align-self: center;
+  color: var(--text-3);
+  font-size: 9px;
+  font-style: normal;
+}
+
+/* 多模态：多种输入汇入模型，并与可用输出分开展示。 */
+.aic-modal-sides {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(95px, 1.1fr) minmax(0, 0.8fr);
+  align-items: stretch;
+  gap: 7px;
+}
+.aic-modal-sides section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 7px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.aic-modal-sides section small {
+  grid-column: 1 / -1;
+  color: var(--brand);
+}
+.aic-modal-sides section span {
+  padding: 4px;
+  border-radius: 5px;
+  background: var(--bg-soft);
+  color: var(--text-2);
+  font-size: 9px;
+  text-align: center;
+}
+.aic-modal-sides > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--brand-light);
+  color: var(--brand);
+  text-align: center;
+}
+.aic-modal-sides > div i {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-style: normal;
+}
+.aic-modal-sides > div small {
+  color: var(--text-2);
+  font-size: 8px;
+}
+
+/* Vibe Coding：自然语言、运行原型与肉眼反馈形成快速试做闭环。 */
+.aic-vibe-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(100px, 1.15fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 6px;
+}
+.aic-vibe-stage > span {
+  display: flex;
+  min-width: 0;
+  min-height: 58px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.aic-vibe-stage > span small {
+  color: var(--brand);
+}
+.aic-vibe-stage > span.screen {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 8px 1fr;
+  align-content: center;
+  gap: 4px;
+  border-color: color-mix(in srgb, var(--brand) 24%, var(--border));
+  background: var(--brand-light);
+}
+.aic-vibe-stage .screen i {
+  width: 4px;
+  height: 4px;
+  align-self: center;
+  border-radius: 50%;
+  background: var(--brand);
+  opacity: 0.6;
+}
+.aic-vibe-stage .screen b {
+  grid-column: 1 / -1;
+  align-self: center;
+  text-align: center;
+}
+.aic-vibe-loop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--brand);
+}
+.aic-vibe-loop b {
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: var(--brand-light);
+  font-size: 9px;
+}
+.aic-vibe-loop i {
+  color: var(--text-3);
+  font-style: normal;
+}
+
+/* 上下文工程：从候选资料中筛出本轮高信号内容，细节保留可取回线索。 */
+.aic-context-pool {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+.aic-context-pool span {
+  padding: 5px 7px;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 9px;
+}
+.aic-context-pool span.keep {
+  border-color: color-mix(in srgb, var(--brand) 22%, var(--border));
+  color: var(--brand);
+}
+.aic-context-pool span.drop {
+  color: var(--text-3);
+  text-decoration: line-through;
+  opacity: 0.72;
+}
+.aic-context-select {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+.aic-context-select > b {
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 9px;
+}
+.aic-context-select > i {
+  color: var(--text-3);
+  font-style: normal;
+}
+.aic-context-select > span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 9px;
+  border: 1px solid color-mix(in srgb, var(--brand) 24%, var(--border));
+  border-radius: 7px;
+  background: var(--brand-light);
+}
+.aic-context-select > span small {
+  color: var(--brand);
+}
+
+/* 上下文窗口：规则、历史、文件与回答共享同一个容量边界。 */
+.aic-window-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.aic-window-label small {
+  color: var(--brand);
+}
+.aic-window-bar {
+  height: 55px;
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+}
+.aic-window-bar span {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 5px;
+  border-right: 1px solid var(--bg);
+  color: var(--text-2);
+  font-size: 9px;
+  text-align: center;
+}
+.aic-window-bar .rules {
+  flex: 18;
+  background: color-mix(in srgb, var(--brand) 9%, var(--bg));
+}
+.aic-window-bar .history {
+  flex: 28;
+  background: color-mix(in srgb, var(--brand) 15%, var(--bg));
+}
+.aic-window-bar .files {
+  flex: 25;
+  background: color-mix(in srgb, var(--brand) 22%, var(--bg));
+}
+.aic-window-bar .answer {
+  flex: 29;
+  border-right: 0;
+  border-left: 1px dashed var(--brand);
+  background: var(--brand-light);
+  color: var(--brand);
+  font-weight: 680;
+}
+.aic-window-out {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.aic-window-out span {
+  padding: 4px 6px;
+  border: 1px dashed var(--border);
+  border-radius: 5px;
+  color: var(--text-3);
+  font-size: 9px;
+  text-decoration: line-through;
+}
+.aic-window-out small {
+  margin-left: auto;
+  color: var(--red);
+}
+
+/* 对话历史：同一条追问在有、无相关历史时产生不同的可理解性。 */
+.aic-history-question {
+  align-self: center;
+  padding: 6px 10px;
+  border-radius: 12px 12px 3px 12px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 650;
+}
+.aic-history-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.aic-history-compare section {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg);
+}
+.aic-history-compare section > span {
+  padding: 3px 5px;
+  border-radius: 4px;
+  color: var(--text-3);
+  font-size: 9px;
+}
+.aic-history-compare section > span.active {
+  background: var(--brand-light);
+  color: var(--brand);
+}
+.aic-history-compare section > b {
+  margin-top: auto;
+  color: var(--green);
+  font-size: 9px;
+}
+.aic-history-compare section.with small {
+  color: var(--green);
+}
+.aic-history-compare section.without small,
+.aic-history-compare section.without > b {
+  color: var(--red);
+}
+.aic-history-compare section > strong {
+  display: grid;
+  min-height: 37px;
+  place-items: center;
+  color: var(--text-3);
+  text-align: center;
+}
+
+/* 系统提示词：模型层的行为规则与产品层的真实权限分开。 */
+.aic-system-rule {
+  border-color: color-mix(in srgb, var(--brand) 30%, var(--border));
+  background: var(--brand-light);
+}
+.aic-system-rule small {
+  flex: none;
+  color: var(--brand);
+}
+.aic-system-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) auto minmax(0, 1fr) auto minmax(0, 1.1fr);
+  align-items: stretch;
+  gap: 5px;
+}
+.aic-system-stack > span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg);
+  text-align: center;
+}
+.aic-system-stack > span.model {
+  color: var(--brand);
+}
+.aic-system-stack > span.gate {
+  border-color: color-mix(in srgb, var(--red) 28%, var(--border));
+  color: var(--red);
+}
+.aic-system-stack > i {
+  align-self: center;
+  color: var(--text-3);
+  font-style: normal;
+}
+
+/* 无状态请求：每一轮都是独立、完整的请求包裹。 */
+.aic-request-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 56px;
+  align-items: center;
+  gap: 7px;
+}
+.aic-request-row section {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 3px 7px;
+  padding: 7px 9px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg);
+}
+.aic-request-row section small {
+  color: var(--brand);
+}
+.aic-request-row section span {
+  overflow: hidden;
+  color: var(--text-3);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.aic-request-row section b {
+  grid-column: 1 / -1;
+}
+.aic-request-row > i {
+  color: var(--text-3);
+  font-style: normal;
+}
+.aic-request-row > .model {
+  display: grid;
+  height: 44px;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--brand-light);
+  color: var(--brand);
+  font-weight: 680;
+}
+.aic-request-row.second section {
+  border-color: color-mix(in srgb, var(--brand) 25%, var(--border));
+}
+

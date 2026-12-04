@@ -1,0 +1,683 @@
+/* 提示词：你写的与预设的两层。 */
+.aic-prompt-layer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg);
+}
+.aic-prompt-layer small {
+  flex: none;
+  color: var(--text-3);
+}
+.aic-prompt-layer.is-user {
+  border-color: color-mix(in srgb, var(--brand) 30%, var(--border));
+  background: var(--brand-light);
+}
+.aic-prompt-layer.is-user small {
+  color: var(--brand);
+}
+.aic-prompt-layer b {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Base URL：把服务方和可参考文档放在同一张表面上。 */
+.base-url-reference-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.base-url-reference-row {
+  min-width: 0;
+}
+.base-url-reference-card {
+  min-width: 0;
+  height: 100%;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 14px 15px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  color: inherit;
+  background: var(--bg);
+  text-decoration: none;
+}
+.base-url-reference-provider {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.base-url-reference-provider strong {
+  min-width: 0;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.base-url-reference-provider span {
+  flex: 0 0 auto;
+  color: var(--text-3);
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: right;
+}
+.base-url-reference-doc {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--brand);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.base-url-reference-doc span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.base-url-reference-doc i {
+  flex: 0 0 auto;
+  font-size: 16px;
+  line-height: 1;
+}
+.base-url-reference-card:hover {
+  border-color: var(--brand);
+  background: var(--brand-light);
+}
+.base-url-reference-card:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--brand) 60%, transparent);
+  outline-offset: 2px;
+}
+.detail-entry-base-url .plain-explanation-section {
+  max-width: 100%;
+}
+.detail-entry-base-url .boundary-note p {
+  max-width: none;
+}
+.base-url-reference-note {
+  max-width: 820px;
+  margin: 17px auto 0;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.65;
+  text-align: center;
+}
+
+/* 配置文件：用四列对照支持情况、配置位置和官方文档。 */
+.config-file-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+}
+.config-file-table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+}
+.config-file-table th,
+.config-file-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: top;
+}
+.config-file-table thead th {
+  color: var(--text-2);
+  background: var(--bg-soft);
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.config-file-table thead th:nth-child(1) {
+  width: 18%;
+}
+.config-file-table thead th:nth-child(2) {
+  width: 19%;
+}
+.config-file-table thead th:nth-child(3) {
+  width: 45%;
+}
+.config-file-table thead th:nth-child(4) {
+  width: 18%;
+}
+.config-file-table tbody tr:last-child th,
+.config-file-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.config-file-table tbody tr:hover th,
+.config-file-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--brand-light) 26%, var(--bg));
+}
+.config-file-table tbody th {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.config-file-table tbody td {
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.config-file-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 25px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.config-file-status.is-supported {
+  color: color-mix(in srgb, var(--green) 82%, var(--text));
+  background: color-mix(in srgb, var(--green-light) 72%, var(--bg));
+}
+.config-file-status.is-unsupported {
+  color: color-mix(in srgb, var(--red) 82%, var(--text));
+  background: color-mix(in srgb, var(--red-light) 72%, var(--bg));
+}
+.config-file-location {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 5px;
+  min-width: 0;
+}
+.config-file-path {
+  max-width: 100%;
+  color: var(--text);
+  font:
+    0.9em/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.config-file-product {
+  overflow-wrap: anywhere;
+}
+.config-file-doc-cell {
+  vertical-align: middle;
+}
+.config-file-doc {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.config-file-doc-logo {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  object-fit: contain;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg-soft);
+}
+.config-file-doc-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.config-file-doc-label > span {
+  overflow-wrap: anywhere;
+}
+.config-file-doc:hover {
+  text-decoration: underline;
+}
+.config-file-doc:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--brand) 60%, transparent);
+  outline-offset: 2px;
+}
+.config-file-doc i {
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* Provider：把本地配置、实际请求和返回结果放在同一条可核对的链路上。 */
+.provider-call-flow {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) minmax(68px, 0.24fr) minmax(0, 1.08fr) minmax(68px, 0.24fr)
+    minmax(0, 1fr);
+  align-items: stretch;
+  gap: 12px;
+}
+.provider-call-step {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 11px;
+}
+.provider-call-step-heading {
+  display: grid;
+  gap: 3px;
+  min-height: 42px;
+}
+.provider-call-step-heading span {
+  color: var(--text-3);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.provider-call-step-heading strong {
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.provider-call-step > p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.provider-call-config .real-editor,
+.provider-call-result .real-terminal {
+  height: 100%;
+}
+.provider-call-config .real-editor {
+  border-color: color-mix(in srgb, var(--brand) 30%, var(--border));
+}
+.provider-call-config .real-code > div.active {
+  background: color-mix(in srgb, var(--brand) 13%, transparent);
+}
+.provider-call-request-record {
+  min-height: 206px;
+  display: grid;
+  align-content: center;
+  gap: 11px;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--border));
+  border-radius: 11px;
+  background: var(--bg);
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--text) 5%, transparent);
+}
+.provider-call-request-line {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  min-width: 0;
+}
+.provider-call-request-line b {
+  flex: 0 0 auto;
+  color: var(--brand);
+  font:
+    700 12px/1.4 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.provider-call-request-record code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font:
+    500 12px/1.6 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.provider-call-request-record > code {
+  padding: 8px 9px;
+  background: var(--bg-soft);
+}
+.provider-call-request-record p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.provider-call-result .real-terminal {
+  min-height: 206px;
+}
+.provider-call-result .real-terminal pre {
+  display: grid;
+  align-content: center;
+  min-height: 170px;
+}
+.provider-call-connector {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 7px;
+  color: var(--brand);
+  text-align: center;
+}
+.provider-call-connector span {
+  font-size: 25px;
+  line-height: 1;
+}
+.provider-call-connector small {
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.provider-call-conclusion {
+  max-width: 760px;
+  margin: 19px auto 0;
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* 权限模式：复刻 Codex 官方的权限选择器与动态说明。 */
+.permission-mode-visual {
+  overflow: hidden;
+}
+.permission-mode-codex-shell {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  overflow: visible;
+}
+.permission-mode-codex-shell.is-menu-open {
+  padding-top: 112px;
+}
+.permission-mode-composer {
+  position: relative;
+  min-height: 131px;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--text) 8%, transparent);
+  backdrop-filter: blur(12px);
+}
+.permission-mode-composer-placeholder {
+  display: block;
+  box-sizing: border-box;
+  padding: 24px 32px 78px;
+  color: color-mix(in srgb, var(--text) 18%, transparent);
+  font-size: 16px;
+  line-height: 28px;
+}
+.permission-mode-toolbar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 0 28px 20px;
+  box-sizing: border-box;
+}
+.permission-mode-toolbar-group {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.permission-mode-toolbar-group-start {
+  gap: 8px;
+}
+.permission-mode-toolbar-group-end {
+  gap: 12px;
+  margin-left: auto;
+}
+.permission-mode-tool-button {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--text) 56%, transparent);
+  background: transparent;
+  font-size: 20px;
+  line-height: 1;
+}
+.permission-mode-model {
+  min-width: 0;
+  color: color-mix(in srgb, var(--text) 56%, transparent);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.permission-mode-selector {
+  position: relative;
+  min-width: 0;
+}
+.permission-mode-selector-trigger {
+  max-width: 100%;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--text) 45%, transparent);
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: left;
+  cursor: pointer;
+}
+.permission-mode-selector-trigger:hover {
+  color: color-mix(in srgb, var(--text) 68%, transparent);
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+.permission-mode-selector-trigger:active {
+  transform: translateY(1px);
+}
+.permission-mode-selector-trigger:focus-visible,
+.permission-mode-option:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--text) 18%, transparent);
+  outline-offset: 2px;
+}
+.permission-mode-selector-trigger > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.permission-mode-selector-icon,
+.permission-mode-selector-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  font-size: 16px;
+  line-height: 1;
+}
+.permission-mode-selector-icon {
+  width: 16px;
+}
+.permission-mode-selector-chevron {
+  font-size: 14px;
+}
+.permission-mode-selector-menu {
+  display: grid;
+  gap: 2px;
+  position: absolute;
+  right: auto;
+  bottom: calc(100% + 12px);
+  left: -10px;
+  z-index: 10;
+  width: min(318px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg) 95%, transparent);
+  box-shadow: 0 16px 42px color-mix(in srgb, var(--text) 14%, transparent);
+  backdrop-filter: blur(16px);
+}
+.permission-mode-option {
+  width: 100%;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--text);
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: left;
+  cursor: pointer;
+}
+.permission-mode-option:hover {
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+.permission-mode-option:active {
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+.permission-mode-option.is-selected {
+  color: var(--text);
+  background: transparent;
+}
+.permission-mode-option > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.permission-mode-option-icon {
+  width: 16px;
+  flex: 0 0 16px;
+  color: color-mix(in srgb, var(--text) 62%, transparent);
+  font-size: 16px;
+  line-height: 1;
+}
+.permission-mode-option-check {
+  width: 16px;
+  flex: 0 0 16px;
+  margin-left: auto;
+  color: color-mix(in srgb, var(--text) 72%, transparent);
+  font-size: 16px;
+  line-height: 1;
+  text-align: center;
+}
+.permission-mode-details {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 20px 24px;
+  border: 1px solid color-mix(in srgb, var(--text) 6%, transparent);
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--text) 5%, transparent);
+  backdrop-filter: blur(12px);
+}
+.permission-mode-details-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.permission-mode-details-heading > i {
+  width: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: color-mix(in srgb, var(--text) 72%, transparent);
+  font-size: 22px;
+  line-height: 1;
+}
+.permission-mode-details h4 {
+  min-width: 0;
+  margin: 0;
+  color: color-mix(in srgb, var(--text) 84%, transparent);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 35px;
+  overflow-wrap: anywhere;
+}
+.permission-mode-details p {
+  max-width: none;
+  margin: 0;
+  color: color-mix(in srgb, var(--text) 72%, transparent);
+  font-size: 16px;
+  line-height: 28px;
+  overflow-wrap: anywhere;
+}
+.permission-mode-details dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.permission-mode-details dl > div {
+  min-width: 0;
+  padding: 16px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+.permission-mode-details dt {
+  color: color-mix(in srgb, var(--text) 50%, transparent);
+  font-size: 13px;
+  line-height: 18px;
+  text-transform: uppercase;
+}
+.permission-mode-details dd {
+  min-width: 0;
+  margin: 12px 0 0;
+}
+.permission-mode-details code {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  color: var(--text);
+  background: transparent;
+  font:
+    500 15px/1.4 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.permission-mode-send-button {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: var(--bg);
+  background: color-mix(in srgb, var(--text) 44%, var(--bg));
+  font-size: 20px;
+  line-height: 1;
+}
+

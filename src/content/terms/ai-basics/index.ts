@@ -1,0 +1,184 @@
+import { defineTerm } from "../../define-term.ts";
+
+export default defineTerm({
+  id: "ai-basics",
+  name: "AI Application Basics",
+  cn: "AI 应用基础",
+  cat: "AI 基础",
+  detailKind: "ai-concept",
+  tagline: "AI 应用是把 AI 放进网页或软件里，让用户提问或完成任务的产品。",
+  desc: "例如用户说“帮我查明天下午的日历”：应用接住问题，判断需要查询什么，再通过日历功能读取真实日程并显示结果。AI 本身不能直接进入日历，权限和实际查询由产品控制。",
+  quote: "我想在自己的网站里，也加一个能聊天的 AI 助手。",
+  lessonPractice: {
+    title:
+      "日历助手回答“明天下午有两场会”，但产品从未给它日历权限，也没有调用日历接口。应该怎样修正？",
+    options: [
+      {
+        id: "authorized-tool-result",
+        label: "由应用申请权限并调用日历工具，再把真实结果交给 AI 组织回答",
+        correct: true,
+        feedback: "AI 只能根据收到的上下文和工具结果回答，真实日程必须由受控产品能力读取。",
+      },
+      {
+        id: "model-direct-access",
+        label: "继续让模型根据用户语气推测日程，不需要连接实际日历",
+        correct: false,
+        feedback: "语言模型无法凭空知道私人数据，推测会把不存在的信息当成真实结果。",
+      },
+      {
+        id: "claim-action-without-call",
+        label: "只在提示词中要求“必须查询日历”，并把回答当作已执行",
+        correct: false,
+        feedback: "提示词不能创造工具和权限，是否查询必须由应用实际调用记录证明。",
+      },
+    ],
+    en: {
+      title:
+        "A calendar assistant says there are two meetings tomorrow afternoon, but the product has no calendar permission and made no calendar call. How should this be fixed?",
+      options: [
+        {
+          id: "authorized-tool-result",
+          label:
+            "Have the app request permission, call the calendar tool, and give real results to the AI for wording",
+          correct: true,
+          feedback:
+            "AI answers from supplied context and tool results; private schedules require a controlled product capability.",
+        },
+        {
+          id: "model-direct-access",
+          label:
+            "Let the model infer meetings from the user's tone without connecting a real calendar",
+          correct: false,
+          feedback:
+            "A language model cannot know private data without access, so inference turns invented information into a claimed result.",
+        },
+        {
+          id: "claim-action-without-call",
+          label:
+            "Write You must query the calendar in the prompt and treat the response as executed",
+          correct: false,
+          feedback:
+            "A prompt creates neither tools nor permission; actual execution requires an application call record.",
+        },
+      ],
+    },
+  },
+  lessonAgentPrompt: {
+    title: "你可以这样告诉 AI Agent",
+    text: "请先确认用户授权和可用的日历工具，实际查询明天下午的日程后再回答。若没有权限或调用失败，明确说明无法读取，不要猜测会议；展示结果时保留时间、标题和数据来源。",
+    en: {
+      title: "You can say this to an AI Agent",
+      text: "Confirm user permission and an available calendar tool, then query tomorrow afternoon before answering. If permission is missing or the call fails, say the schedule cannot be read and do not guess; preserve time, title, and source.",
+    },
+  },
+  aliases: ["生成式 AI 基础", "LLM 应用基础"],
+  references: [
+    {
+      title: "文本生成指南",
+      title_en: "Text generation",
+      source: "OpenAI",
+      url: "https://developers.openai.com/api/docs/guides/text",
+    },
+    {
+      title: "工具调用指南",
+      title_en: "Function calling",
+      source: "OpenAI",
+      url: "https://developers.openai.com/api/docs/guides/function-calling",
+    },
+    {
+      title: "运行 Agent",
+      title_en: "Running agents",
+      source: "OpenAI",
+      url: "https://developers.openai.com/api/docs/guides/agents/running-agents",
+    },
+  ],
+  learning: {
+    assumes: "用过会连续回答、会显示“正在处理”的聊天产品。",
+    outcome: "能按顺序说出查日程时模型、工具和应用各自做了什么。",
+  },
+  demo: '\n  <div class="ai-card-visual ai-card-basics">\n    <div class="aic-app-query"><small>用户</small><b>帮我查明天下午的日历</b></div>\n    <div class="aic-basics-map"><span><small>界面</small><b>接住问题</b></span><i>→</i><span class="model"><small>模型</small><b>选择工具</b></span><i>⇄</i><span class="tool"><small>日历</small><b>真实日程</b></span></div>\n    <div class="aic-foot">应用负责流程、权限与结果展示</div>\n  </div>',
+  modules: [
+    {
+      type: "concept-visual",
+      title: "一句“帮我查日程”怎样变成可确认的结果",
+      visualKind: "ai-basics",
+    },
+    {
+      type: "plain-explanation",
+      title: "模型、应用与工具分别做了什么",
+      items: [
+        {
+          title: "应用提供工具定义",
+          text: "应用把“查询日历”能接收哪些时间参数、谁可使用它，以及本次问题一起交给模型。",
+        },
+        {
+          title: "模型返回结构化请求",
+          text: "模型返回要调用哪个工具和查询什么时间的结构化请求；这还不是已经查到了日程。",
+        },
+        {
+          title: "结果经模型回到界面",
+          text: "应用校验并查询日历，把真实结果交回模型；模型生成回答，再由应用展示给你。",
+        },
+      ],
+    },
+    {
+      type: "boundary-note",
+      title: "容易混淆的地方",
+      text: "模型、AI 应用和工具不是同一个东西：模型生成输出，应用负责流程与权限，工具才连接外部数据或动作。",
+    },
+    {
+      type: "learning-path",
+      title: "接下来学什么",
+      ids: ["token", "context-window", "tool-calling", "multimodal"],
+    },
+  ],
+  en: {
+    quote: "Add an AI assistant to my website that people can chat with.",
+    tagline:
+      "A product that uses an AI model, an interface, and sometimes tools to help people complete tasks",
+    desc: "When you ask a calendar assistant about tomorrow afternoon, the interface receives the question, the model decides what to look up, a calendar tool reads the real schedule, and the app shows the result. The model does not enter the calendar on its own.",
+    demo: '\n  <div class="ai-card-visual ai-card-basics">\n    <div class="aic-app-query"><small>User</small><b>Check my calendar tomorrow afternoon</b></div>\n    <div class="aic-basics-map"><span><small>Interface</small><b>Receives</b></span><i>→</i><span class="model"><small>Model</small><b>Selects tool</b></span><i>⇄</i><span class="tool"><small>Calendar</small><b>Real schedule</b></span></div>\n    <div class="aic-foot">The application controls flow, permission, and display</div>\n  </div>',
+    learning: {
+      assumes:
+        "You have used a chat product that gives continuing answers or shows that it is working.",
+      outcome:
+        "You can explain what the model, tool, and application each do when an assistant checks a calendar.",
+    },
+    modules: [
+      {
+        type: "concept-visual",
+        title: "Turn “check my calendar” into a result you can verify",
+        visualKind: "ai-basics",
+      },
+      {
+        type: "plain-explanation",
+        title: "What the model, app, and tool each do",
+        items: [
+          {
+            title: "The app describes the tool",
+            text: "It supplies the calendar tool’s allowed parameters, permissions, and the current question.",
+          },
+          {
+            title: "The model requests an action",
+            text: "It returns a structured request to call the right tool; that is not a calendar result yet.",
+          },
+          {
+            title: "The app returns a real result",
+            text: "It validates the request, queries the calendar, and gives the result back for a response.",
+          },
+        ],
+      },
+      {
+        type: "boundary-note",
+        title: "What people often confuse",
+        text: "The model generates output, the application handles the flow and permissions, and the tool connects to outside data or actions.",
+      },
+      {
+        type: "learning-path",
+        title: "Learn next",
+        ids: ["token", "context-window", "tool-calling", "multimodal"],
+      },
+    ],
+  },
+  prerequisites: ["api", "json"],
+});

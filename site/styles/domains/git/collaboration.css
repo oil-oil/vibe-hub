@@ -1,0 +1,277 @@
+/* Git collaboration module：pull-request / worktree / stash / gitignore / diff */
+
+/* ---- Pull Request 合并请求 ---- */
+.pr-demo { display: flex; flex-direction: column; gap: 8px; width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.pr-head { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-bottom: 1px solid var(--border-light); }
+.pr-title { font-size: 12.5px; font-weight: 600; color: var(--text); }
+.pr-num { font-size: 12.5px; color: var(--text-3); font-weight: 400; }
+.pr-badge { flex: none; font-size: 12px; padding: 2px 9px; border-radius: 99px; background: #1f883d; color: #fff; display: inline-flex; align-items: center; gap: 4px; }
+.pr-badge.merged { background: #8250df; }
+.pr-branch { display: flex; align-items: center; gap: 5px; padding: 8px 11px; font-size:12px; color: var(--text-2); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.pr-branch b { background: var(--brand-light); color: var(--brand); border-radius: 4px; padding: 1px 7px; font-weight: 500; }
+.pr-merge { display: flex; align-items: center; gap: 8px; padding: 8px 11px; border-top: 1px solid var(--border-light); background: var(--bg-soft); }
+.pr-merge-ok { font-size: 12px; color: var(--green); flex: 1; }
+.pr-merge-btn { flex: none; font-size: 12px; font-weight: 600; color: #fff; background: #1f883d; border-radius: 6px; padding: 5px 12px; }
+.pr-anat { display: flex; flex-direction: column; gap: 8px; width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.pr-tabs { display: flex; gap: 2px; padding: 0 11px; border-bottom: 1px solid var(--border-light); }
+.pr-tab { font-size:12px; color: var(--text-3); padding: 6px 9px; border-bottom: 2px solid transparent; }
+.pr-tab.on { color: var(--text); font-weight: 600; border-color: #fd8c73; }
+
+/* ---- Worktree 工作树 ---- */
+.wt-demo { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.wt-dirs { display: flex; align-items: stretch; gap: 7px; width: 100%; }
+.wt-dir { flex: 1; min-width: 0; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 3px; }
+.wt-dir-name { font-size: 12px; font-weight: 600; color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.wt-dir-branch { font-size:12px; color: var(--brand); background: var(--brand-light); border-radius: 4px; padding: 1px 6px; align-self: flex-start; }
+.wt-dir-note { font-size:12px; color: var(--text-3); line-height: 1.4; }
+.wt-arr { align-self: center; flex: none; font-size: 12px; color: var(--text-3); }
+.wt-repo { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: var(--text-2); background: var(--bg-soft); border: 1px dashed var(--border); border-radius: 8px; padding: 6px 10px; }
+.wt-anat { display: flex; flex-direction: column; gap: 7px; width: 100%; align-items: center; }
+.wt-anat-dirs { display: flex; align-items: stretch; gap: 7px; width: 100%; }
+
+/* ---- Stash 贮藏 ---- */
+.stash-demo { display: flex; align-items: center; gap: 8px; width: 100%; }
+.stash-box { flex: none; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; font-size: 12px; color: var(--text-2); display: flex; flex-direction: column; gap: 2px; }
+.stash-box b { font-size:12px; color: var(--text); }
+.stash-stack { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.stash-item { background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 5px 9px; font-size: 12px; color: var(--text-2); display: flex; align-items: center; gap: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.stash-item b { color: var(--brand); font-weight: 600; }
+.stash-item.top { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-light); }
+.stash-arr { flex: none; font-size:12px; color: var(--text-3); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+/* ---- .gitignore 忽略文件 ---- */
+.gitignore-demo { display: flex; align-items: stretch; gap: 8px; width: 100%; }
+.gitignore-file { flex: 1; min-width: 0; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; color: var(--text); }
+.gitignore-tag { font-size: 12px; color: var(--text-3); letter-spacing: .3px; font-family: inherit; }
+.gitignore-file i { color: var(--text-3); font-style: normal; font-size:12px; }
+.gitignore-shield { flex: none; align-self: center; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size:12px; color: #16a34a; text-align: center; max-width: 74px; }
+.gitignore-anat { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--text); }
+.gitignore-anat .gi-c { color: var(--text-3); font-size: 12px; margin-left: 10px; font-family: -apple-system, "PingFang SC", sans-serif; }
+
+/* ---- Diff 差异对比 ---- */
+.diff-demo { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; line-height: 1.6; }
+.diff-f { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: var(--bg-soft); border-bottom: 1px solid var(--border-light); color: var(--text-2); font-size: 12px; }
+.diff-f b { color: var(--text); font-weight: 600; }
+.diff-stat { font-size:12px; }
+.diff-stat .a { color: var(--green); }
+.diff-stat .d { color: var(--red); }
+.diff-line { display: block; padding: 1px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.diff-add { background: var(--green-light); color: var(--green); }
+.diff-del { background: var(--red-light); color: var(--red); }
+.diff-ctx { color: var(--text-3); }
+.diff-hunk { background: #ddf4ff; color: #57606a; }
+.diff-anat { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; line-height: 1.7; }
+.diff-anat .diff-line { padding: 2px 12px; }
+
+@media (max-width: 720px) {
+  .detail .pr-tabs {
+    flex-wrap: wrap;
+  }
+  .detail .pr-branch {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+  .detail-entry-pull-request .sc-body-inner > div > div {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ---- Git expansion visuals (rebase / cherry-pick / squash-merge / git-tag) ---- */
+.gitx-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 24px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border-light);
+}
+.gitx-cmd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.gitx-badge {
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+  background: var(--bg);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+.gitx-badge.is-brand {
+  color: var(--brand);
+  background: var(--brand-light);
+}
+.gitx-badge.is-success {
+  color: var(--green);
+  background: var(--green-light);
+}
+.gitx-badge.is-danger {
+  color: var(--red);
+  background: var(--red-light);
+}
+.gitx-canvas-scroll {
+  overflow-x: auto;
+  padding: 16px 20px 8px;
+  background: var(--bg);
+}
+.gitx-canvas-scroll:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: -3px;
+}
+.gitx-svg {
+  display: block;
+  width: 100%;
+  min-width: 540px;
+  height: auto;
+}
+.gitx-lane-guide {
+  stroke: var(--border-light);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.gitx-lane-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.gitx-node {
+  cursor: pointer;
+}
+.gitx-node:focus-visible circle {
+  stroke-width: 3.5;
+}
+.gitx-node-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 700;
+}
+.gitx-node-caption {
+  font-size: 14px;
+  font-weight: 500;
+}
+.gitx-pointer-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 600;
+}
+.gitx-inspect {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 24px;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+.gitx-inspect-hash {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+.gitx-evidence .is-brand {
+  color: var(--brand);
+}
+
+/* Compact list card previews for new Git terms */
+.gitx-mini-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gitx-mini-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-3);
+  background: var(--bg-soft);
+}
+.gitx-mini-list li.is-picked {
+  color: var(--green);
+  background: var(--green-light);
+}
+.gitx-mini-list small {
+  font-size: 11px;
+}
+.gitx-mini-squash {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0 4px;
+}
+.gitx-mini-squash > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.gitx-mini-squash span {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bg-soft);
+  color: var(--text-3);
+}
+.gitx-mini-squash b {
+  color: var(--brand);
+}
+.gitx-mini-timeline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 0 4px;
+  font-size: 11.5px;
+}
+.gitx-mini-timeline span {
+  color: var(--text-3);
+  background: var(--bg-soft);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+.gitx-mini-timeline b {
+  color: var(--green);
+  background: var(--green-light);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-weight: 600;
+}
+.gitx-mini-timeline i {
+  font-style: normal;
+  color: var(--brand);
+  background: var(--brand-light);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .gitx-head,
+  .gitx-inspect {
+    padding-inline: 16px;
+  }
+  .gitx-canvas-scroll {
+    padding-inline: 12px;
+  }
+}

@@ -1,0 +1,427 @@
+/* 3. Stacking Context 真实层叠画布 */
+
+.fe-sc-canvas {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.fe-sc-card-a {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+.fe-sc-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+.fe-sc-card-head code {
+  font:
+    600 14px/1.35 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: var(--text-2);
+}
+.fe-sc-dropdown {
+  position: relative;
+  z-index: 9999;
+  margin-top: 10px;
+  margin-bottom: -56px;
+  padding: 10px 12px;
+  border: 1px solid var(--brand);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: var(--shadow-float);
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+.fe-sc-dropdown code {
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 14px;
+}
+.fe-sc-card-b {
+  position: relative;
+  z-index: 2;
+  padding: 14px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  display: grid;
+  gap: 8px;
+}
+.fe-sc-card-b p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-2);
+}
+.fe-sc-tree {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+.fe-sc-tree-root {
+  font-weight: 700;
+  color: var(--text);
+}
+.fe-sc-tree-node {
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  display: grid;
+  gap: 5px;
+}
+.fe-sc-tree-node.is-trapped {
+  border-color: var(--red);
+}
+.fe-sc-tree-node.is-sibling {
+  border-color: var(--brand);
+}
+.fe-sc-tree-child {
+  padding-left: 14px;
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+/* 4. Container Query 槽位模拟器 */
+
+.fe-cq-browser {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.fe-cq-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 14px;
+  color: var(--text-2);
+}
+.fe-cq-bar code {
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 14px;
+}
+.fe-cq-stage-area {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+}
+.fe-cq-slot {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  transition: width 180ms ease;
+}
+.fe-cq-slot-ruler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 14px;
+}
+.fe-cq-card {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.fe-cq-card.is-col {
+  flex-direction: column;
+}
+.fe-cq-card.is-row {
+  flex-direction: row;
+  align-items: center;
+}
+.fe-cq-card.is-cramped {
+  border-color: var(--red);
+}
+.fe-cq-thumb {
+  flex: 0 0 76px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--brand-light);
+  color: var(--brand);
+  font-size: 18px;
+  font-weight: 800;
+}
+.fe-cq-card.is-col .fe-cq-thumb {
+  width: 100%;
+  flex-basis: auto;
+  height: 76px;
+}
+.fe-cq-meta {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.fe-cq-meta strong {
+  font-size: 15px;
+  color: var(--text);
+}
+.fe-cq-meta span {
+  font-size: 14px;
+  color: var(--text-2);
+}
+.fe-cq-btn {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 5. Focus Trap 弹窗模拟器 */
+
+.fe-ft-stage {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+}
+.fe-ft-bg {
+  display: grid;
+  gap: 12px;
+  transition: opacity 160ms ease;
+}
+.fe-ft-bg.is-dimmed {
+  opacity: 0.45;
+}
+.fe-ft-bg-bar,
+.fe-ft-bg-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  font-size: 14px;
+}
+.fe-ft-dialog {
+  max-width: 360px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: var(--shadow-float);
+  display: grid;
+  gap: 10px;
+}
+.fe-ft-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 16px;
+}
+.fe-ft-dialog p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 15px;
+}
+.fe-ft-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.fe-ft-el {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.fe-ft-el.is-danger {
+  color: var(--red);
+}
+.fe-ft-el.is-focus {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+  background: var(--brand-light);
+  color: var(--brand);
+}
+.fe-ft-status {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  font-size: 15px;
+}
+
+/* 6. Optimistic UI 卡片模拟器 */
+
+.fe-opt-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.fe-opt-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.fe-opt-item > div {
+  display: grid;
+  gap: 4px;
+}
+.fe-opt-item strong {
+  font-size: 16px;
+  color: var(--text);
+}
+.fe-opt-item span {
+  font-size: 14px;
+  color: var(--text-2);
+}
+.fe-opt-star {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+}
+.fe-opt-star.is-starred {
+  border-color: var(--brand);
+  background: var(--brand-light);
+  color: var(--brand);
+}
+.fe-opt-star.is-pending {
+  opacity: 0.72;
+}
+.fe-opt-toast {
+  padding: 10px 12px;
+  border: 1px solid var(--red);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 7. Virtual List 滚动窗口模拟器 */
+
+.fe-vl-frame {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.fe-vl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-soft);
+  font-size: 14px;
+  font-weight: 600;
+}
+.fe-vl-scroller {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+.fe-vl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border-light);
+  box-sizing: border-box;
+  font-size: 14px;
+}
+.fe-vl-row code {
+  font:
+    700 14px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: var(--brand);
+}
+.fe-vl-row span {
+  flex: 1;
+  min-width: 0;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fe-vl-row em {
+  font-style: normal;
+  font-size: 14px;
+  color: var(--text-2);
+}
+.fe-vl-row.is-buffer {
+  background: var(--bg-soft);
+  opacity: 0.7;
+}
+
+@container wf-stage (max-width: 720px) {
+  .fe-split-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .fe-split-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fe-card-viewport-grid,
+  .fe-card-stack-row,
+  .fe-card-cq-slots,
+  .fe-card-opt-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

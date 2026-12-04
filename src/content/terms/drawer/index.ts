@@ -1,0 +1,254 @@
+import { defineTerm } from "../../define-term.ts";
+
+export default defineTerm({
+  id: "drawer",
+  name: "Drawer",
+  cn: "抽屉",
+  cat: "弹窗与提示",
+  aliases: ["抽屉组件", "侧边滑出面板", "侧边抽屉"],
+  tagline: "从屏幕边缘滑出的覆盖层面板，用于展示承载较多内容的辅助操作。",
+  desc: "在项目列表旁查看详情或调整筛选时可打开抽屉。无论在手机上占满屏幕还是只占一侧，都需要清楚的标题、关闭入口和焦点管理。",
+  quote: "从右边滑出来一块面板看详情，背后的列表还能看见。",
+  demo: '<div class="drawer-scene"><div class="dm-skel"><i style="width:70%"></i><i style="width:85%"></i><i style="width:60%"></i></div><div class="drawer-mask"></div><div class="drawer-panel"><div class="drawer-head">任务详情 <span>×</span></div><i class="drawer-line" style="width:90%"></i><i class="drawer-line" style="width:75%"></i><i class="drawer-line" style="width:82%"></i><div class="drawer-foot"><span class="btn btn-outline">关闭</span><span class="btn btn-primary">保存</span></div></div></div>',
+  use: [
+    {
+      t: "<b>列表点开看详情</b>：不跳页，看完关掉接着逛",
+      m: "drawer-detail",
+    },
+    {
+      t: "<b>筛选条件面板</b>：选项多，弹窗放不下",
+      m: "drawer-filter",
+    },
+    {
+      t: "<b>稍长的二级表单</b>：编辑资料、添加成员",
+      m: "drawer-form",
+    },
+    {
+      t: "<b>移动端导航菜单</b>：从左侧滑出的经典用法",
+      m: "drawer-menu",
+    },
+  ],
+  dont: [
+    {
+      t: "确认危险操作：使用 {c:modal} 让任务更聚焦",
+      m: "drawer-as-confirm",
+      bad: true,
+    },
+    {
+      t: "只有简短内容：使用 {c:popover} 或 {c:tooltip}",
+      m: "drawer-tiny",
+      bad: true,
+    },
+    {
+      t: "在抽屉内继续打开抽屉：层级会难以返回和理解",
+      m: "drawer-nested",
+      bad: true,
+    },
+    {
+      t: "多步骤长流程：使用新页面配合 {c:steps}",
+      m: "tabs-steps",
+    },
+  ],
+  scenes: ["列表行详情", "筛选面板", "编辑成员表单", "移动端菜单"],
+  sceneUI: [
+    '<div class="drawer-sc">\n      <div style="padding:12px 14px;display:flex;flex-direction:column;gap:12px">\n        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text)"><span>首页改版设计</span><span class="demo-tag blue">进行中</span></div>\n        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text)"><span>支付流程走查</span><span class="demo-tag green">已完成</span></div>\n        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text)"><span>新手引导文案</span><span class="demo-tag gray">未开始</span></div>\n      </div>\n      <div class="dm-mask"></div>\n      <div class="drawer-box">\n        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text)">任务详情<span style="color:var(--text-3);font-weight:400">×</span></div>\n        <span class="demo-tag blue" style="align-self:flex-start">进行中 · 林小hu</span>\n        <i class="mk-line" style="width:92%"></i>\n        <i class="mk-line" style="width:70%"></i>\n        <div style="margin-top:auto;display:flex;justify-content:flex-end;gap:6px"><button class="btn btn-outline">关闭</button><button class="btn btn-primary">保存</button></div>\n      </div>\n    </div>',
+    '<div class="drawer-sc">\n      <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px"><i class="mk-line" style="width:52%"></i><i class="mk-line" style="width:76%"></i><i class="mk-line" style="width:60%"></i></div>\n      <div class="dm-mask"></div>\n      <div class="drawer-box" style="gap:6px">\n        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text)">筛选<span style="color:var(--text-3);font-weight:400">×</span></div>\n        <span style="font-size:12px;color:var(--text-3)">状态</span>\n        <span style="font-size:12px;color:var(--text)">☑ 进行中　☐ 已完成</span>\n        <span style="font-size:12px;color:var(--text-3)">负责人</span>\n        <span style="font-size:12px;color:var(--text)">☑ 林小hu　☐ oil-oil</span>\n        <div style="margin-top:auto;display:flex;justify-content:flex-end;gap:6px"><button class="btn btn-outline">重置</button><button class="btn btn-primary">确定</button></div>\n      </div>\n    </div>',
+    '<div class="drawer-sc">\n      <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px"><i class="mk-line" style="width:48%"></i><i class="mk-line" style="width:80%"></i><i class="mk-line" style="width:58%"></i></div>\n      <div class="dm-mask"></div>\n      <div class="drawer-box">\n        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text)">编辑成员<span style="color:var(--text-3);font-weight:400">×</span></div>\n        <input class="demo-input" value="林小hu">\n        <input class="demo-input" value="lin@vibe.guide">\n        <div style="margin-top:auto;display:flex;justify-content:flex-end;gap:6px"><button class="btn btn-outline">取消</button><button class="btn btn-primary">保存</button></div>\n      </div>\n    </div>',
+    '<div class="drawer-sc">\n      <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px"><i class="mk-line" style="width:56%"></i><i class="mk-line" style="width:80%"></i><i class="mk-line" style="width:66%"></i></div>\n      <div class="dm-mask"></div>\n      <div class="drawer-box is-left" style="width:44%;gap:4px">\n        <span style="font-size:12px;padding:6px 8px;border-radius:6px;background:var(--brand-light);color:var(--brand);font-weight:600">首页</span>\n        <span style="font-size:12px;padding:6px 8px;color:var(--text-2)">组件</span>\n        <span style="font-size:12px;padding:6px 8px;color:var(--text-2)">模板</span>\n        <span style="font-size:12px;padding:6px 8px;color:var(--text-2)">设置</span>\n      </div>\n    </div>',
+  ],
+  anatomy: {
+    demo: '<div class="drawer-anat"><div class="drawer-anat-page"><i class="drawer-line" style="width:70%"></i><i class="drawer-line" style="width:88%"></i><i class="drawer-line" style="width:55%"></i></div><div class="ap" data-ap="panel"><div class="drawer-anat-panel"><div class="ap" data-ap="head"><div class="drawer-anat-head">任务详情 <span>×</span></div></div><div class="ap" data-ap="body"><div class="drawer-anat-body"><i class="drawer-line" style="width:92%"></i><i class="drawer-line" style="width:78%"></i><i class="drawer-line" style="width:85%"></i><i class="drawer-line" style="width:64%"></i></div></div><div class="ap" data-ap="foot"><div class="drawer-anat-foot"><span class="btn btn-outline">关闭</span><span class="btn btn-primary">保存</span></div></div></div></div></div>',
+    parts: [
+      {
+        key: "panel",
+        cn: "抽屉面板",
+        en: "Drawer",
+        desc: "贴边滑出的容器，只遮住部分页面",
+        desc_en: "A panel that slides in from an edge and covers part of the page.",
+      },
+      {
+        key: "head",
+        cn: "标题栏",
+        en: "Header",
+        desc: "标题加关闭，说清这是什么",
+        desc_en: "A title that makes the panel’s purpose clear",
+      },
+      {
+        key: "body",
+        cn: "内容区",
+        en: "Body",
+        desc: "详情、筛选或表单，能承载更长排版与较多操作项",
+        desc_en: "Use it for details, filters, or short forms that need more room than a popover.",
+      },
+      {
+        key: "foot",
+        cn: "底部操作",
+        en: "Footer",
+        desc: "可选，放保存 / 关闭",
+        desc_en: "Optional actions, such as Save or Close",
+      },
+    ],
+    demo_en:
+      '<div class="drawer-anat"><div class="drawer-anat-page"><i class="drawer-line" style="width:70%"></i><i class="drawer-line" style="width:88%"></i><i class="drawer-line" style="width:55%"></i></div><div class="ap" data-ap="panel"><div class="drawer-anat-panel"><div class="ap" data-ap="head"><div class="drawer-anat-head">Task details <span>×</span></div></div><div class="ap" data-ap="body"><div class="drawer-anat-body"><i class="drawer-line" style="width:92%"></i><i class="drawer-line" style="width:78%"></i><i class="drawer-line" style="width:85%"></i><i class="drawer-line" style="width:64%"></i></div></div><div class="ap" data-ap="foot"><div class="drawer-anat-foot"><span class="btn btn-outline">Close</span><span class="btn btn-primary">Save</span></div></div></div></div></div>',
+  },
+  variants: [
+    {
+      cn: "右侧抽屉",
+      en: "Right",
+      demo: '<div class="drawer-scene"><div class="dm-skel"><i style="width:70%"></i><i style="width:85%"></i></div><div class="drawer-mask"></div><div class="drawer-panel"><div class="drawer-head">任务详情 <span>×</span></div><i class="drawer-line" style="width:90%"></i><i class="drawer-line" style="width:75%"></i></div></div>',
+      when: "查看详情或填写表单时",
+      when_en: "When viewing details or filling out a form",
+      demo_en:
+        '<div class="drawer-scene"><div class="dm-skel"><i style="width:70%"></i><i style="width:85%"></i></div><div class="drawer-mask"></div><div class="drawer-panel"><div class="drawer-head">Task details <span>×</span></div><i class="drawer-line" style="width:90%"></i><i class="drawer-line" style="width:75%"></i></div></div>',
+    },
+    {
+      cn: "左侧抽屉",
+      en: "Left",
+      demo: '<div class="drawer-scene"><div class="dm-skel"><i style="width:70%"></i><i style="width:85%"></i></div><div class="drawer-mask"></div><div class="drawer-panel is-left"><div class="drawer-head">导航 <span>×</span></div><i class="drawer-line" style="width:80%"></i><i class="drawer-line" style="width:65%"></i></div></div>',
+      when: "承载导航菜单时",
+      when_en: "When hosting a navigation menu",
+      demo_en:
+        '<div class="drawer-scene"><div class="dm-skel"><i style="width:70%"></i><i style="width:85%"></i></div><div class="drawer-mask"></div><div class="drawer-panel is-left"><div class="drawer-head">Navigation <span>×</span></div><i class="drawer-line" style="width:80%"></i><i class="drawer-line" style="width:65%"></i></div></div>',
+    },
+    {
+      cn: "底部抽屉",
+      en: "Bottom",
+      demo: '<div class="drawer-scene"><div class="dm-skel"><i style="width:70%"></i><i style="width:85%"></i></div><div class="drawer-mask"></div><div class="drawer-panel is-bottom"><div class="drawer-head">分享给 <span>×</span></div><i class="drawer-line" style="width:60%"></i></div></div>',
+      when: "移动端选择操作或分享时",
+      when_en: "When selecting an action or sharing option on mobile",
+      demo_en:
+        '<div class="drawer-scene"><div class="dm-skel"><i style="width:70%"></i><i style="width:85%"></i></div><div class="drawer-mask"></div><div class="drawer-panel is-bottom"><div class="drawer-head">Share to <span>×</span></div><i class="drawer-line" style="width:60%"></i></div></div>',
+    },
+  ],
+  lessonPractice: {
+    title:
+      "用户要在订单列表旁修改较完整的收货地址，编辑时仍需看见订单内容，完成后回到原位置。怎样安排？",
+    options: [
+      {
+        id: "context-drawer",
+        label: "从右侧打开可关闭的编辑抽屉，保留列表背景",
+        correct: true,
+        feedback: "抽屉能容纳较完整的表单，同时保留订单上下文和关闭后的列表位置。",
+      },
+      {
+        id: "small-modal",
+        label: "在页面中央打开尺寸固定的小确认弹窗",
+        correct: false,
+        feedback: "确认弹窗适合短而聚焦的决定，完整地址表单会显得拥挤并遮住更多上下文。",
+      },
+      {
+        id: "separate-page",
+        label: "跳转到独立地址页，保存后回到列表顶部",
+        correct: false,
+        feedback: "独立页面能完成编辑，但会丢失题目要求保留的订单内容和原列表位置。",
+      },
+    ],
+    en: {
+      title:
+        "From an order list, someone edits a full shipping address while keeping the order visible, then returns to the same position. What fits?",
+      options: [
+        {
+          id: "context-drawer",
+          label: "Open a closable editing drawer from the right and keep the list behind it",
+          correct: true,
+          feedback:
+            "A drawer has room for the form while preserving order context and the list position after closing.",
+        },
+        {
+          id: "small-modal",
+          label: "Open a fixed-size confirmation modal in the center",
+          correct: false,
+          feedback:
+            "A confirmation modal suits a short decision; a full address form becomes cramped and hides more context.",
+        },
+        {
+          id: "separate-page",
+          label: "Navigate to an address page and return to the top after saving",
+          correct: false,
+          feedback:
+            "A separate page can edit the address, but it loses the requested order context and list position.",
+        },
+      ],
+    },
+  },
+  lessonAgentPrompt: {
+    title: "你可以这样告诉 AI Agent",
+    text: "在订单列表右侧打开编辑收货地址的抽屉，保留背景订单和原滚动位置。抽屉要有标题、关闭入口和保存反馈；请验证键盘焦点、关闭返回位置以及小屏布局。",
+    en: {
+      title: "You can say this to an AI Agent",
+      text: "Open a shipping-address editor in a right drawer while preserving the order and scroll position behind it. Add a title, close control, and save feedback, then test focus, return position, and mobile layout.",
+    },
+  },
+  en: {
+    quote: "Open a details panel from the right, but keep the list behind it visible.",
+    tagline: "Slide in a side panel without leaving the current page",
+    desc: "A drawer keeps the current page visible while showing details, filters, navigation, or a short editing task from the side. Make the boundary and close behavior clear. If the content needs a lot of space or has its own navigation, use a full page.",
+    scenes: ["Mobile menu", "Product filters", "Order details", "Quick edit"],
+    demo: '<div class="drawer-scene"><div class="dm-skel"><i style="width:70%"></i><i style="width:85%"></i><i style="width:60%"></i></div><div class="drawer-mask"></div><div class="drawer-panel"><div class="drawer-head">Task details <span>×</span></div><i class="drawer-line" style="width:90%"></i><i class="drawer-line" style="width:75%"></i><i class="drawer-line" style="width:82%"></i><div class="drawer-foot"><span class="btn btn-outline">Close</span><span class="btn btn-primary">Save</span></div></div></div>',
+    sceneUI: [
+      '<div class="drawer-sc">\n      <div style="padding:12px 14px;display:flex;flex-direction:column;gap:12px">\n        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text)"><span>Homepage redesign</span><span class="demo-tag blue">In progress</span></div>\n        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text)"><span>Review payment flow</span><span class="demo-tag green">Completed</span></div>\n        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text)"><span>Draft onboarding guide</span><span class="demo-tag gray">Not started</span></div>\n      </div>\n      <div class="dm-mask"></div>\n      <div class="drawer-box">\n        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text)">Task details<span style="color:var(--text-3);font-weight:400">×</span></div>\n        <span class="demo-tag blue" style="align-self:flex-start">In progress · Alex Chen</span>\n        <i class="mk-line" style="width:92%"></i>\n        <i class="mk-line" style="width:70%"></i>\n        <div style="margin-top:auto;display:flex;justify-content:flex-end;gap:6px"><button class="btn btn-outline">Close</button><button class="btn btn-primary">Save</button></div>\n      </div>\n    </div>',
+      '<div class="drawer-sc">\n      <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px"><i class="mk-line" style="width:52%"></i><i class="mk-line" style="width:76%"></i><i class="mk-line" style="width:60%"></i></div>\n      <div class="dm-mask"></div>\n      <div class="drawer-box" style="gap:6px">\n        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text)">Filter<span style="color:var(--text-3);font-weight:400">×</span></div>\n        <span style="font-size:12px;color:var(--text-3)">Status</span>\n        <span style="font-size:12px;color:var(--text)">☑ In Progress ☐ Completed</span>\n        <span style="font-size:12px;color:var(--text-3)">Owner</span>\n        <span style="font-size:12px;color:var(--text)">☑ Alex Chen　☐ maya-lee</span>\n        <div style="margin-top:auto;display:flex;justify-content:flex-end;gap:6px"><button class="btn btn-outline">Reset</button><button class="btn btn-primary">OK</button></div>\n      </div>\n    </div>',
+      '<div class="drawer-sc">\n      <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px"><i class="mk-line" style="width:48%"></i><i class="mk-line" style="width:80%"></i><i class="mk-line" style="width:58%"></i></div>\n      <div class="dm-mask"></div>\n      <div class="drawer-box">\n        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text)">Edit members<span style="color:var(--text-3);font-weight:400">×</span></div>\n        <input class="demo-input" value="Alex Chen">\n        <input class="demo-input" value="lin@vibe.guide">\n        <div style="margin-top:auto;display:flex;justify-content:flex-end;gap:6px"><button class="btn btn-outline">Cancel</button><button class="btn btn-primary">Save</button></div>\n      </div>\n    </div>',
+      '<div class="drawer-sc">\n      <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px"><i class="mk-line" style="width:56%"></i><i class="mk-line" style="width:80%"></i><i class="mk-line" style="width:66%"></i></div>\n      <div class="dm-mask"></div>\n      <div class="drawer-box is-left" style="width:44%;gap:4px">\n        <span style="font-size:12px;padding:6px 8px;border-radius:6px;background:var(--brand-light);color:var(--brand);font-weight:600">Homepage</span>\n        <span style="font-size:12px;padding:6px 8px;color:var(--text-2)">Component</span>\n        <span style="font-size:12px;padding:6px 8px;color:var(--text-2)">Template</span>\n        <span style="font-size:12px;padding:6px 8px;color:var(--text-2)">Settings</span>\n      </div>\n    </div>',
+    ],
+    variants: [
+      {
+        when: "When viewing details or filling out a form",
+        demo: '<div class="drawer-scene"><div class="dm-skel"><i style="width:70%"></i><i style="width:85%"></i></div><div class="drawer-mask"></div><div class="drawer-panel"><div class="drawer-head">Task details <span>×</span></div><i class="drawer-line" style="width:90%"></i><i class="drawer-line" style="width:75%"></i></div></div>',
+      },
+      {
+        when: "When hosting a navigation menu",
+        demo: '<div class="drawer-scene"><div class="dm-skel"><i style="width:70%"></i><i style="width:85%"></i></div><div class="drawer-mask"></div><div class="drawer-panel is-left"><div class="drawer-head">Navigation <span>×</span></div><i class="drawer-line" style="width:80%"></i><i class="drawer-line" style="width:65%"></i></div></div>',
+      },
+      {
+        when: "When selecting an action or sharing option on mobile",
+        demo: '<div class="drawer-scene"><div class="dm-skel"><i style="width:70%"></i><i style="width:85%"></i></div><div class="drawer-mask"></div><div class="drawer-panel is-bottom"><div class="drawer-head">Share to <span>×</span></div><i class="drawer-line" style="width:60%"></i></div></div>',
+      },
+    ],
+    use: [
+      {
+        t: "Mobile navigation",
+        m: "drawer-detail",
+      },
+      {
+        t: "Filter panel",
+        m: "drawer-filter",
+      },
+      {
+        t: "Record details",
+        m: "drawer-form",
+      },
+      {
+        t: "A short edit that benefits from page context",
+        m: "drawer-menu",
+      },
+    ],
+    dont: [
+      {
+        t: "Use a narrow drawer for dense, complex content",
+        m: "drawer-as-confirm",
+        bad: true,
+      },
+      {
+        t: "Open drawers inside drawers",
+        m: "drawer-tiny",
+        bad: true,
+      },
+      {
+        t: "Let it cover essential context without a reason",
+        m: "drawer-nested",
+        bad: true,
+      },
+      {
+        t: "Hide how to close or return",
+        m: "tabs-steps",
+      },
+    ],
+  },
+  sceneUI_en: [
+    '<div class="drawer-sc">\n      <div style="padding:12px 14px;display:flex;flex-direction:column;gap:12px">\n        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text)"><span>Homepage redesign</span><span class="demo-tag blue">In progress</span></div>\n        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text)"><span>Review payment flow</span><span class="demo-tag green">Completed</span></div>\n        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text)"><span>Draft onboarding guide</span><span class="demo-tag gray">Not started</span></div>\n      </div>\n      <div class="dm-mask"></div>\n      <div class="drawer-box">\n        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text)">Task details<span style="color:var(--text-3);font-weight:400">×</span></div>\n        <span class="demo-tag blue" style="align-self:flex-start">In progress · Alex Chen</span>\n        <i class="mk-line" style="width:92%"></i>\n        <i class="mk-line" style="width:70%"></i>\n        <div style="margin-top:auto;display:flex;justify-content:flex-end;gap:6px"><button class="btn btn-outline">Close</button><button class="btn btn-primary">Save</button></div>\n      </div>\n    </div>',
+    '<div class="drawer-sc">\n      <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px"><i class="mk-line" style="width:52%"></i><i class="mk-line" style="width:76%"></i><i class="mk-line" style="width:60%"></i></div>\n      <div class="dm-mask"></div>\n      <div class="drawer-box" style="gap:6px">\n        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text)">Filter<span style="color:var(--text-3);font-weight:400">×</span></div>\n        <span style="font-size:12px;color:var(--text-3)">Status</span>\n        <span style="font-size:12px;color:var(--text)">☑ In Progress ☐ Completed</span>\n        <span style="font-size:12px;color:var(--text-3)">Owner</span>\n        <span style="font-size:12px;color:var(--text)">☑ Alex Chen　☐ maya-lee</span>\n        <div style="margin-top:auto;display:flex;justify-content:flex-end;gap:6px"><button class="btn btn-outline">Reset</button><button class="btn btn-primary">OK</button></div>\n      </div>\n    </div>',
+    '<div class="drawer-sc">\n      <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px"><i class="mk-line" style="width:48%"></i><i class="mk-line" style="width:80%"></i><i class="mk-line" style="width:58%"></i></div>\n      <div class="dm-mask"></div>\n      <div class="drawer-box">\n        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text)">Edit members<span style="color:var(--text-3);font-weight:400">×</span></div>\n        <input class="demo-input" value="Alex Chen">\n        <input class="demo-input" value="lin@vibe.guide">\n        <div style="margin-top:auto;display:flex;justify-content:flex-end;gap:6px"><button class="btn btn-outline">Cancel</button><button class="btn btn-primary">Save</button></div>\n      </div>\n    </div>',
+    '<div class="drawer-sc">\n      <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px"><i class="mk-line" style="width:56%"></i><i class="mk-line" style="width:80%"></i><i class="mk-line" style="width:66%"></i></div>\n      <div class="dm-mask"></div>\n      <div class="drawer-box is-left" style="width:44%;gap:4px">\n        <span style="font-size:12px;padding:6px 8px;border-radius:6px;background:var(--brand-light);color:var(--brand);font-weight:600">Homepage</span>\n        <span style="font-size:12px;padding:6px 8px;color:var(--text-2)">Component</span>\n        <span style="font-size:12px;padding:6px 8px;color:var(--text-2)">Template</span>\n        <span style="font-size:12px;padding:6px 8px;color:var(--text-2)">Settings</span>\n      </div>\n    </div>',
+  ],
+});

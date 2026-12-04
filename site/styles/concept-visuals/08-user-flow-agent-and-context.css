@@ -1,0 +1,610 @@
+/* ---- User Flow：关键路径与分支 ---- */
+.uf-flow {
+  display: grid;
+  gap: 12px;
+}
+.uf-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.uf-leg {
+  display: flex;
+  align-items: center;
+}
+.uf-arrow {
+  padding: 0 4px;
+  color: var(--text-3);
+  font-size: 11px;
+  font-style: normal;
+  white-space: nowrap;
+}
+.uf-step {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  min-width: 76px;
+  padding: 10px 9px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  text-align: center;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+.uf-step:hover {
+  border-color: color-mix(in srgb, var(--brand) 34%, var(--border));
+}
+.uf-step small {
+  color: var(--text-3);
+  font-size: 10px;
+}
+.uf-step strong {
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.uf-step.uf-judge {
+  border: 0;
+  border-radius: 0;
+  padding: 10px 18px;
+  background: var(--bg-soft);
+  clip-path: polygon(12% 0, 88% 0, 100% 50%, 88% 100%, 12% 100%, 0 50%);
+}
+.uf-step.uf-ok {
+  border-color: color-mix(in srgb, var(--green) 36%, var(--border));
+}
+.uf-step.uf-ok strong {
+  color: var(--green);
+}
+.uf-step.current {
+  border-color: var(--brand);
+  background: var(--brand-light);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 12%, transparent);
+}
+.uf-step.current strong,
+.uf-step.current small {
+  color: var(--brand);
+}
+.uf-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0.5;
+  transition: opacity 0.25s ease;
+}
+.uf-side.current {
+  opacity: 1;
+}
+.uf-side.current .uf-step {
+  border-color: var(--brand);
+  background: var(--brand-light);
+}
+.uf-side.current .uf-step strong,
+.uf-side.current .uf-step small {
+  color: var(--brand);
+}
+.uf-return {
+  color: var(--text-3);
+  font-size: 11px;
+}
+.uf-branches {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.uf-branch {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 210px;
+  padding: 10px 14px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  text-align: center;
+  opacity: 0.55;
+  transition:
+    opacity 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+.uf-branch:hover {
+  border-color: color-mix(in srgb, var(--brand) 34%, var(--border));
+  opacity: 1;
+}
+.uf-branch small {
+  color: var(--text-3);
+  font-size: 11px;
+}
+.uf-branch span {
+  color: var(--text-2);
+  font-size: 12px;
+}
+.uf-branch em {
+  color: var(--text-3);
+  font-size: 11px;
+  font-style: normal;
+}
+.uf-branch.current {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--brand) 34%, var(--border));
+  background: var(--brand-light);
+  opacity: 1;
+}
+.uf-branch.current small,
+.uf-branch.current span {
+  color: var(--brand);
+}
+
+/* ---- AI Agent：工作循环 ---- */
+.agent-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 14px;
+  align-items: stretch;
+}
+.agent-panel {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--text) 5%, transparent);
+}
+.agent-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.agent-panel-head small {
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 700;
+}
+.agent-panel-head span {
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: var(--brand);
+  background: var(--brand-light);
+  font-size: 11px;
+  font-weight: 700;
+}
+.agent-panel-head span.halt {
+  color: var(--green);
+  background: var(--green-light);
+}
+.agent-phase {
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: var(--bg-soft);
+}
+.agent-phase small {
+  color: var(--text-3);
+  font-size: 11px;
+}
+.agent-phase strong {
+  font-size: 16px;
+}
+.agent-phase-choices button {
+  flex: 1 1 calc(33.333% - 6px);
+}
+.agent-panel-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.agent-panel-tags i {
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: var(--text-3);
+  background: var(--bg-soft);
+  font-size: 10px;
+  font-style: normal;
+}
+.agent-trace {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.agent-trace li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 11px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  transition: opacity 0.25s ease;
+}
+.agent-trace li.pending {
+  opacity: 0.35;
+}
+.agent-trace li b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  color: var(--brand);
+  background: var(--brand-light);
+  font-size: 11px;
+}
+.agent-trace li span {
+  flex: 1;
+  color: var(--text-2);
+  font:
+    500 12px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.agent-trace li small {
+  color: var(--text-3);
+  font-size: 10px;
+}
+.agent-evidence-box pre {
+  min-height: 84px;
+  margin: 0;
+  padding: 12px 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  border-radius: 9px;
+  color: var(--text-2);
+  background: var(--bg-soft);
+  font:
+    500 12.5px/1.7 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  white-space: pre-wrap;
+}
+.agent-chat-idle {
+  margin: auto;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+/* ---- 上下文工程：取舍与装箱 ---- */
+.ce-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+.ce-pool,
+.ce-box {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-height: 240px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+}
+.ce-pool > small,
+.ce-box > small {
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 700;
+}
+.ce-box {
+  border-style: dashed;
+  background: var(--bg-soft);
+}
+.ce-item {
+  position: relative;
+  width: 100%;
+  display: grid;
+  gap: 2px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  color: inherit;
+  background: var(--bg);
+  text-align: left;
+  transition:
+    opacity 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.ce-item:hover {
+  border-color: color-mix(in srgb, var(--brand) 30%, var(--border));
+}
+.ce-item strong {
+  font-size: 13px;
+}
+.ce-item span {
+  color: var(--text-3);
+  font-size: 11px;
+}
+.ce-item em {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+}
+.ce-item.current {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 12%, transparent);
+}
+.ce-item.done-keep em {
+  color: var(--brand);
+}
+.ce-item.done-compress em {
+  color: var(--warning);
+}
+.ce-item.done-drop {
+  opacity: 0.5;
+}
+.ce-item.done-drop strong {
+  text-decoration: line-through;
+}
+.ce-item.done-drop em {
+  color: var(--text-3);
+}
+.ce-gate i {
+  color: var(--brand);
+  font-size: 22px;
+}
+.ce-kept {
+  display: grid;
+  gap: 2px;
+  padding: 9px 12px;
+  border: 1px solid color-mix(in srgb, var(--brand) 26%, var(--border));
+  border-radius: 8px;
+  background: var(--brand-light);
+}
+.ce-kept strong {
+  color: var(--brand);
+  font-size: 13px;
+}
+.ce-kept span {
+  color: var(--text-2);
+  font-size: 11px;
+}
+.ce-kept.compress {
+  border-style: dashed;
+  background: var(--bg);
+}
+.ce-kept.compress strong {
+  color: var(--text-2);
+}
+.ce-dropped {
+  padding: 8px 12px;
+  color: var(--text-3);
+  font-size: 11px;
+  text-align: center;
+}
+.ce-tokens {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  color: var(--text-3);
+  font:
+    500 10px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.ce-item {
+  padding-right: 84px;
+}
+.ce-item em {
+  right: 10px;
+}
+.ce-meter {
+  display: grid;
+  gap: 6px;
+  margin-top: 4px;
+}
+.ce-meter-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border-light);
+}
+.ce-meter-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--brand);
+  transition: width 0.35s var(--ease);
+}
+.ce-meter span {
+  color: var(--text-3);
+  font-size: 11px;
+}
+
+/* ---- Harness Engineering：失败证据、环境支持与可验证结果 ---- */
+.harness-stage-choices,
+.hitl-stage-choices {
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.harness-caseboard {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--bg);
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--text) 5%, transparent);
+}
+.harness-caseboard > header {
+  min-height: 74px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 9px 14px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-soft);
+}
+.harness-caseboard > header > span,
+.harness-case-grid section > small,
+.hitl-booking > header small,
+.hitl-ticket > small,
+.hitl-decision > small {
+  color: var(--text-3);
+  font-size: 14px;
+  font-weight: 720;
+  letter-spacing: 0.035em;
+}
+.harness-caseboard > header > span {
+  color: var(--brand);
+}
+.harness-caseboard > header strong {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.harness-caseboard > header > small {
+  color: var(--text-3);
+  font-size: 14px;
+  text-align: right;
+}
+.harness-case-grid {
+  min-height: 300px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr) minmax(0, 0.8fr);
+}
+.harness-case-grid > section {
+  min-width: 0;
+  padding: 18px;
+}
+.harness-failure {
+  border-right: 1px solid var(--border-light);
+  background: color-mix(in srgb, var(--red-light) 42%, var(--bg));
+}
+.harness-support {
+  border-right: 1px solid var(--border-light);
+}
+.harness-proof {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  background: color-mix(in srgb, var(--green-light) 36%, var(--bg));
+}
+.harness-case-grid section > small {
+  display: block;
+  margin-bottom: 13px;
+}
+.harness-failure ul {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.harness-failure li {
+  position: relative;
+  padding-left: 17px;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.harness-failure li::before {
+  position: absolute;
+  top: 0.68em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #dc2626;
+  content: "";
+}
+.harness-failure pre {
+  margin: 0;
+  padding: 11px 12px;
+  overflow: auto;
+  border: 1px solid color-mix(in srgb, #dc2626 14%, var(--border-light));
+  border-radius: 8px;
+  color: var(--text-2);
+  background: var(--bg);
+  font:
+    600 14px/1.6 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  white-space: pre-wrap;
+}
+.harness-artifact-list {
+  display: grid;
+  gap: 8px;
+}
+.harness-artifact-list code {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: var(--text-2);
+  background: var(--brand-light);
+  font:
+    640 14px/1.45 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.harness-artifact-list code i {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--on-brand);
+  background: var(--brand);
+  font-size: 11px;
+  font-style: normal;
+}
+.harness-support > p {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-light);
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.harness-support > p b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--brand);
+  font-size: 14px;
+  letter-spacing: 0.035em;
+}
+.harness-proof > i {
+  margin: 14px 0 15px;
+  color: var(--green);
+  font-size: 34px;
+}
+.harness-proof > strong {
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.4;
+}
+.harness-proof > p {
+  margin: 9px 0 0;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.6;
+}
+

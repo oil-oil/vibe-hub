@@ -1,0 +1,481 @@
+/* ---- 技术栈大类新增词条目录卡片（与详情图解同源的精简预览） ---- */
+
+/* Lockfile */
+.tc-lockfile {
+  display: grid;
+  gap: 7px;
+}
+.tc-lock-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr);
+  align-items: center;
+  gap: 6px;
+}
+.tc-lock-row > i {
+  color: var(--brand);
+  font-style: normal;
+}
+.tc-lock-spec,
+.tc-lock-pin {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.tc-lock-pin {
+  background: var(--brand-light);
+}
+.tc-lock-spec small,
+.tc-lock-pin small {
+  color: var(--text-3);
+  font-size: 9px;
+}
+.tc-lock-spec code,
+.tc-lock-pin code {
+  overflow: hidden;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tc-lock-pin code {
+  color: var(--brand);
+  font-weight: 650;
+}
+.tc-lock-pin em {
+  color: var(--text-2);
+  font-size: 9px;
+  font-style: normal;
+}
+.tc-lock-machines {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tc-lock-machines span {
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: var(--green);
+  background: var(--green-light);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Monorepo */
+.tc-monorepo {
+  display: grid;
+  gap: 7px;
+}
+.tc-mono-repo {
+  display: grid;
+  gap: 6px;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+}
+.tc-mono-repo > small {
+  color: var(--text-3);
+  font-size: 9px;
+  font-weight: 700;
+}
+.tc-mono-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.tc-mono-grid span {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-soft);
+  color: var(--text-2);
+  font-size: 10px;
+  text-align: center;
+}
+.tc-mono-shared {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  color: var(--brand);
+  background: var(--brand-light);
+}
+.tc-mono-shared b {
+  font-size: 10px;
+}
+.tc-mono-shared em {
+  font-size: 9px;
+  font-style: normal;
+}
+
+/* Runtime */
+.tc-runtime {
+  display: grid;
+  gap: 7px;
+}
+.tc-rt-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.tc-rt-cols section {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.tc-rt-cols small {
+  color: var(--text-3);
+  font-size: 9px;
+}
+.tc-rt-cols code {
+  padding: 3px 6px;
+  border-radius: 5px;
+  font-size: 10px;
+}
+.tc-rt-cols code.ok {
+  color: var(--green);
+  background: var(--green-light);
+}
+.tc-rt-cols code.bad {
+  color: var(--red);
+  background: var(--red-light);
+}
+
+/* Hydration */
+.tc-hydration {
+  display: grid;
+  gap: 7px;
+}
+.tc-hyd-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+.tc-hyd-flow > i {
+  color: var(--brand);
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 700;
+}
+.tc-hyd-html,
+.tc-hyd-live {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.tc-hyd-live {
+  background: var(--green-light);
+}
+.tc-hyd-html small,
+.tc-hyd-live small {
+  color: var(--text-3);
+  font-size: 9px;
+}
+.tc-hyd-html span,
+.tc-hyd-live span {
+  font-size: 10px;
+  font-weight: 600;
+}
+.tc-hyd-html em {
+  color: var(--text-3);
+  font-size: 9px;
+  font-style: normal;
+}
+.tc-hyd-live em {
+  color: var(--green);
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 650;
+}
+
+/* Headless UI */
+.tc-headless {
+  display: grid;
+  gap: 7px;
+}
+.tc-hl-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) auto minmax(0, 0.9fr);
+  align-items: center;
+  gap: 6px;
+}
+.tc-hl-stack > i {
+  color: var(--text-3);
+  font-style: normal;
+  font-weight: 700;
+}
+.tc-hl-logic,
+.tc-hl-skin {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.tc-hl-logic {
+  background: var(--brand-light);
+}
+.tc-hl-logic small,
+.tc-hl-skin small {
+  color: var(--text-3);
+  font-size: 9px;
+}
+.tc-hl-logic code {
+  color: var(--brand);
+  font-size: 9px;
+  font-weight: 650;
+}
+.tc-hl-skin {
+  grid-template-columns: 1fr 1fr;
+}
+.tc-hl-skin small {
+  grid-column: 1 / -1;
+}
+.tc-hl-skin span {
+  padding: 3px 5px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg-soft);
+  color: var(--text-2);
+  font-size: 9px;
+  text-align: center;
+}
+
+/* ---- 技术栈新增词条交互工作台补充样式 ---- */
+
+.texp-stage .scene-controls {
+  flex-wrap: wrap;
+}
+.texp-panel {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.texp-code-btn {
+  width: 100%;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 5px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.texp-code-btn:hover {
+  color: var(--brand);
+}
+.texp-code-btn.on {
+  color: var(--text);
+  font-weight: 650;
+}
+.texp-outcome-box {
+  width: min(320px, 100%);
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+.texp-outcome-box small {
+  color: var(--text-3);
+  font-size: 14px;
+}
+.texp-outcome-box strong {
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.texp-outcome-box.ok strong {
+  color: var(--green);
+}
+.texp-outcome-box.bad strong {
+  color: var(--red);
+}
+
+.texp-article-card {
+  width: min(300px, 100%);
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.texp-article-head {
+  display: grid;
+  gap: 4px;
+}
+.texp-article-head b {
+  font-size: 16px;
+}
+.texp-article-head span {
+  color: var(--text-3);
+  font-size: 14px;
+}
+.texp-article-head span.bad {
+  color: var(--red);
+  font-weight: 600;
+}
+.texp-bookmark-btn {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--bg-soft);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.texp-bookmark-btn.saved {
+  border-color: transparent;
+  color: var(--on-brand);
+  background: var(--brand);
+}
+.texp-bookmark-btn.inert {
+  opacity: 0.72;
+}
+
+.texp-hl-demo {
+  width: min(260px, 100%);
+  display: grid;
+  gap: 6px;
+}
+.texp-hl-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.texp-hl-menu {
+  display: grid;
+  gap: 2px;
+}
+.texp-hl-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+}
+.texp-hl-menu button em {
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* Skin 0: Unstyled primitive */
+.texp-hl-demo.skin-raw .texp-hl-trigger,
+.texp-hl-demo.skin-raw .texp-hl-menu button {
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  color: var(--text);
+  background: transparent;
+}
+.texp-hl-demo.skin-raw .texp-hl-menu {
+  padding: 4px;
+  border: 1px dashed var(--border);
+}
+.texp-hl-demo.skin-raw .texp-hl-menu button.is-focused {
+  text-decoration: underline;
+}
+
+/* Skin 1: Minimal light */
+.texp-hl-demo.skin-light .texp-hl-trigger {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  background: var(--bg);
+  font-weight: 600;
+}
+.texp-hl-demo.skin-light .texp-hl-menu {
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--text) 8%, transparent);
+}
+.texp-hl-demo.skin-light .texp-hl-menu button {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--text-2);
+  background: transparent;
+}
+.texp-hl-demo.skin-light .texp-hl-menu button.is-focused {
+  color: var(--brand);
+  background: var(--brand-light);
+}
+
+/* Skin 2: Compact dark */
+.texp-hl-demo.skin-dark .texp-hl-trigger {
+  padding: 9px 12px;
+  border: 1px solid #303646;
+  border-radius: 9px;
+  color: #eef2ff;
+  background: #171a22;
+  font-weight: 600;
+}
+.texp-hl-demo.skin-dark .texp-hl-menu {
+  padding: 5px;
+  border: 1px solid #303646;
+  border-radius: 10px;
+  background: #171a22;
+}
+.texp-hl-demo.skin-dark .texp-hl-menu button {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  color: #c8d2ec;
+  background: transparent;
+}
+.texp-hl-demo.skin-dark .texp-hl-menu button.is-focused {
+  color: #ffffff;
+  background: #2b3245;
+}
+
+@media (max-width: 720px) {
+  .texp-stage .workbench-grid.two-region,
+  .texp-stage .workbench-grid.three-region,
+  .texp-stage .same-task-compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .tc-lock-row,
+  .tc-hyd-flow,
+  .tc-hl-stack,
+  .tc-rt-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tc-lock-row > i,
+  .tc-hyd-flow > i,
+  .tc-hl-stack > i {
+    text-align: center;
+  }
+}

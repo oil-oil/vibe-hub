@@ -1,0 +1,194 @@
+.practice-page {
+  width: min(1440px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.practice-question {
+  min-height: calc(100svh - var(--site-nav-height));
+  display: flex;
+  flex-direction: column;
+}
+
+.practice-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+.practice-intro {
+  min-height: calc(100vh - 180px);
+  display: grid;
+  grid-template-columns: minmax(320px, 0.76fr) minmax(460px, 1.24fr);
+  align-items: center;
+  gap: clamp(44px, 7vw, 96px);
+}
+
+.practice-intro-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.practice-intro-copy h1,
+.practice-result-head h1 {
+  margin: 16px 0 18px;
+  font-size: clamp(34px, 4.4vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.practice-intro-copy > p,
+.practice-result-head > p {
+  max-width: 600px;
+  color: var(--text-2);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.practice-intro-copy > small {
+  max-width: 480px;
+  margin-top: 16px;
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.practice-intro-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 24px 0 26px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.practice-intro-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.practice-primary-action,
+.practice-secondary-action,
+.practice-text-action,
+.practice-run-back {
+  border: 0;
+  font: inherit;
+}
+
+.practice-primary-action,
+.practice-secondary-action {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 650;
+  transition:
+    transform 0.2s var(--ease),
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.practice-primary-action {
+  color: var(--on-brand);
+  background: var(--brand);
+}
+
+.practice-primary-action:hover {
+  background: var(--brand-hover);
+}
+
+.practice-secondary-action {
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.practice-secondary-action:hover {
+  border-color: color-mix(in srgb, var(--brand) 34%, var(--border));
+  background: var(--bg-hover);
+}
+
+.practice-primary-action:focus-visible,
+.practice-secondary-action:focus-visible,
+.practice-text-action:focus-visible,
+.practice-run-back:focus-visible,
+.practice-option:focus-visible,
+.practice-review-item:focus-visible,
+.practice-term-open:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--brand) 24%, transparent);
+  outline-offset: 3px;
+}
+
+.practice-intro-visual {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  box-shadow: none;
+}
+
+.practice-detail-lock,
+.practice-detail-loading {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  border-radius: 10px;
+  color: var(--text-2);
+}
+
+.practice-detail-lock {
+  position: absolute;
+  inset: var(--practice-detail-frame);
+  gap: 12px;
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      color-mix(in srgb, var(--brand) 8%, transparent),
+      transparent 34%
+    ),
+    color-mix(in srgb, var(--text) 4.5%, var(--bg));
+}
+
+.practice-detail-lock > i {
+  font-size: 24px;
+}
+
+.practice-detail-lock > span {
+  font-size: 12px;
+}
+
+.practice-intro-visual {
+  transform: rotate(0.8deg);
+}
+
+.practice-intro-visual .dh-demo {
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: clamp(22px, 4vw, 48px);
+  background:
+    radial-gradient(
+      circle at 18% 14%,
+      color-mix(in srgb, var(--brand) 7%, transparent),
+      transparent 34%
+    ),
+    var(--bg-soft);
+}
+
+.practice-intro-visual .dh-demo-viewport,
+.practice-intro-visual .dh-demo-inner {
+  display: contents;
+}
+

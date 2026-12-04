@@ -1,0 +1,662 @@
+/* 技术债：还债前后的文件关系与四步案例。 */
+
+.debt-scene .debt-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 0.7fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.debt-state {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.debt-state small {
+  color: var(--text-3);
+  font-size: 13px;
+}
+.debt-files {
+  display: grid;
+  gap: 4px;
+}
+.debt-files span {
+  padding: 5px 9px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg-soft);
+  color: var(--text-2);
+  font:
+    600 12px/1.4 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.debt-component {
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border: 1px dashed var(--border);
+  border-radius: 9px;
+  background: var(--bg-soft);
+  text-align: center;
+}
+.debt-component b {
+  font-size: 15px;
+}
+.debt-component span {
+  color: var(--text-3);
+  font-size: 12px;
+}
+.debt-state.before.on {
+  border-color: color-mix(in srgb, var(--red) 35%, var(--border));
+  background: var(--red-light);
+}
+.debt-state.after.on {
+  border-color: color-mix(in srgb, var(--green) 40%, var(--border));
+  background: var(--green-light);
+}
+.debt-state.after.on .debt-component {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--green) 45%, var(--border));
+  background: var(--bg);
+}
+.debt-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.debt-steps li > button {
+  width: 100%;
+  min-height: 88px;
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  cursor: pointer;
+  text-align: left;
+}
+.debt-steps li > button:hover {
+  border-color: color-mix(in srgb, var(--brand) 35%, var(--border));
+}
+.debt-steps li.current > button {
+  border-color: color-mix(in srgb, var(--brand) 50%, var(--border));
+  background: var(--brand-light);
+}
+.debt-steps li.complete > button > span {
+  background: var(--green);
+}
+.debt-steps li > button > span {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 700;
+}
+.debt-steps li.current > button > span {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.debt-steps li > button strong {
+  font-size: 14px;
+}
+.debt-steps li > button p {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.ai-card-debt {
+  align-items: stretch;
+  justify-content: center;
+}
+.ai-card-debt .aic-debt-before,
+.ai-card-debt .aic-debt-after {
+  display: grid;
+  gap: 3px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg-soft);
+}
+.ai-card-debt .aic-debt-before b {
+  font-size: 12px;
+  color: var(--text-2);
+}
+.ai-card-debt .aic-debt-after {
+  border-color: color-mix(in srgb, var(--green) 35%, var(--border));
+  background: var(--green-light);
+}
+.ai-card-debt .aic-debt-after b {
+  font-size: 12px;
+  color: var(--green);
+}
+.ai-card-debt .aic-debt-arrow {
+  color: var(--text-3);
+  font-size: 10px;
+  text-align: center;
+}
+
+@media (max-width: 620px) {
+  .debt-scene .debt-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .debt-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 用户画像：画像卡片与对应页面文案。 */
+
+.persona-scene .persona-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.persona-card,
+.persona-page {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.persona-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-soft);
+}
+.persona-card-head b {
+  font-size: 14px;
+}
+.persona-card-head span {
+  color: var(--text-3);
+  font-size: 12px;
+}
+.persona-card-rows {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 12px;
+}
+.persona-card-rows span {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+.persona-card-rows i {
+  flex: 0 0 34px;
+  color: var(--text-3);
+  font-style: normal;
+  font-size: 12px;
+}
+.persona-arrow {
+  align-self: center;
+  color: var(--text-3);
+  font-size: 20px;
+  font-weight: 750;
+}
+.persona-page-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-soft);
+}
+.persona-page-head i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+.persona-page-head span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    600 12px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: var(--text-2);
+}
+.persona-page-body {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 16px 14px;
+}
+.persona-page-body strong {
+  color: var(--brand);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.persona-page-body .mk-line {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--border-light);
+}
+.persona-note {
+  margin: 0;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border-light);
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ai-card-persona .aic-persona-card {
+  display: grid;
+  gap: 7px;
+  padding: 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: var(--bg-soft);
+}
+.ai-card-persona .aic-persona-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.ai-card-persona .aic-persona-head b {
+  font-size: 12px;
+}
+.ai-card-persona .aic-persona-head span {
+  color: var(--text-3);
+  font-size: 10px;
+}
+.ai-card-persona .aic-persona-rows {
+  display: grid;
+  gap: 4px;
+}
+.ai-card-persona .aic-persona-rows span {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-2);
+}
+.ai-card-persona .aic-persona-rows i {
+  flex: 0 0 30px;
+  color: var(--text-3);
+  font-style: normal;
+}
+
+@media (max-width: 620px) {
+  .persona-scene .persona-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .persona-arrow {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+}
+
+/* 可点击原型：三页流程在不同阶段的走查能力。 */
+
+.proto-scene .proto-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.proto-page {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.proto-page-head {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-soft);
+}
+.proto-page-head b {
+  font-size: 14px;
+}
+.proto-page-body {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 12px;
+}
+.proto-page-body .mk-line {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--border-light);
+}
+.proto-next {
+  justify-self: start;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--brand) 40%, var(--border));
+  border-radius: 999px;
+  background: var(--brand-light);
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 600;
+}
+.proto-page.is-active {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 20%, transparent);
+}
+.proto-active-pill {
+  float: right;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--brand-light);
+  color: var(--brand);
+}
+.proto-hint-text {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+.proto-verdict {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+.proto-verdict strong {
+  font-size: 15px;
+}
+.proto-verdict p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.ai-card-prototype .aic-proto-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.ai-card-prototype .aic-proto-flow > span {
+  padding: 5px 9px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg-soft);
+  font-size: 11px;
+}
+.ai-card-prototype .aic-proto-flow > span.ok {
+  border-color: color-mix(in srgb, var(--green) 35%, var(--border));
+  background: var(--green-light);
+  color: var(--green);
+}
+.ai-card-prototype .aic-proto-flow > i {
+  color: var(--text-3);
+  font-style: normal;
+  font-size: 11px;
+}
+
+@media (max-width: 560px) {
+  .proto-scene .proto-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 埋点：页面按钮与统计后台的事件记录。 */
+
+.track-scene {
+  min-width: 0;
+  container: tracking-stage / inline-size;
+}
+
+.track-scene .track-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.track-page {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.track-page-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-soft);
+}
+.track-page-head i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+.track-page-head span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font:
+    600 14px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: var(--text-2);
+}
+.track-page-body {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 16px 14px;
+}
+.track-page-body .mk-line {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--border-light);
+}
+.track-cta {
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--brand);
+  color: var(--on-brand);
+  min-height: 44px;
+  max-width: 100%;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.track-cta:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+.track-cta:hover {
+  filter: brightness(1.05);
+}
+.track-page-body small {
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.track-arrow {
+  align-self: center;
+  color: var(--text-3);
+  font-size: 20px;
+  font-weight: 750;
+}
+.track-backend {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.track-backend-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-soft);
+}
+.track-backend-head b {
+  font-size: 16px;
+}
+.track-backend-head span {
+  color: var(--text-2);
+  font-size: 14px;
+}
+.track-backend-rows {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 12px;
+}
+.track-backend-row {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: var(--bg-soft);
+}
+.track-backend-row i {
+  min-width: 0;
+  color: var(--text-2);
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.track-backend-row code {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-2);
+  font:
+    500 16px/1.6 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.track-backend.on {
+  border-color: color-mix(in srgb, var(--green) 40%, var(--border));
+}
+.track-backend.on .track-backend-row code {
+  color: var(--green);
+}
+
+.track-scene .scene-controls {
+  flex-wrap: wrap;
+  padding: 0 12px 12px;
+}
+.track-scene .scene-controls button {
+  min-height: 44px;
+  max-width: 100%;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.track-scene .scene-caption {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.ai-card-tracking .aic-track-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.ai-card-tracking .aic-track-flow > span {
+  padding: 5px 9px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg-soft);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.ai-card-tracking .aic-track-btn {
+  border-color: color-mix(in srgb, var(--brand) 40%, var(--border));
+  background: var(--brand-light);
+  color: var(--brand);
+  font-weight: 600;
+}
+.ai-card-tracking .aic-track-flow > i {
+  color: var(--text-3);
+  font-style: normal;
+  font-size: 11px;
+}
+.ai-card-tracking .aic-track-flow > b {
+  font-size: 12px;
+}
+
+@media (max-width: 620px) {
+  .track-scene .track-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .track-arrow {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+}
+
+@container tracking-stage (max-width: 600px) {
+  .track-scene .track-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .track-arrow {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+}
+

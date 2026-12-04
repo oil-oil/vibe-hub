@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.next-*/
+.next-verify.log
+out/
+.DS_Store
+.learn-count.json
+.env*
+!.env.example
+.vercel
+tmp/
+scratch/
+next-env.d.ts
+*.tsbuildinfo
+outputs/

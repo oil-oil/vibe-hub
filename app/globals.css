@@ -1,0 +1,16 @@
+@import "../site/styles/global/01-shell-chrome.css";
+@import "../site/styles/global/02-live-demo-controls.css";
+@import "../site/styles/global/03-mini-diagram-primitives.css";
+@import "../site/styles/global/04-catalog-grid-and-detail-page.css";
+@import "../site/styles/global/05-catalog-additions-and-responsive.css";
+@import "../site/styles/global/06-demo-buttons-and-basic-inputs.css";
+@import "../site/styles/global/07-demo-advanced-inputs.css";
+@import "../site/styles/global/08-demo-data-display.css";
+@import "../site/styles/global/09-demo-feedback.css";
+@import "../site/styles/global/10-demo-navigation.css";
+@import "../site/styles/global/11-search-mobile-and-polish.css";
+@import "../site/styles/global/12-css-only-interactions.css";
+@import "../site/styles/global/13-topbar-theme-and-skill-nav.css";
+@import "../site/styles/global/14-wordmark-sidebar-and-catalog.css";
+@import "../site/styles/global/15-not-found-design-and-agent-prompt.css";
+@import "../site/styles/global/16-scaled-preview-mobile-and-cursor.css";

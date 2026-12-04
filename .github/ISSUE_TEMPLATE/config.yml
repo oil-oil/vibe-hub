@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Advisory / 安全漏洞私密报告
+    url: https://github.com/oil-oil/vibe-hub/security/advisories/new
+    about: Report security vulnerabilities privately instead of opening a public issue. / 请通过私密通道报告安全问题，勿公开披露。

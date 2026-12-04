@@ -1,0 +1,505 @@
+/* 超时：等待上限与响应到达的先后关系。 */
+
+.wf-card .wf-timeout-mini {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+.wf-card .wf-timeout-mini-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wf-card .wf-timeout-mini-head b {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+}
+.wf-card .wf-timeout-mini-head code {
+  color: var(--red);
+  font-size: 10px;
+}
+.wf-card .wf-timeout-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border-light);
+}
+.wf-card .wf-timeout-track .fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 60%;
+  border-radius: 999px;
+  background: var(--brand);
+}
+.wf-card .wf-timeout-track .fill.slow {
+  background: var(--warning);
+}
+.wf-card .wf-timeout-track .limit {
+  position: absolute;
+  top: -16px;
+  transform: translateX(-50%);
+  color: var(--text-3);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.wf-timeout-window {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.wf-timeout-page {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.wf-timeout-page strong {
+  font-size: 15px;
+}
+.wf-timeout-note {
+  padding: 10px 12px;
+  border: 1px solid var(--border-light);
+  border-radius: 9px;
+  background: var(--bg-soft);
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wf-timeout-page button {
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 16px;
+  font-weight: 600;
+}
+.wf-timeout-page button[aria-disabled="true"] {
+  opacity: 0.85;
+}
+.wf-timeout-page small {
+  color: var(--text-3);
+  font-size: 14px;
+}
+.wf-timeout-timeline {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+.wf-timeout-timeline-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wf-timeout-timeline-head span {
+  color: var(--text-2);
+  font-size: 14px;
+}
+.wf-timeout-timeline .wf-timeout-track {
+  position: relative;
+  height: 10px;
+  margin-top: 20px;
+  border: 1px solid var(--border-light);
+  background: var(--bg);
+}
+.wf-timeout-timeline .wf-timeout-track .fill {
+  background: var(--brand);
+  opacity: 0.9;
+}
+.wf-timeout-timeline .wf-timeout-track .limit {
+  position: absolute;
+  top: -20px;
+  transform: translateX(-50%);
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.wf-timeout-timeline .wf-timeout-track .limit::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  width: 2px;
+  height: 14px;
+  transform: translateX(-50%);
+  background: var(--red);
+}
+.wf-timeout-timeline .wf-timeout-track .response {
+  position: absolute;
+  bottom: -22px;
+  transform: translateX(-50%);
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.wf-timeout-timeline .wf-timeout-track .response::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  width: 2px;
+  height: 14px;
+  transform: translateX(-50%);
+  background: var(--green);
+}
+.wf-timeout-verdict {
+  margin: 8px 0 0;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.wf-timeout-verdict.fail {
+  color: var(--red);
+}
+.wf-timeout-verdict.ok {
+  color: var(--green);
+}
+
+@media (max-width: 620px) {
+  .wf-timeout-window {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Node.js：同一份 .js 文件在浏览器与 Node.js 的不同结果。 */
+
+.wf-card .wf-node-mini {
+  width: 100%;
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+.wf-card .wf-node-mini-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wf-card .wf-node-mini-head b {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+}
+.wf-card .wf-node-mini-head code {
+  color: var(--brand);
+  font-size: 10px;
+}
+.wf-card .wf-node-mini-lines {
+  display: grid;
+  gap: 3px;
+  font:
+    600 10px/1.6 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.wf-card .wf-node-mini-lines .ok {
+  color: var(--green);
+}
+
+.wf-node-window {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.wf-node-file,
+.wf-node-browser,
+.wf-node-terminal {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.wf-node-file-head,
+.wf-node-terminal-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-soft);
+}
+.wf-node-file-head b {
+  font-size: 14px;
+}
+.wf-node-terminal-head i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+}
+.wf-node-terminal-head b {
+  margin-left: 4px;
+  color: var(--text-3);
+  font-size: 14px;
+  font-weight: 600;
+}
+.wf-node-file pre,
+.wf-node-browser pre,
+.wf-node-terminal pre {
+  flex: 1;
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  color: var(--text-2);
+  font:
+    600 16px/1.8 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  white-space: pre;
+}
+.wf-node-url {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-soft);
+}
+.wf-node-url i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+.wf-node-url span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    600 16px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  color: var(--text-2);
+}
+.wf-node-browser small,
+.wf-node-terminal small {
+  padding: 9px 12px;
+  border-top: 1px solid var(--border-light);
+  color: var(--text-3);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.wf-node-arrow {
+  align-self: center;
+  color: var(--text-3);
+  font-size: 20px;
+  font-weight: 750;
+}
+
+@media (max-width: 620px) {
+  .wf-node-window {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wf-node-arrow {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+}
+
+/* 依赖：文件树 + 终端，安装前后 node_modules 出现或缺失。 */
+
+.wf-card .wf-dep-mini {
+  width: 100%;
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+.wf-card .wf-dep-mini-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wf-card .wf-dep-mini-head b {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+}
+.wf-card .wf-dep-mini-head code {
+  color: var(--brand);
+  font-size: 10px;
+}
+.wf-card .wf-dep-mini-tree {
+  display: grid;
+  gap: 3px;
+  padding-left: 10px;
+  font:
+    600 10px/1.6 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.wf-card .wf-dep-mini-tree i {
+  color: var(--text-3);
+  font-style: normal;
+  font-weight: 400;
+}
+.wf-card .wf-dep-mini-tree .ok {
+  color: var(--green);
+}
+
+.wf-dep-window {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.wf-dep-tree,
+.wf-dep-terminal {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.wf-dep-tree-head,
+.wf-dep-terminal-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-soft);
+}
+.wf-dep-tree-head b {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+}
+.wf-dep-tree-head span {
+  margin-left: auto;
+  color: var(--text-3);
+  font-size: 14px;
+}
+.wf-dep-terminal-head i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+}
+.wf-dep-terminal-head b {
+  margin-left: 4px;
+  color: var(--text-3);
+  font-size: 14px;
+  font-weight: 600;
+}
+.wf-dep-tree-body {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 12px;
+}
+.wf-dep-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--bg-soft);
+}
+.wf-dep-tree-row i {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 10px;
+  border: 1px solid #8c959f;
+  border-radius: 2px;
+}
+.wf-dep-tree-row.folder i,
+.wf-dep-tree-row.dep i {
+  width: 12px;
+  height: 9px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--border);
+}
+.wf-dep-tree-row.dep.on i {
+  background: var(--green);
+}
+.wf-dep-tree-row code {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-2);
+  font:
+    600 16px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.wf-dep-tree-row small {
+  margin-left: auto;
+  color: var(--text-3);
+  font-size: 14px;
+  text-align: right;
+}
+.wf-dep-tree-row.dep.on {
+  border-color: color-mix(in srgb, var(--green) 35%, var(--border));
+  background: var(--green-light);
+}
+.wf-dep-tree-row.dep.on code {
+  color: var(--green);
+}
+.wf-dep-terminal pre {
+  flex: 1;
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  color: var(--text-2);
+  font:
+    600 16px/1.8 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  white-space: pre;
+}
+.wf-dep-terminal small {
+  padding: 9px 12px;
+  border-top: 1px solid var(--border-light);
+  color: var(--text-3);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 620px) {
+  .wf-dep-window {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+

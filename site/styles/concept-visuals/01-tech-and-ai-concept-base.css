@@ -1,0 +1,236 @@
+/* 技术栈与 AI 概念页：一个真实工作面承载一个核心结论。 */
+
+.special-detail {
+  display: block;
+}
+.inline-code {
+  padding: 0.08em 0.32em;
+  border-radius: 4px;
+  color: var(--text);
+  background: var(--bg-soft);
+  font:
+    0.9em/1.4 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.special-section {
+  margin: 0 0 46px;
+}
+.concept-visual-section {
+  margin-top: 32px;
+}
+
+.concept-stage {
+  position: relative;
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background:
+    linear-gradient(color-mix(in srgb, var(--text) 2.4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--text) 2.4%, transparent) 1px, transparent 1px),
+    var(--bg);
+  background-size: 24px 24px;
+  outline: none;
+}
+.concept-stage:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent);
+}
+
+.scene-controls,
+.step-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.scene-controls button,
+.step-buttons button {
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-2);
+  background: var(--bg);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.scene-controls button:hover,
+.step-buttons button:hover:not(:disabled) {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--brand) 32%, var(--border));
+}
+.scene-controls button.on {
+  color: var(--brand);
+  border-color: color-mix(in srgb, var(--brand) 34%, var(--border));
+  background: var(--brand-light);
+}
+.scene-controls button:focus-visible,
+.step-buttons button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.scene-controls.compact {
+  margin: 16px 0 0;
+}
+.step-buttons {
+  margin: 18px 0 0;
+}
+.step-buttons span {
+  min-width: 42px;
+  text-align: center;
+  color: var(--text-3);
+  font-size: 11px;
+}
+.step-buttons button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.workbench-grid {
+  display: grid;
+  gap: 14px;
+  align-items: stretch;
+}
+.workbench-grid.two-region {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+}
+.workbench-grid.three-region {
+  grid-template-columns: minmax(130px, 0.55fr) minmax(250px, 1.05fr) minmax(240px, 1fr);
+}
+
+.real-editor,
+.real-browser,
+.real-terminal {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--text) 5%, transparent);
+}
+.real-editor-head,
+.real-browser-bar,
+.real-terminal > div {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 11px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-soft);
+}
+.real-editor-head > span,
+.real-browser-bar > i,
+.real-terminal > div > i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border);
+}
+.real-editor-head b,
+.real-terminal > div b {
+  margin-left: 5px;
+  color: var(--text-3);
+  font:
+    600 11px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.real-code {
+  padding: 14px 0;
+  color: var(--text-2);
+  font:
+    500 12px/1.65 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.real-code > div {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  padding: 2px 12px 2px 0;
+  transition: background 0.2s ease;
+}
+.real-code > div i {
+  color: var(--text-3);
+  text-align: center;
+  font-style: normal;
+  user-select: none;
+}
+.real-code > div code {
+  overflow-wrap: anywhere;
+}
+.real-code > div.active {
+  color: var(--text);
+  background: color-mix(in srgb, var(--brand) 8%, transparent);
+}
+.real-code > div.active::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--brand);
+}
+.real-code > div.error code {
+  text-decoration: underline wavy #dc2626 1.5px;
+  text-underline-offset: 3px;
+}
+
+.real-browser-bar span {
+  flex: 1;
+  margin-left: 5px;
+  padding: 4px 9px;
+  overflow: hidden;
+  border-radius: 5px;
+  color: var(--text-3);
+  background: var(--bg);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.real-browser-page {
+  min-height: 190px;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.real-browser-status {
+  min-height: 34px;
+  padding: 9px 12px;
+  border-top: 1px solid var(--border-light);
+  color: var(--text-2);
+  background: var(--bg-soft);
+  font-size: 11px;
+  text-align: center;
+}
+.real-terminal {
+  color: #dbe4ff;
+  background: #171a22;
+}
+.real-terminal > div {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: #20242e;
+}
+.real-terminal > div b {
+  color: #9aa6c2;
+}
+.real-terminal pre {
+  min-height: 120px;
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  color: #dbe4ff;
+  font:
+    500 11px/1.75 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  white-space: pre-wrap;
+}
+

@@ -1,0 +1,55 @@
+/* feedback module 场景样式 */
+
+/* ===== sceneUI 场景图辅助类(类名以条目 id 开头) ===== */
+/* Alert：页面内嵌提示条的场景底 */
+.alert-scene { display: flex; flex-direction: column; gap: 10px; background: var(--bg-soft); border-radius: 8px; padding: 12px 14px; }
+.alert-scene-card { background: var(--bg); border: 1px solid var(--border-light); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+
+/* Toast：顶部弹出轻提示的页面底 */
+.toast-scene {
+  position: relative; width: min(100%, 320px); min-width: min(100%, 220px); height: 128px;
+  border-radius: 8px; overflow: hidden; background: var(--bg); border: 1px solid var(--border-light);
+  box-sizing: border-box;
+}
+.toast-fly { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); box-shadow: var(--shadow-float); z-index: 2; }
+.toast-scene-body { position: absolute; inset: 0; padding: 46px 16px 0; display: flex; flex-direction: column; gap: 8px; }
+
+/* Notification：右上角滑入通知的页面底 */
+.notif-scene {
+  position: relative; width: min(100%, 320px); min-width: min(100%, 220px); height: 140px;
+  border-radius: 8px; overflow: hidden; background: var(--bg-soft);
+  box-sizing: border-box;
+}
+.notif-scene .notification-card { position: absolute; top: 10px; right: 10px; width: 258px; max-width: calc(100% - 20px); box-shadow: var(--shadow-float); z-index: 2; }
+
+/* Modal：遮罩 + 居中弹窗 */
+.modal-scene {
+  position: relative; width: min(100%, 320px); min-width: min(100%, 220px); height: 152px;
+  border-radius: 8px; overflow: hidden; background: var(--bg-soft);
+  box-sizing: border-box;
+}
+.modal-scene .modal-card { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 280px; max-width: calc(100% - 28px); z-index: 2; }
+
+/* Drawer：贴边抽屉 */
+.drawer-sc {
+  position: relative; width: min(100%, 320px); min-width: min(100%, 220px); height: 158px;
+  border-radius: 8px; overflow: hidden; background: var(--bg-soft);
+  box-sizing: border-box;
+}
+.drawer-box { position: absolute; top: 0; bottom: 0; right: 0; width: 56%; background: var(--bg); box-shadow: -4px 0 14px rgba(29,33,41,.12); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; z-index: 2; }
+.drawer-box.is-left { right: auto; left: 0; box-shadow: 4px 0 14px rgba(29,33,41,.12); }
+
+/* Popconfirm / Popover / Tooltip：气泡与触发行 */
+.popconfirm-scene { display: flex; flex-direction: column; align-items: center; padding: 4px 0; }
+.popover-scene { display: flex; flex-direction: column; padding: 0; }
+.popover-arrow-up { width: 0; height: 0; border: 6px solid transparent; border-bottom-color: #fff; filter: drop-shadow(0 -2px 1px rgba(29,33,41,.06)); }
+.tooltip-scene { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0; }
+
+/* Progress：白卡容器 */
+.progress-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-card); }
+
+/* Skeleton：白底页面框 */
+.skeleton-frame { background: var(--bg); border: 1px solid var(--border-light); border-radius: 8px; padding: 12px 14px; }
+
+/* Result：整页结果 */
+.result-scene { padding: 4px 0; }

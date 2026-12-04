@@ -1,0 +1,35 @@
+name: Content or Translation Fix / 内容或翻译勘误
+description: Report an unclear explanation, inaccurate fact, or translation issue / 反馈词条解释不清、事实偏差或中英文翻译问题
+title: "[Content] "
+labels: ["content-fix"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Term ID or Page URL / 术语 ID 或页面路径
+      description: e.g., `hover`, `/en/hover`, or `/anti-ai-flavor`
+      placeholder: "/hover"
+    validations:
+      required: true
+  - type: dropdown
+    id: locale
+    attributes:
+      label: Language / 涉及语言
+      options:
+        - Chinese (中文)
+        - English
+        - Both (中英文)
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What is unclear or inaccurate? / 问题描述
+      description: Quote the current text and explain what feels misleading, incomplete, or inconsistent.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested Wording & Source / 修改建议与依据
+      description: Optional suggested phrasing and any supporting documentation links.

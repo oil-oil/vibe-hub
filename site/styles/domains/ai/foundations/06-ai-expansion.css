@@ -1,0 +1,568 @@
+/* AI 扩展术语（prompt-caching / context-compaction / ai-eval / guardrail / embedding）列表缩略图与详情交互图解。 */
+
+.ai-card-visual:is(
+  .ai-card-prompt-caching,
+  .ai-card-context-compaction,
+  .ai-card-ai-eval,
+  .ai-card-guardrail,
+  .ai-card-embedding
+) {
+  min-width: 0;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  container: ai-expansion-card / inline-size;
+}
+.ai-card-visual:is(
+    .ai-card-prompt-caching,
+    .ai-card-context-compaction,
+    .ai-card-ai-eval,
+    .ai-card-guardrail,
+    .ai-card-embedding
+  )
+  :is(div, span, b, strong, code, i, em, li) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ai-card-visual:is(
+    .ai-card-prompt-caching,
+    .ai-card-context-compaction,
+    .ai-card-ai-eval,
+    .ai-card-guardrail,
+    .ai-card-embedding
+  )
+  :is(i, em) {
+  font-style: normal;
+}
+.ai-card-visual:is(
+    .ai-card-prompt-caching,
+    .ai-card-context-compaction,
+    .ai-card-ai-eval,
+    .ai-card-guardrail,
+    .ai-card-embedding
+  )
+  small {
+  font-size: 12px;
+  line-height: 1.4;
+}
+.ai-card-visual:is(
+    .ai-card-prompt-caching,
+    .ai-card-context-compaction,
+    .ai-card-ai-eval,
+    .ai-card-guardrail,
+    .ai-card-embedding
+  )
+  .aic-foot {
+  padding: 7px 8px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.catalog-layout
+  .card-demo:not(.scaled-preview)
+  > .card-demo-mount:has(
+    > :is(
+      .ai-card-prompt-caching,
+      .ai-card-context-compaction,
+      .ai-card-ai-eval,
+      .ai-card-guardrail,
+      .ai-card-embedding
+    )
+  ) {
+  zoom: 1;
+}
+
+/* 1. Prompt Caching 缩略图 */
+.aic-pc-prefix {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
+  gap: 6px;
+}
+.aic-pc-prefix > span {
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-weight: 600;
+  text-align: center;
+}
+.aic-pc-prefix .hit {
+  background: var(--brand-light);
+  color: var(--brand);
+}
+.aic-pc-prefix .fresh {
+  background: var(--bg-soft);
+  color: var(--text-2);
+}
+.aic-pc-meter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg);
+}
+.aic-pc-meter em {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+/* 2. Context Compaction 缩略图 */
+.aic-cc-before,
+.aic-cc-after {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg);
+}
+.aic-cc-after {
+  background: var(--brand-light);
+}
+.aic-cc-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+/* 3. AI Eval 缩略图 */
+.aic-ev-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.aic-ev-cases {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 5px;
+}
+.aic-ev-cases li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+  font-size: 12px;
+}
+
+/* 4. Guardrail 缩略图 */
+.aic-gr-lane {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.aic-gr-lane > span,
+.aic-gr-lane > b {
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+}
+.aic-gr-lane > span {
+  background: var(--brand-light);
+  color: var(--brand);
+  font-weight: 600;
+}
+.aic-gr-result {
+  display: grid;
+  gap: 3px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg);
+  text-align: center;
+}
+
+/* 5. Embedding 缩略图 */
+.aic-em-query {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  background: var(--bg);
+}
+.aic-em-query code {
+  margin-left: auto;
+  color: var(--text-3);
+  font-size: 11px;
+}
+.aic-em-matches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.aic-em-matches > span {
+  display: grid;
+  gap: 3px;
+  padding: 8px 9px;
+  border-radius: 7px;
+  background: var(--bg-soft);
+}
+.aic-em-matches > span em {
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+@container ai-expansion-card (max-width: 320px) {
+  .aic-pc-prefix,
+  .aic-em-matches {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- 详情交互图解公共样式（遵循克制中性容器与可读字号） ---- */
+.aie-stage {
+  display: grid;
+  gap: 16px;
+}
+.aie-stage .scene-controls {
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.aie-stage .scene-controls button {
+  font-size: 14px;
+  padding: 8px 14px;
+}
+.aie-kicker {
+  display: block;
+  color: var(--text-3);
+  font-size: 14px;
+  font-weight: 560;
+}
+.aie-caption {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.aie-disk-pill {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.aie-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+.aie-badge.is-ok,
+.aie-badge.is-pass {
+  color: var(--green);
+  background: color-mix(in srgb, var(--green) 11%, var(--bg));
+}
+.aie-badge.is-fail,
+.aie-badge.is-regressed {
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 11%, var(--bg));
+}
+
+/* Prompt Caching 详情 */
+.aie-prefix-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+.aie-prefix-block {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.aie-prefix-block strong {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.aie-prefix-block.is-hit {
+  background: var(--brand-light);
+}
+.aie-prefix-block.is-hit strong {
+  color: var(--brand);
+}
+.aie-prefix-block.is-miss {
+  background: color-mix(in srgb, var(--red) 6%, var(--bg));
+}
+.aie-prefix-block.is-miss strong {
+  color: var(--red);
+}
+.aie-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.aie-metric {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+.aie-metric span {
+  font-size: 14px;
+  color: var(--text-3);
+}
+.aie-metric strong {
+  font-size: 16px;
+  color: var(--text);
+}
+.aie-metric.is-ok strong {
+  color: var(--green);
+}
+.aie-metric.is-fail strong {
+  color: var(--red);
+}
+
+/* Context Compaction & Embedding 进度条 */
+.aie-meter-box {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.aie-meter-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15px;
+}
+.aie-meter-bar {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--bg-soft);
+}
+.aie-meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--brand);
+  transition: width 0.25s ease;
+}
+.aie-meter-fill.is-high,
+.aie-meter-fill.is-fail {
+  background: var(--red);
+}
+.aie-meter-fill.is-ok {
+  background: var(--green);
+}
+.aie-meter-fill.is-neutral {
+  background: var(--text-3);
+}
+.aie-list-grid {
+  display: grid;
+  gap: 8px;
+}
+.aie-row-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.aie-row-card strong {
+  font-size: 15px;
+  color: var(--text);
+}
+.aie-row-card span {
+  font-size: 14px;
+  color: var(--text-2);
+}
+.aie-row-card.is-bulk,
+.aie-row-card.is-warn {
+  background: color-mix(in srgb, var(--red) 6%, var(--bg));
+}
+.aie-row-card.is-folded,
+.aie-row-card.is-ok {
+  background: var(--brand-light);
+}
+
+/* AI Eval 详情 */
+.aie-eval-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.aie-eval-table {
+  display: grid;
+  gap: 8px;
+}
+.aie-eval-row {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.aie-eval-row.is-regressed,
+.aie-eval-row.is-fail {
+  background: color-mix(in srgb, var(--red) 5%, var(--bg));
+}
+.aie-eval-input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+.aie-eval-input span {
+  color: var(--text-3);
+  font-size: 14px;
+  font-weight: 600;
+}
+.aie-eval-input strong {
+  font-size: 15px;
+  color: var(--text);
+}
+.aie-eval-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.aie-eval-meta code {
+  font-size: 14px;
+  color: var(--text-2);
+  background: var(--bg-soft);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+/* Guardrail 详情 */
+.aie-guard-flow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.aie-guard-node {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.aie-guard-node strong {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.aie-guard-node.is-ok {
+  background: color-mix(in srgb, var(--green) 7%, var(--bg));
+}
+.aie-guard-node.is-warn {
+  background: var(--brand-light);
+}
+.aie-guard-node.is-fail {
+  background: color-mix(in srgb, var(--red) 7%, var(--bg));
+}
+.aie-guard-node.is-fail strong {
+  color: var(--red);
+}
+.aie-delivered-box {
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+.aie-delivered-box span {
+  font-size: 14px;
+  color: var(--text-3);
+}
+.aie-delivered-box strong {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+/* Embedding 详情 */
+.aie-embed-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.aie-embed-head strong {
+  font-size: 16px;
+  color: var(--text);
+}
+.aie-embed-vec code {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--brand);
+  overflow-wrap: anywhere;
+}
+.aie-embed-list {
+  display: grid;
+  gap: 10px;
+}
+.aie-embed-row {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.aie-embed-doc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.aie-embed-doc strong {
+  font-size: 15px;
+  color: var(--text);
+}
+
+@media (max-width: 720px) {
+  .aie-metrics-row,
+  .aie-guard-flow,
+  .aie-embed-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

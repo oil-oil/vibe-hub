@@ -1,0 +1,4 @@
+site/catalog/generated/
+site/styles/generated-pack-manifest.ts
+site/catalog/mock-scenes.ts
+src/content/generated-registry.ts

@@ -1,0 +1,54 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install fonttools and brotli for pyftsubset
+        run: python -m pip install --disable-pip-version-check fonttools==4.63.0 brotli==1.2.0
+      - run: pnpm install --frozen-lockfile
+      - name: Run PR checks
+        if: github.event_name == 'pull_request'
+        run: pnpm run check:pr
+      - name: Force-regenerate Tabler subset (PR)
+        if: github.event_name == 'pull_request'
+        run: node scripts/generate-tabler-subset.ts --force
+      - name: Verify generated artifacts match committed files (PR)
+        if: github.event_name == 'pull_request'
+        run: |
+          if [ -n "$(git status --porcelain -- src/content/generated-registry.ts site/catalog/generated public/catalog site/styles/generated-pack-manifest.ts public/styles/packs site/styles/tabler-icons-subset.css public/fonts/tabler-icons-subset.woff2)" ]; then
+            echo "::error::Generated artifacts are out of sync with source files. Run \`pnpm run generate:client\` and commit the updated files."
+            git status --short -- src/content/generated-registry.ts site/catalog/generated public/catalog site/styles/generated-pack-manifest.ts public/styles/packs site/styles/tabler-icons-subset.css public/fonts/tabler-icons-subset.woff2
+            exit 1
+          fi
+      - name: Run full release checks
+        if: github.event_name != 'pull_request'
+        run: pnpm run check
+      - name: Regenerate client artifacts
+        if: github.event_name != 'pull_request'
+        run: |
+          pnpm run generate:client
+          node scripts/generate-tabler-subset.ts --force
+      - name: Verify committed generated artifacts
+        if: github.event_name != 'pull_request'
+        run: |
+          if [ -n "$(git status --porcelain -- src/content/generated-registry.ts site/catalog/generated public/catalog site/styles/generated-pack-manifest.ts public/styles/packs site/styles/tabler-icons-subset.css public/fonts/tabler-icons-subset.woff2)" ]; then
+            echo "::error::Generated artifacts are out of sync with source files. Run \`pnpm run generate:client\` and commit the updated files."
+            git status --short -- src/content/generated-registry.ts site/catalog/generated public/catalog site/styles/generated-pack-manifest.ts public/styles/packs site/styles/tabler-icons-subset.css public/fonts/tabler-icons-subset.woff2
+            exit 1
+          fi

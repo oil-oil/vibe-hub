@@ -1,0 +1,585 @@
+/* ============ 复杂预览：固定 16:9 逻辑画布，按内容档位和容器宽度统一等比缩放 ============ */
+.grid-style {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid-style .card {
+  min-width: 0;
+}
+.card-demo.scaled-preview {
+  --preview-canvas-width: 640px;
+  --preview-canvas-height: 360px;
+  --preview-scale: 0.75;
+  position: relative;
+  display: block;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: color-mix(in srgb, var(--bg-soft) 92%, var(--border));
+}
+.card-demo.site-preview {
+  --preview-canvas-width: 560px;
+  --preview-canvas-height: 315px;
+  --preview-scale: 0.65;
+}
+.card-demo.diagram-preview {
+  --preview-canvas-width: 400px;
+  --preview-canvas-height: 225px;
+  --preview-scale: 0.75;
+  padding: 16px;
+}
+.scaled-preview-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--preview-canvas-width);
+  height: var(--preview-canvas-height);
+  transform: translate(-50%, -50%) scale(var(--preview-scale));
+  transform-origin: center;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  overflow: hidden;
+  pointer-events: none;
+}
+.scaled-preview-canvas > * {
+  flex: 1 1 auto;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-width: 0;
+  min-height: 100%;
+}
+
+/* 域名、DNS、URL 的列表预览只保留主要关系，不缩放完整逻辑画布。 */
+.catalog-layout .card-demo.compact-preview {
+  height: 148px;
+  min-height: 148px;
+  flex: 0 0 148px;
+  padding: 16px 18px;
+}
+.catalog-layout .compact-preview > .card-demo-mount {
+  height: 100%;
+  flex-wrap: nowrap;
+  zoom: 1;
+}
+.compact-preview :is(.dom-demo, .dns-demo, .url-demo, .http-demo, .https-demo, .cdn-demo) {
+  width: min(100%, 440px);
+  margin: auto;
+}
+.compact-preview .dom-demo {
+  gap: 5px;
+}
+.compact-preview .dom-demo :is(.dom-demo-search, .dom-demo-row) {
+  padding: 5px 8px;
+}
+.compact-preview .dom-demo :is(.dom-price, .dom-demo-buy) {
+  display: none;
+}
+.compact-preview .dom-demo-row {
+  justify-content: space-between;
+}
+.compact-preview .dom-demo-row .dom-state {
+  padding-inline: 5px;
+  font-size: 11px;
+}
+.compact-preview .dns-demo {
+  align-items: center;
+  gap: 4px;
+}
+.compact-preview .dns-node {
+  min-width: 0;
+  height: 86px;
+  justify-content: center;
+  padding: 10px 3px;
+}
+.compact-preview .dns-node .dns-ico {
+  font-size: 22px;
+}
+.compact-preview .dns-node .dns-name {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.compact-preview .dns-node .dns-sub {
+  display: none;
+}
+:lang(en) .compact-preview .dns-node .dns-name {
+  line-height: 1.15;
+  white-space: normal;
+}
+.compact-preview .url-demo {
+  gap: 12px;
+}
+.catalog-layout .compact-preview .url-demo .url-bar {
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 10px;
+}
+.catalog-layout .compact-preview .url-demo .url-seg {
+  padding: 6px 3px;
+}
+.catalog-layout .compact-preview .url-demo .url-legend {
+  justify-content: center;
+  gap: 5px 10px;
+  font-size: 10px;
+}
+.compact-preview .http-demo {
+  gap: 8px;
+}
+.compact-preview .http-msg {
+  padding: 6px 10px;
+  line-height: 1.45;
+}
+.compact-preview .http-msg :is(.http-head, .http-body),
+.compact-preview .http-msg br:last-of-type {
+  display: none;
+}
+.compact-preview .https-demo {
+  gap: 8px;
+}
+.compact-preview .https-bar {
+  min-width: 0;
+  padding: 6px 10px;
+}
+.compact-preview .https-bar .demo-tag,
+.compact-preview .https-cap {
+  display: none;
+}
+.compact-preview .cdn-demo {
+  align-items: center;
+}
+.compact-preview .cdn-origin {
+  min-width: 72px;
+  height: 88px;
+  justify-content: center;
+  padding: 8px 5px;
+}
+.compact-preview .cdn-origin .dns-ico {
+  font-size: 22px;
+}
+.compact-preview .cdn-node-sub {
+  display: none;
+}
+.compact-preview .cdn-edges {
+  min-width: 0;
+}
+.compact-preview .cdn-edge {
+  min-width: 0;
+  padding: 5px 8px;
+  overflow: hidden;
+  font-size: 10px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.compact-preview .cdn-edge .cdn-ms {
+  flex: none;
+}
+
+.style-demo-scroll-hint {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .detail .scene-shot:not(.is-style-scene) .sc-body-inner {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .detail .scene-shot:not(.is-style-scene) .demo-tag,
+  .detail .scene-shot:not(.is-style-scene) .btn,
+  .detail .t-cell .demo-tag {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .detail-entry-textarea .sc-body-inner > div > div,
+  .detail-entry-textarea .sc-body-inner > div > div > span {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .detail-entry-textarea .sc-body-inner .demo-input {
+    min-width: 0;
+  }
+  .detail-entry-cascader .mk-row > span:first-child,
+  .detail-entry-spring .mk-row > span:first-child {
+    min-width: max-content;
+  }
+  .detail .usage-grid .mk.bad {
+    overflow-x: auto;
+  }
+}
+.detail-hero .dh-demo.style-detail-demo {
+  display: block;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+.style-detail-canvas {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+.style-detail-canvas > * {
+  flex: 1 1 auto;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-width: 0;
+  min-height: 100%;
+}
+.style-ti {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  vertical-align: -0.12em;
+  font-size: 1em;
+}
+@media (max-width: 720px) {
+  .grid-style {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .style-demo-scroll-hint {
+    display: block;
+    margin: 8px 0;
+    color: var(--text-2);
+    font-size: 14px;
+  }
+  .detail-hero .dh-demo.style-detail-demo {
+    aspect-ratio: auto;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+  .style-detail-canvas {
+    width: 640px;
+    min-width: 100%;
+    height: 400px;
+  }
+  .is-style-scene .sc-body {
+    display: block;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+  .is-style-scene .sc-body-inner {
+    min-width: 560px;
+  }
+}
+
+/* ============ 详情页移动端：有效宽度与示例等比适配 ============ */
+@media (max-width: 720px) {
+  .is-detail-route > .site-footer {
+    display: none;
+  }
+  /* 只保留一层轻量页面边距，避免页面、卡片、示例三层 padding 吞掉近半屏幕。 */
+  .detail {
+    width: 100%;
+    max-width: none;
+    padding: 0 10px 52px;
+    overflow: clip;
+  }
+  .detail-topbar {
+    top: var(--site-nav-height);
+    margin-inline: -10px;
+    margin-bottom: 12px;
+    padding: 6px 10px;
+  }
+  .detail-body,
+  .detail-body > *,
+  .detail-hero {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .detail-hero {
+    padding: 8px 0 0;
+    margin-bottom: 22px;
+    border-radius: 0;
+  }
+  .detail-hero .dh-head {
+    gap: 8px;
+  }
+  .detail-hero .dh-tagline {
+    margin-bottom: 18px;
+  }
+  .detail-hero .dh-demo {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 10px;
+    gap: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  /* 宽幅结构图保留可读字号；手机横向查看，不把文字整体压小。 */
+  .detail-hero .dh-demo.responsive-detail-demo {
+    min-height: 0;
+  }
+  .responsive-detail-demo .dh-demo-viewport {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .responsive-detail-demo .dh-demo-inner {
+    position: static;
+    display: flex;
+    width: var(--detail-demo-width);
+    min-width: 100%;
+    max-width: none;
+    align-items: stretch;
+    justify-content: stretch;
+    transform: none;
+  }
+  .responsive-detail-demo .dh-demo-inner > * {
+    flex: 1 1 auto;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+  }
+
+  /* 普通控件不缩小文字，改为流式排版；所有示例都不能撑破详情卡片。 */
+  .detail :is(.dh-demo, .usage-box, .anat-stage, .variant-demo, .scene-shot, .concept-stage) {
+    max-width: 100%;
+  }
+  .detail
+    :is(.dh-demo, .usage-box, .anat-stage, .variant-demo, .scene-shot, .concept-stage)
+    :is(img, video, canvas) {
+    max-width: 100%;
+    height: auto;
+  }
+  .reference-link {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+  .reference-title,
+  .reference-source {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .usage-box {
+    padding: 18px 16px 20px;
+  }
+  .distinction-card {
+    padding: 2px 0 10px;
+  }
+  .anat-stage {
+    padding: 16px 12px;
+  }
+  .variant-demo {
+    padding: 14px 10px;
+  }
+  .scene-shot .sc-body {
+    padding: 12px;
+  }
+  .prompt-box {
+    gap: 10px;
+    padding: 14px;
+  }
+  .prompt-box code {
+    min-width: 0;
+  }
+  .prompt-box-dialogue {
+    padding-left: 42px;
+  }
+  .prompt-box-dialogue blockquote {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .detail {
+    padding-inline: 8px;
+  }
+  .detail-hero {
+    padding-inline: 0;
+  }
+  .detail-hero .dh-demo {
+    padding-inline: 8px;
+  }
+}
+
+/* ============ 自定义光标：坐标与形态分离 ============ */
+html.has-cursor-fx,
+html.has-cursor-fx * {
+  cursor: none !important;
+}
+
+.cursor-fx {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  z-index: 99999;
+  pointer-events: none;
+  opacity: 0;
+}
+html.has-cursor-fx .cursor-fx {
+  will-change: transform;
+  view-transition-name: vh-cursor;
+}
+.cursor-fx.on {
+  opacity: 1;
+}
+/* 鼠标单独捕获：不显示旧快照，不使用页面的淡入和位置插值。
+   过渡期间由 cursor-motion 同步 group 的坐标，保持小尺寸捕获区域。 */
+::view-transition-group(vh-cursor) {
+  animation: none;
+  z-index: 99999;
+  pointer-events: none;
+}
+::view-transition-old(vh-cursor) {
+  display: none;
+}
+::view-transition-new(vh-cursor) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.cursor-fx .cf-arrow {
+  display: block;
+  margin: -3px 0 0 -4px;
+  transform-origin: 4px 3px;
+}
+.cursor-fx .cf-arrow,
+.cursor-fx i {
+  transition:
+    opacity 0.12s ease-out,
+    transform 0.12s ease-out;
+}
+.cursor-fx .cf-arrow path {
+  fill: var(--brand);
+  stroke: #fff;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.cursor-fx i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  opacity: 0;
+  transform: scale(0.5);
+}
+.cursor-fx .cf-ring {
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+  border: 1.5px solid var(--brand);
+}
+.cursor-fx .cf-text {
+  width: 2px;
+  height: 20px;
+  margin: -10px 0 0 -1px;
+  border-radius: 2px;
+  background: var(--brand);
+}
+.cursor-fx.is-link .cf-arrow,
+.cursor-fx.is-text .cf-arrow {
+  opacity: 0;
+  transform: scale(0.5);
+}
+.cursor-fx.is-link .cf-ring,
+.cursor-fx.is-text .cf-text {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 卡片标题再大一点 */
+.card-head h3 {
+  font-size: 19px;
+}
+
+/* 英文术语是正式名称：保持次于中文标题，但不再退成灰色注释。 */
+.detail-hero h1 span {
+  font-size: 22px;
+  color: var(--brand);
+  font-weight: 500;
+}
+.card-head h3 {
+  font-size: 20px;
+}
+.card-head h3 span {
+  font-size: 16px;
+  color: var(--brand);
+  font-weight: 500;
+}
+
+/* 所有目录卡片的移动端外壳规则；复杂预览由 scaled-preview 保持构图，
+   普通控件示例继续在可用宽度内自然排布。 */
+@media (max-width: 720px) {
+  .catalog-layout .card {
+    min-width: 0;
+    padding: 18px 16px 16px;
+  }
+  .catalog-layout .card-head {
+    align-items: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .catalog-layout .card-head h3 {
+    flex: 1 1 210px;
+    overflow-wrap: anywhere;
+    font-size: clamp(17px, 5vw, 20px);
+    line-height: 1.35;
+  }
+  .detail-hero h1 span {
+    font-size: 18px;
+  }
+  .catalog-layout .card-title-group {
+    flex: 1 1 220px;
+  }
+  .catalog-layout .card-head h3 span {
+    font-size: 15px;
+  }
+  .catalog-layout .card-tagline {
+    margin-bottom: 14px;
+    font-size: 14px;
+  }
+  .catalog-layout .card-demo:not(.scaled-preview) {
+    padding: 14px;
+  }
+}
+
+/* 列表卡片标题与描述再调大 */
+.card-head h3 {
+  font-size: 22px;
+}
+.card-head h3 span {
+  font-size: 17px;
+}
+.card-tagline {
+  font-size: 16px;
+}
+.card-quote {
+  padding-left: 22px;
+}
+.card-quote::before {
+  font-size: 24px;
+}
+@media (max-width: 720px) {
+  .catalog-layout .card-head h3 {
+    font-size: clamp(18px, 5vw, 22px);
+  }
+  .catalog-layout .card-head h3 span {
+    font-size: 16px;
+  }
+  .catalog-layout .card-tagline {
+    font-size: 15px;
+  }
+}

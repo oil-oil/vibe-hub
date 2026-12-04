@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="380" viewBox="0 0 1200 380"
+     role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">VibeHub Single-Source Content and Build Pipeline</title>
+  <desc id="arch-desc">Single-source term files and visual demos compile at build time into a frozen static registry, split JSON payloads, and route-selective CSS packs serving Next.js pages and the versioned Agent API.</desc>
+
+  <defs>
+    <marker id="arrow-brand" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3559d8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1200" height="380" rx="22" fill="#fafafa"/>
+  <rect x="1" y="1" width="1198" height="378" rx="21" fill="none" stroke="#e4e4e7" stroke-width="2"/>
+
+  <!-- Header -->
+  <g id="header" transform="translate(48 44)">
+    <rect x="0" y="-18" width="10" height="24" rx="3" fill="#3559d8"/>
+    <text x="22" y="2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="24" font-weight="700" fill="#18181b">Single-Source Pipeline</text>
+    <text x="312" y="2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" font-weight="500" fill="#52525b">author once → build-time compile → zero runtime fs scan</text>
+  </g>
+
+  <!-- Stage 1: Authoring Source -->
+  <g id="stage-source" transform="translate(48 82)">
+    <rect x="0" y="0" width="324" height="248" rx="16" fill="#ffffff" stroke="#e4e4e7" stroke-width="2"/>
+    <text x="22" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" font-weight="700" fill="#3559d8">01  AUTHOR SOURCE</text>
+
+    <rect x="18" y="58" width="288" height="76" rx="10" fill="#f4f4f5"/>
+    <text x="32" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" font-weight="600" fill="#18181b">terms/&lt;id&gt;/index.ts</text>
+    <text x="32" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="18" fill="#52525b">413 terms · zh + en · Zod</text>
+
+    <rect x="18" y="148" width="288" height="76" rx="10" fill="#f4f4f5"/>
+    <text x="32" y="180" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" font-weight="600" fill="#18181b">site/visuals + styles</text>
+    <text x="32" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="18" fill="#52525b">Interactive demos &amp; packs</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="376" y1="206" x2="430" y2="206" stroke="#3559d8" stroke-width="2.5" marker-end="url(#arrow-brand)"/>
+
+  <!-- Stage 2: Build-Time Generators -->
+  <g id="stage-build" transform="translate(438 82)">
+    <rect x="0" y="0" width="324" height="248" rx="16" fill="#eef2ff" stroke="#3559d8" stroke-width="2"/>
+    <text x="22" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" font-weight="700" fill="#2a46b4">02  BUILD COMPILE</text>
+
+    <rect x="18" y="58" width="288" height="50" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+    <text x="32" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" font-weight="600" fill="#18181b">generated-registry.ts</text>
+
+    <rect x="18" y="118" width="288" height="50" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+    <text x="32" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" font-weight="600" fill="#18181b">public/catalog/*.json</text>
+
+    <rect x="18" y="178" width="288" height="50" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+    <text x="32" y="210" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" font-weight="600" fill="#18181b">public/styles/packs/*</text>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="766" y1="206" x2="820" y2="206" stroke="#3559d8" stroke-width="2.5" marker-end="url(#arrow-brand)"/>
+
+  <!-- Stage 3: Runtime Surfaces -->
+  <g id="stage-runtime" transform="translate(828 82)">
+    <rect x="0" y="0" width="324" height="248" rx="16" fill="#ffffff" stroke="#e4e4e7" stroke-width="2"/>
+    <text x="22" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" font-weight="700" fill="#287947">03  RUNTIME SURFACES</text>
+
+    <rect x="18" y="58" width="288" height="50" rx="10" fill="#f4f4f5"/>
+    <text x="32" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="19" font-weight="600" fill="#18181b">Next.js App (zh &amp; en)</text>
+
+    <rect x="18" y="118" width="288" height="50" rx="10" fill="#f4f4f5"/>
+    <text x="32" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" font-weight="600" fill="#18181b">/api/agent/v1/* JSON</text>
+
+    <rect x="18" y="178" width="288" height="50" rx="10" fill="#f4f4f5"/>
+    <text x="32" y="210" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="18" font-weight="600" fill="#18181b">/llms.txt &amp; Agent Skill</text>
+  </g>
+
+  <!-- Footer bar -->
+  <text x="48" y="356" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="18" fill="#52525b">pnpm run generate:client  ·  pnpm run check:pr (PR gate)  ·  pnpm run check (release)</text>
+</svg>

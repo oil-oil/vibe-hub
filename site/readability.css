@@ -1,0 +1,49 @@
+/* Detail-page readability baseline.
+   Several early demos were authored as compact card thumbnails and are reused
+   in the larger detail view. Keep their microcopy readable without changing
+   the proportional thumbnail artwork on the index page. */
+.detail :is(.dh-demo, .usage-box, .anat-stage, .variant-demo, .scene-shot)
+  :is(small, label, figcaption) {
+  font-size: 12px !important;
+  line-height: 1.45;
+}
+
+/* Inline microcopy has no shared class. Keep a CSS fallback for the legacy
+   values and let SiteApp cover shorthand/computed styles at runtime. */
+.detail :is(.dh-demo, .usage-box, .anat-stage, .variant-demo, .scene-shot)
+  :is(
+    [style*="font-size:6px"], [style*="font-size: 6px"],
+    [style*="font-size:7px"], [style*="font-size: 7px"],
+    [style*="font-size:8px"], [style*="font-size: 8px"],
+    [style*="font-size:9px"], [style*="font-size: 9px"],
+    [style*="font-size:10px"], [style*="font-size: 10px"]
+  ) {
+  font-size: 11px !important;
+  line-height: 1.4;
+}
+
+.detail .readability-microcopy {
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+}
+
+/* The frontend overview uses labels as actual teaching content rather than
+   decorative UI metadata, so it gets the normal caption/title scale. */
+.detail .frontend-anat-part b,
+.detail .frontend-anat-screen b,
+.detail .frontend-v b {
+  font-size: 14px !important;
+}
+
+.detail .frontend-anat-part small,
+.detail .frontend-anat-screen small,
+.detail .frontend-v small {
+  font-size: 12px !important;
+}
+
+@media (max-width: 720px) {
+  .detail :is(.dh-demo, .usage-box, .anat-stage, .variant-demo, .scene-shot)
+    :is(small, label, figcaption) {
+    font-size: 12px !important;
+  }
+}

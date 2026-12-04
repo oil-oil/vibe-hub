@@ -1,0 +1,180 @@
+.aif-detail .detail-topbar {
+  z-index: 18;
+}
+
+.aif-detail .detail-hero {
+  margin-bottom: 28px;
+}
+
+.aif-detail .dh-tagline {
+  max-width: 760px;
+  margin-bottom: 0;
+}
+
+.aif-detail-visual {
+  margin: 0 0 42px;
+}
+
+.aif-detail-visual > h2 {
+  margin: 0 0 14px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.aif-chat-sequence {
+  display: grid;
+  gap: 18px;
+  padding: clamp(22px, 4vw, 36px);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  background: var(--bg-soft);
+}
+
+.aif-chat-message {
+  max-width: min(760px, 86%);
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.aif-chat-message.is-user {
+  justify-self: end;
+  border-color: color-mix(in srgb, var(--brand) 30%, var(--border));
+  background: var(--brand-light);
+}
+
+.aif-chat-message.is-after {
+  border-color: var(--text-2);
+}
+
+.aif-chat-message > span {
+  display: block;
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.aif-chat-message.is-user > span {
+  color: var(--brand);
+}
+
+.aif-chat-message > p {
+  margin: 9px 0 0;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.aif-detail-visual-fragmented-bullets .aif-chat-message > p {
+  white-space: pre-line;
+}
+
+.aif-interface-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.aif-interface-comparison figure {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  background: var(--bg-soft);
+}
+
+.aif-interface-comparison figcaption {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+  background: var(--bg);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.aif-interface-comparison figure:last-child figcaption {
+  color: var(--brand);
+}
+
+.aif-explanation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 6vw, 68px);
+  margin-bottom: 40px;
+}
+
+.aif-explanation-grid p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.aif-boundary-grid {
+  margin-bottom: 40px;
+}
+
+.aif-agent-request {
+  margin-bottom: 40px;
+}
+
+.aif-detail-skill-recommendation {
+  margin-bottom: 40px;
+}
+
+.aif-detail-skill-recommendation > h2 {
+  margin-bottom: 14px;
+}
+
+.aif-detail-skill-recommendation a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.aif-detail-skill-recommendation .aif-skill-visual {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 8%, transparent);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.aif-detail-skill-recommendation a:hover .aif-skill-visual {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.aif-detail-skill-recommendation a:active .aif-skill-visual {
+  transform: translateY(0);
+}
+
+.aif-detail-skill-recommendation a:focus-visible {
+  outline: none;
+}
+
+.aif-detail-skill-recommendation a:focus-visible .aif-skill-visual {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.aif-detail-related {
+  margin-bottom: 12px;
+}
+
+.aif-detail-related > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.aif-detail-related a {
+  padding-inline: 3px;
+  font-size: 13px;
+}

@@ -1,0 +1,81 @@
+/* navigation module 场景样式(sceneUI 仿真场景图专用,类名以条目 id 开头) */
+
+/* menu 场景:侧边/抽屉菜单项 */
+.menu-sc-item {
+  display: flex; align-items: center; gap: 7px;
+  padding: 5px 10px; border-radius: 6px;
+  font-size: 12px; color: var(--text-2); white-space: nowrap;
+}
+.menu-sc-item.on { background: var(--brand-light); color: var(--brand); font-weight: 600; }
+.menu-sc-badge {
+  margin-left: auto; font-style: normal;
+  background: var(--red); color:var(--on-status);
+  font-size: 12px; line-height: 14px; padding: 0 5px; border-radius: 8px;
+}
+
+/* breadcrumb 场景:面包屑行 */
+.bc-sc { display: flex; align-items: center; flex-wrap: wrap; font-size: 12px; }
+.bc-sc a { color: var(--brand); }
+.bc-sc .sep { color: var(--text-3); margin: 0 6px; }
+.bc-sc .cur { color: var(--text); }
+
+/* pagination 场景:页码条 */
+.pg-sc { display: flex; gap: 5px; align-items: center; }
+.pg-sc > span {
+  min-width: 24px; height: 24px; padding: 0 7px;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--bg);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; color: var(--text-2);
+}
+.pg-sc > span.on { border-color: var(--brand); color: var(--brand); background: var(--brand-light); font-weight: 600; }
+.pg-sc > span.ell { border: none; background: none; color: var(--text-3); min-width: auto; padding: 0 2px; }
+
+/* steps 场景:迷你步骤条 */
+.steps-sc { display: flex; align-items: flex-start; }
+.steps-sc .s-node {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  min-width: 54px; font-size: 12px; color: var(--text-3); white-space: nowrap;
+}
+.steps-sc .s-node i {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text-3);
+  display: flex; align-items: center; justify-content: center;
+  font-style: normal; font-size: 12px;
+}
+.steps-sc .s-node.done { color: var(--text-2); }
+.steps-sc .s-node.done i { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.steps-sc .s-node.on { color: var(--brand); font-weight: 600; }
+.steps-sc .s-node.on i { border-color: var(--brand); color: var(--brand); background: var(--brand-light); font-weight: 600; }
+.steps-sc .s-bar { flex: 1; min-width: 14px; height: 1px; background: var(--border); margin-top: 11px; }
+.steps-sc .s-bar.done { background: var(--brand); }
+
+/* anchor 场景:页内锚点轨道 */
+.anchor-sc-rail { display: flex; flex-direction: column; border-left: 2px solid var(--border-light); }
+.anchor-sc-rail > span {
+  position: relative; padding: 3px 0 3px 12px;
+  font-size: 12px; color: var(--text-2); white-space: nowrap;
+}
+.anchor-sc-rail > span.on { color: var(--brand); font-weight: 600; }
+.anchor-sc-rail > span.on::before {
+  content: ""; position: absolute; left: -2px; top: 6px; bottom: 6px;
+  width: 2px; background: var(--brand); border-radius: 2px;
+}
+
+/* back-top 场景:右下角回顶按钮 */
+.backtop-sc { position: relative; }
+.backtop-sc-btn {
+  position: absolute; right: 12px; bottom: 12px;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--bg); border: 1px solid var(--border); color: var(--brand);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; box-shadow: var(--shadow-float);
+}
+
+@media (max-width: 720px) {
+  .detail .steps-sc .s-node {
+    min-width: 0;
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "name": "vibehub",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "homepage": "https://vibe-hub.org",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oil-oil/vibe-hub.git"
+  },
+  "bugs": {
+    "url": "https://github.com/oil-oil/vibe-hub/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "packageManager": "pnpm@10.16.1",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp",
+      "ttf2woff2",
+      "unrs-resolver"
+    ]
+  },
+  "scripts": {
+    "generate:registry": "node scripts/generate-term-registry.ts",
+    "generate:changelog": "node scripts/generate-changelog.ts",
+    "generate:client": "pnpm run generate:registry && pnpm run generate:changelog && node scripts/generate-client-payloads.ts && node scripts/generate-tabler-subset.ts && node scripts/generate-style-packs.ts",
+    "generate:pronunciations": "node scripts/generate-pronunciations.ts",
+    "generate:social-cards": "node scripts/generate-social-cards.ts",
+    "predev": "pnpm run generate:client",
+    "dev": "next dev",
+    "prebuild": "pnpm run generate:client",
+    "build": "next build",
+    "start": "next start",
+    "export:skill": "node scripts/export-vibehub-skill.ts",
+    "geo:indexnow": "node scripts/submit-indexnow.ts",
+    "baseline:sync": "node scripts/sync-baselines.ts",
+    "term:new": "node scripts/create-term.ts",
+    "validate:term": "node scripts/validate-term.ts",
+    "validate:catalog": "node scripts/validate-catalog.ts",
+    "validate:schemas": "node scripts/validate-catalog-schemas.ts",
+    "validate:registry": "node scripts/generate-term-registry.ts --check",
+    "validate:artifacts": "node scripts/validate-generated-artifacts.ts",
+    "validate:agent-api": "node scripts/validate-agent-api.ts",
+    "validate:ai-tools": "node --test site/ai-tools-*.test.ts site/catalog-finder-overflow.test.ts",
+    "validate:english": "node scripts/validate-english-content.ts",
+    "validate:practice": "node scripts/validate-practice-questions.ts",
+    "test": "node --test --experimental-strip-types site/performance/*.test.ts scripts/lib/term-visual-contract.test.ts scripts/lib/read-css-bundle.test.ts scripts/changelog.test.ts",
+    "validate:eslint-plugin": "node scripts/validate-eslint-plugin-resolution.mjs",
+    "validate:favorites": "node scripts/validate-favorites.ts",
+    "validate:detail-styles": "node scripts/validate-detail-styles.ts",
+    "validate:social-cards": "node scripts/validate-social-cards.ts",
+    "validate:seo-keywords": "node scripts/validate-seo-keywords.ts",
+    "validate:style-packs": "node scripts/validate-style-packs.ts",
+    "validate:client-catalog": "node scripts/validate-client-catalog-retry.ts",
+    "validate:shell-state": "node scripts/validate-shell-state.ts",
+    "validate:client-bundle": "node scripts/validate-client-bundle.ts",
+    "validate:production": "node scripts/validate-production-routes.ts",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write \"app/**/*.{ts,tsx}\" \"site/**/*.{ts,tsx}\" \"src/**/*.{ts,tsx,md}\" \"scripts/**/*.{ts,tsx}\" \"middleware.ts\" \"next.config.ts\" \"tsconfig.json\" \"eslint.config.mjs\"",
+    "format:check": "prettier --check \"app/**/*.{ts,tsx}\" \"site/**/*.{ts,tsx}\" \"src/**/*.{ts,tsx,md}\" \"scripts/**/*.{ts,tsx}\" \"middleware.ts\" \"next.config.ts\" \"tsconfig.json\" \"eslint.config.mjs\"",
+    "check:pr": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run validate:eslint-plugin && pnpm run validate:catalog && pnpm run validate:term-visuals && pnpm run validate:schemas && pnpm run validate:registry && pnpm run validate:artifacts && pnpm run validate:english && pnpm run validate:practice && pnpm run validate:favorites && pnpm run validate:agent-api && pnpm run validate:ai-tools && pnpm run validate:detail-styles && pnpm run validate:social-cards && pnpm run validate:seo-keywords && pnpm run validate:style-packs && pnpm run validate:shell-state && pnpm run build && pnpm run validate:client-catalog && pnpm run validate:client-bundle && pnpm run validate:production",
+    "check": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run validate:eslint-plugin && pnpm run validate:catalog -- --release && pnpm run validate:term-visuals && pnpm run validate:schemas && pnpm run validate:registry && pnpm run validate:artifacts && pnpm run validate:english && pnpm run validate:practice && pnpm run validate:favorites && pnpm run validate:agent-api && pnpm run validate:ai-tools && pnpm run validate:detail-styles && pnpm run validate:social-cards && pnpm run validate:seo-keywords && pnpm run validate:style-packs && pnpm run validate:shell-state && pnpm run build && pnpm run validate:client-catalog && pnpm run validate:client-bundle -- --release && pnpm run validate:production",
+    "validate:term-visuals": "node scripts/validate-term-visuals.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@tabler/icons-webfont": "^3.45.0",
+    "@vercel/analytics": "^2.0.1",
+    "framer-motion": "^12.43.0",
+    "next": "^15.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "simple-icons": "16.39.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@next/eslint-plugin-next": "15.5.20",
+    "@types/node": "^22.20.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.20",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "prettier": "^3.9.6",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.65.0"
+  }
+}

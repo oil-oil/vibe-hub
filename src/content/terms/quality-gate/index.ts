@@ -1,0 +1,273 @@
+import { defineTerm } from "../../define-term.ts";
+
+export default defineTerm({
+  id: "quality-gate",
+  name: "Quality Gate",
+  cn: "质量门禁",
+  cat: "测试",
+  tagline: "在合并代码或发布版本前，根据检查结果判断是否允许继续的一组准入条件",
+  desc: "例如测试全部通过，但覆盖率没有达到团队约定的 80%，这次改动仍不能合并。检查负责产出结果，门禁负责判定；还要把它设为必需检查，代码平台才会据此阻止合并。",
+  demo: '<div class="record-preview"><header class="record-header"><strong>PR #42 · 订单导出</strong><span class="record-status is-error">禁止合并</span></header><div class="record-content"><div class="record-row"><span>单元测试</span><strong class="is-success">✓ 45 / 45</strong></div><div class="record-row"><span>覆盖率 · 要求 ≥ 80%</span><strong class="is-error">× 68%</strong></div></div></div>',
+  en: {
+    quote: "Why is my Pull Request blocked with an error saying 'Quality gate failed'?",
+    tagline: "A set of conditions that decide whether code may be merged or a release may proceed",
+    desc: "All tests may pass while coverage remains below the agreed 80%, keeping a pull request blocked. Checks produce results and the gate evaluates them; branch protection must require that result to enforce the merge restriction.",
+    demo: '<div class="record-preview"><header class="record-header"><strong>PR #42 · Order export</strong><span class="record-status is-error">Merge blocked</span></header><div class="record-content"><div class="record-row"><span>Unit tests</span><strong class="is-success">✓ 45 / 45</strong></div><div class="record-row"><span>Coverage · required ≥ 80%</span><strong class="is-error">× 68%</strong></div></div></div>',
+    learning: {
+      assumes: "Know that code changes can trigger automated checks.",
+      outcome:
+        "Explain a blocked change using its failed metric and agreed threshold, then request a fix and verification.",
+    },
+    modules: [
+      {
+        type: "concept-visual",
+        title: "Why passing tests can still leave a PR blocked",
+        visualKind: "quality-gate",
+        example: {
+          label: "Interactive PR quality-gate example",
+          steps: [
+            {
+              id: "blocked",
+              label: "Blocked",
+              demo: '<header class="record-header"><strong>PR #42 · Order export</strong><span class="record-status is-error">Merge blocked</span></header><div class="record-content"><div class="record-row"><span>Required check</span><strong class="">Quality gate</strong></div><div class="record-row"><span>Unit tests</span><strong class="is-success">✓ 45 / 45</strong></div><div class="record-row"><span>Lint</span><strong class="is-success">✓ 0 errors</strong></div><div class="record-row"><span>Coverage · required ≥ 80%</span><strong class="is-error">× 68%</strong></div><div class="record-row"><span>Merge action</span><strong class="is-error">Waiting for coverage to pass</strong></div></div>',
+              caption:
+                "All 45 tests pass, but 68% coverage is below the agreed 80%, so the required check still fails.",
+              action: {
+                label: "Inspect failure",
+                target: "inspect",
+              },
+            },
+            {
+              id: "inspect",
+              label: "Inspect",
+              demo: '<header class="record-header"><strong>PR #42 · Order export</strong><span class="record-status is-error">Merge blocked</span></header><div class="record-content"><div class="record-row"><span>Required check</span><strong class="">Quality gate</strong></div><div class="record-row"><span>Unit tests</span><strong class="is-success">✓ 45 / 45</strong></div><div class="record-row"><span>Lint</span><strong class="is-success">✓ 0 errors</strong></div><div class="record-row"><span>Coverage · required ≥ 80%</span><strong class="is-error">× 68%</strong></div><pre class="record-log">export.test.ts\n✓ Successful export\n× Missing: error feedback when export fails</pre><div class="record-row"><span>Merge action</span><strong class="is-error">Waiting for coverage to pass</strong></div></div>',
+              caption:
+                "The report identifies an untested export-failure path. Add tests for it, then inspect the new results.",
+              action: {
+                label: "Simulate adding tests and rerun",
+                target: "passed",
+              },
+            },
+            {
+              id: "passed",
+              label: "Passed",
+              demo: '<header class="record-header"><strong>PR #42 · Order export</strong><span class="record-status is-success">Ready to merge</span></header><div class="record-content"><div class="record-row"><span>Required check</span><strong class="">Quality gate</strong></div><div class="record-row"><span>Unit tests</span><strong class="is-success">✓ 48 / 48</strong></div><div class="record-row"><span>Lint</span><strong class="is-success">✓ 0 errors</strong></div><div class="record-row"><span>Coverage · required ≥ 80%</span><strong class="is-success">✓ 84%</strong></div><div class="record-row"><span>Merge action</span><strong class="is-success">Available</strong></div></div>',
+              caption:
+                "Coverage reaches 84% after adding tests and the required check passes. Other merge requirements are also satisfied in this example.",
+              action: {
+                label: "Simulate merging the PR",
+                target: "merged",
+              },
+            },
+            {
+              id: "merged",
+              label: "Merged",
+              demo: '<header class="record-header"><strong>PR #42 · Order export</strong><span class="record-status is-success">Merged</span></header><div class="record-content"><div class="record-row"><span>Required check</span><strong class="">Quality gate</strong></div><div class="record-row"><span>Unit tests</span><strong class="is-success">✓ 48 / 48</strong></div><div class="record-row"><span>Lint</span><strong class="is-success">✓ 0 errors</strong></div><div class="record-row"><span>Coverage · required ≥ 80%</span><strong class="is-success">✓ 84%</strong></div><div class="record-row"><span>Merge action</span><strong class="is-success">PR #42 is in the main branch</strong></div></div>',
+              caption:
+                "This change satisfied the configured admission checks; behavior after release still needs monitoring.",
+            },
+          ],
+        },
+      },
+      {
+        type: "plain-explanation",
+        title: "How results become merge requirements",
+        items: [
+          {
+            title: "Agree on criteria, then enforce them",
+            text: "Set criteria according to project risk, such as passing critical tests and no severe security findings. {c:ci} runs checks; require the gate result in branch protection to block changes that fail.",
+          },
+          {
+            title: "Use the failure report to choose a fix",
+            text: "For low coverage, inspect untested paths; for failing tests, compare actual and expected results. Rerunning unchanged code or lowering the threshold does not prove that the original problem was fixed.",
+          },
+        ],
+      },
+      {
+        type: "boundary-note",
+        title: "What this does not guarantee",
+        text: "Passing means the configured criteria were met, not that the software is defect-free. Installing a scanner alone does not block merges; deployment gates must likewise be connected to the release flow.",
+      },
+      {
+        type: "learning-path",
+        title: "Continue learning",
+        ids: ["ci", "test-coverage", "feature-flag"],
+      },
+    ],
+    distinctions: [
+      {
+        label: "Feature Flag",
+        text: "{c:feature-flag} dynamically enables or disables features at runtime based on user or tenant identity; {c:quality-gate} uses automated tests during development to stop broken builds before production.",
+        targetId: "feature-flag",
+      },
+      {
+        label: "CI",
+        text: "{c:ci} is the automated pipeline workflow that clones repositories and runs test scripts; {c:quality-gate} is the rule set deciding whether results qualify for approval or immediate blocking.",
+        targetId: "ci",
+      },
+    ],
+  },
+  quote: "为什么我刚提交的代码合并不了，AI 提示我‘质量门禁未通过’？",
+  aliases: ["Quality Gates", "代码门禁", "发布门禁", "PR 门禁", "CI 门禁"],
+  references: [
+    {
+      title: "SonarQube 质量门禁配置指南",
+      source: "SonarQube",
+      url: "https://docs.sonarsource.com/sonarqube-server/latest/user-guide/quality-gates/",
+      title_en: "SonarQube Quality Gate Guide",
+    },
+    {
+      title: "GitHub 保护分支与状态检查",
+      source: "GitHub",
+      url: "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+      title_en: "GitHub Protected Branches and Status Checks",
+    },
+  ],
+  distinctions: [
+    {
+      label: "功能开关",
+      text: "{c:feature-flag} 在软件运行时按用户身份或租户条件动态控制能否使用某项功能；{c:quality-gate} 在开发与发布阶段用自动化测试卡住不合格的代码，阻断坏版本流入生产。",
+      targetId: "feature-flag",
+    },
+    {
+      label: "持续集成",
+      text: "{c:ci} 是自动执行拉取代码、安装依赖与运行测试的整套流水线流程；{c:quality-gate} 是流水线上根据检查结果判定“允许放行”还是“直接报错打回”的红绿灯判决准则。",
+      targetId: "ci",
+    },
+  ],
+  prerequisites: ["unit-test", "ci"],
+  learning: {
+    assumes: "知道提交代码改动后可以运行自动检查。",
+    outcome: "能根据失败指标与约定标准解释为什么被阻断，并要求 AI 修复后重新验证。",
+  },
+  lessonPractice: {
+    title: "PR 的 45 个测试都通过，但报告显示覆盖率 68%，要求至少 80%。下一步怎样做？",
+    options: [
+      {
+        id: "check-log",
+        label: "根据报告补上未覆盖路径的测试，再检查新结果",
+        feedback: "失败的是覆盖率条件。补测并重新验证，才能证明这次改动满足约定标准。",
+        correct: true,
+      },
+      {
+        id: "admin-bypass",
+        label: "保持代码和测试不变，再运行一次相同检查",
+        feedback: "相同测试重复通过，不会自动覆盖原本没有运行的路径。",
+        correct: false,
+      },
+      {
+        id: "panic-rollback",
+        label: "把阈值从 80% 调到 60%，再检查是否通过",
+        feedback: "这样改变了准入标准，并未补上报告指出的测试缺口。",
+        correct: false,
+      },
+    ],
+    en: {
+      title:
+        "All 45 PR tests pass, but coverage is 68% against a required 80%. What should happen next?",
+      options: [
+        {
+          id: "check-log",
+          label: "Add tests for the uncovered paths, then check the new result",
+          feedback:
+            "Coverage is the failed condition. Adding tests and verifying again shows whether the agreed criteria are met.",
+          correct: true,
+        },
+        {
+          id: "admin-bypass",
+          label: "Rerun the same checks without changing the code or tests",
+          feedback: "Repeating the same tests does not automatically exercise missing paths.",
+          correct: false,
+        },
+        {
+          id: "panic-rollback",
+          label: "Lower the threshold to 60%, then check whether it passes",
+          feedback:
+            "This changes the admission rule without covering the gap identified in the report.",
+          correct: false,
+        },
+      ],
+    },
+  },
+  lessonAgentPrompt: {
+    title: "你可以这样告诉 AI Agent",
+    text: "这个 PR 的质量门禁没通过。请查看失败报告，定位缺失的测试或代码问题，修复后重新检查，确认原来的门禁标准已经满足。",
+    en: {
+      title: "You can say this to an AI Agent",
+      text: "This PR failed its quality gate. Inspect the report, fix the missing tests or code issue, rerun the checks, and verify that the original gate criteria are satisfied.",
+    },
+  },
+  detailKind: "testing-delivery-concept",
+  modules: [
+    {
+      type: "concept-visual",
+      title: "为什么测试全过，PR 还是不能合并",
+      visualKind: "quality-gate",
+      example: {
+        label: "PR 质量门禁交互示例",
+        steps: [
+          {
+            id: "blocked",
+            label: "检查失败",
+            demo: '<header class="record-header"><strong>PR #42 · 订单导出</strong><span class="record-status is-error">禁止合并</span></header><div class="record-content"><div class="record-row"><span>必需检查</span><strong class="">质量门禁</strong></div><div class="record-row"><span>单元测试</span><strong class="is-success">✓ 45 / 45</strong></div><div class="record-row"><span>Lint</span><strong class="is-success">✓ 0 错误</strong></div><div class="record-row"><span>覆盖率 · 要求 ≥ 80%</span><strong class="is-error">× 68%</strong></div><div class="record-row"><span>合并操作</span><strong class="is-error">等待覆盖率达标</strong></div></div>',
+            caption: "45 个测试都通过，但覆盖率 68% 低于约定的 80%，所以必需检查仍失败。",
+            action: {
+              label: "查看失败详情",
+              target: "inspect",
+            },
+          },
+          {
+            id: "inspect",
+            label: "查看缺口",
+            demo: '<header class="record-header"><strong>PR #42 · 订单导出</strong><span class="record-status is-error">禁止合并</span></header><div class="record-content"><div class="record-row"><span>必需检查</span><strong class="">质量门禁</strong></div><div class="record-row"><span>单元测试</span><strong class="is-success">✓ 45 / 45</strong></div><div class="record-row"><span>Lint</span><strong class="is-success">✓ 0 错误</strong></div><div class="record-row"><span>覆盖率 · 要求 ≥ 80%</span><strong class="is-error">× 68%</strong></div><pre class="record-log">export.test.ts\n✓ 导出成功路径\n× 缺少：导出失败后的错误提示测试</pre><div class="record-row"><span>合并操作</span><strong class="is-error">等待覆盖率达标</strong></div></div>',
+            caption: "报告指向未验证的导出失败路径。先补这条路径的测试，再检查新的结果。",
+            action: {
+              label: "模拟补测并重新检查",
+              target: "passed",
+            },
+          },
+          {
+            id: "passed",
+            label: "重新通过",
+            demo: '<header class="record-header"><strong>PR #42 · 订单导出</strong><span class="record-status is-success">允许合并</span></header><div class="record-content"><div class="record-row"><span>必需检查</span><strong class="">质量门禁</strong></div><div class="record-row"><span>单元测试</span><strong class="is-success">✓ 48 / 48</strong></div><div class="record-row"><span>Lint</span><strong class="is-success">✓ 0 错误</strong></div><div class="record-row"><span>覆盖率 · 要求 ≥ 80%</span><strong class="is-success">✓ 84%</strong></div><div class="record-row"><span>合并操作</span><strong class="is-success">可执行</strong></div></div>',
+            caption: "补测后覆盖率达到 84%，必需检查通过。本例的其他合并条件也已满足。",
+            action: {
+              label: "模拟合并 PR",
+              target: "merged",
+            },
+          },
+          {
+            id: "merged",
+            label: "合入完成",
+            demo: '<header class="record-header"><strong>PR #42 · 订单导出</strong><span class="record-status is-success">已合并</span></header><div class="record-content"><div class="record-row"><span>必需检查</span><strong class="">质量门禁</strong></div><div class="record-row"><span>单元测试</span><strong class="is-success">✓ 48 / 48</strong></div><div class="record-row"><span>Lint</span><strong class="is-success">✓ 0 错误</strong></div><div class="record-row"><span>覆盖率 · 要求 ≥ 80%</span><strong class="is-success">✓ 84%</strong></div><div class="record-row"><span>合并操作</span><strong class="is-success">PR #42 已进入主分支</strong></div></div>',
+            caption: "本次改动通过了配置的准入检查；上线后的行为仍需要观察。",
+          },
+        ],
+      },
+    },
+    {
+      type: "plain-explanation",
+      title: "检查结果怎样变成合并条件",
+      items: [
+        {
+          title: "先约定标准，再接入阻断",
+          text: "团队根据项目风险设置标准，例如关键测试通过、无严重安全问题。{c:ci} 运行检查；把门禁结果设为分支保护中的必需检查，才能自动拦住未达标的合并。",
+        },
+        {
+          title: "失败后改哪里，要看报告",
+          text: "覆盖率不足就检查未覆盖路径，测试失败就查看实际结果与预期的差异。重复运行相同代码或降低标准，不能证明原来的问题已经解决。",
+        },
+      ],
+    },
+    {
+      type: "boundary-note",
+      title: "这仍然不保证什么",
+      text: "通过只说明已配置的检查满足标准，不代表没有缺陷。只安装扫描工具不会自动锁住合并按钮；发布门禁也需要接入实际发布流程。",
+    },
+    {
+      type: "learning-path",
+      title: "接下来学什么",
+      ids: ["ci", "test-coverage", "feature-flag"],
+    },
+  ],
+});

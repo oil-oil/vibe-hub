@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="390" viewBox="0 0 1200 390"
+     role="img" aria-labelledby="sc-zh-title sc-zh-desc">
+  <title id="sc-zh-title">VibeHub 的三大核心模块</title>
+  <desc id="sc-zh-desc">三张手绘模块图展示 VibeHub 的 413 个可视化术语、判断练习与防 AI 味儿对照、Agent 接口与配套 Skill。</desc>
+
+  <defs>
+    <marker id="sc-arr-zh" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3559d8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1200" height="390" rx="22" fill="#fafafa"/>
+  <rect x="1" y="1" width="1198" height="388" rx="21" fill="none" stroke="#e4e4e7" stroke-width="2"/>
+
+  <!-- COLUMN 1: 400+ Visual Terms -->
+  <g id="card-terms" transform="translate(32 28)">
+    <rect x="0" y="0" width="364" height="334" rx="16" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.8"/>
+    <text x="24" y="38" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="16" font-weight="700" fill="#3559d8">01  可视化术语库</text>
+    <text x="24" y="68" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="22" font-weight="700" fill="#18181b">413 个前后端与 AI 概念</text>
+
+    <!-- Mini 1: Hover -->
+    <g transform="translate(24 90)">
+      <rect x="0" y="0" width="316" height="62" rx="10" fill="#f8fafc" stroke="#e4e4e7" stroke-width="1.4"/>
+      <text x="16" y="25" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="14" font-weight="700" fill="#52525b">界面 · 悬停 Hover</text>
+      <rect x="16" y="33" width="96" height="20" rx="5" fill="#e4e4e7"/>
+      <text x="64" y="47" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#52525b">默认态</text>
+      <line x1="120" y1="43" x2="144" y2="43" stroke="#3559d8" stroke-width="1.8" marker-end="url(#sc-arr-zh)"/>
+      <rect x="152" y="32" width="112" height="22" rx="6" fill="#3559d8"/>
+      <text x="208" y="47" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="600" fill="#ffffff">悬停变色反馈</text>
+      <path d="M 278 36 L 278 54 L 283 49 L 288 55 L 291 53 L 286 47 L 292 47 z" fill="#18181b"/>
+    </g>
+
+    <!-- Mini 2: API Proxy -->
+    <g transform="translate(24 164)">
+      <rect x="0" y="0" width="316" height="62" rx="10" fill="#f8fafc" stroke="#e4e4e7" stroke-width="1.4"/>
+      <text x="16" y="24" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="14" font-weight="700" fill="#52525b">AI 工具 · API 代理中转</text>
+      <rect x="16" y="34" width="68" height="20" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="50" y="48" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#18181b">客户端</text>
+      <line x1="88" y1="44" x2="112" y2="44" stroke="#3559d8" stroke-width="1.6" marker-end="url(#sc-arr-zh)"/>
+      <rect x="118" y="34" width="76" height="20" rx="5" fill="#eef2ff" stroke="#3559d8" stroke-width="1.4"/>
+      <text x="156" y="48" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" font-weight="700" fill="#2a46b4">代理中转</text>
+      <line x1="198" y1="44" x2="222" y2="44" stroke="#3559d8" stroke-width="1.6" marker-end="url(#sc-arr-zh)"/>
+      <rect x="228" y="34" width="72" height="20" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="264" y="48" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" font-weight="600" fill="#18181b">上游模型</text>
+    </g>
+
+    <!-- Mini 3: Git Branch -->
+    <g transform="translate(24 238)">
+      <rect x="0" y="0" width="316" height="62" rx="10" fill="#f8fafc" stroke="#e4e4e7" stroke-width="1.4"/>
+      <text x="16" y="24" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="14" font-weight="700" fill="#52525b">Git · 分支与合并</text>
+      <line x1="28" y1="46" x2="288" y2="46" stroke="#18181b" stroke-width="2.2"/>
+      <path d="M 90 46 C 110 46, 116 32, 136 32 L 214 32 C 232 32, 238 46, 256 46" fill="none" stroke="#3559d8" stroke-width="2.2"/>
+      <circle cx="42" cy="46" r="5" fill="#18181b"/>
+      <circle cx="90" cy="46" r="5" fill="#18181b"/>
+      <circle cx="154" cy="32" r="5" fill="#3559d8"/>
+      <circle cx="204" cy="32" r="5" fill="#3559d8"/>
+      <circle cx="256" cy="46" r="5.5" fill="#287947"/>
+    </g>
+  </g>
+
+  <!-- COLUMN 2: Practice & Anti-AI-Flavor -->
+  <g id="card-practice" transform="translate(418 28)">
+    <rect x="0" y="0" width="364" height="334" rx="16" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.8"/>
+    <text x="24" y="38" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="16" font-weight="700" fill="#b94046">02  辨析练习与防 AI 味儿</text>
+    <text x="24" y="68" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="22" font-weight="700" fill="#18181b">先会判断，再让 AI 改</text>
+
+    <!-- Bad AI default card -->
+    <g transform="translate(24 90)">
+      <rect x="0" y="0" width="316" height="94" rx="12" fill="#fff5f5" stroke="#fecaca" stroke-width="1.5"/>
+      <rect x="14" y="14" width="164" height="24" rx="6" fill="#fee2e2"/>
+      <text x="96" y="31" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+            font-size="13" font-weight="700" fill="#b91c1c">✗ 模糊口语 + 默认套路</text>
+      <text x="16" y="59" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+            font-size="16" font-weight="500" fill="#7f1d1d">“帮我做得更高级、更有科技感”</text>
+      <text x="16" y="81" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+            font-size="15" fill="#991b1b">→ 泛紫渐变、套娃卡片、假数据</text>
+    </g>
+
+    <!-- Good concrete rule card -->
+    <g transform="translate(24 198)">
+      <rect x="0" y="0" width="316" height="102" rx="12" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+      <rect x="14" y="14" width="166" height="24" rx="6" fill="#dcfce7"/>
+      <text x="97" y="31" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+            font-size="13" font-weight="700" fill="#166534">✓ 明确术语与验收边界</text>
+      <text x="16" y="60" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+            font-size="16" font-weight="600" fill="#14532d">用准确概念下指令、按边界验收</text>
+      <text x="16" y="84" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+            font-size="15" fill="#166534">→ 分类题库 + 防止 AI 味儿图鉴</text>
+    </g>
+  </g>
+
+  <!-- COLUMN 3: Agent API & Skill -->
+  <g id="card-agent" transform="translate(804 28)">
+    <rect x="0" y="0" width="364" height="334" rx="16" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.8"/>
+    <text x="24" y="38" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="16" font-weight="700" fill="#287947">03  AGENT 接口与 SKILL</text>
+    <text x="24" y="68" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="22" font-weight="700" fill="#18181b">人看得懂，Agent 也能查</text>
+
+    <!-- Companion Skill card -->
+    <g transform="translate(24 90)">
+      <rect x="0" y="0" width="316" height="122" rx="12" fill="#f8fafc" stroke="#e4e4e7" stroke-width="1.4"/>
+      <text x="16" y="26" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+            font-size="14" font-weight="700" fill="#287947">配套 VIBEHUB SKILL</text>
+
+      <rect x="16" y="38" width="284" height="32" rx="7" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.2"/>
+      <circle cx="32" cy="54" r="5" fill="#3559d8"/>
+      <text x="48" y="59" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+            font-size="15" font-weight="600" fill="#18181b">把口语需求改写成准确术语</text>
+
+      <rect x="16" y="78" width="284" height="32" rx="7" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.2"/>
+      <circle cx="32" cy="94" r="5" fill="#287947"/>
+      <text x="48" y="99" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+            font-size="15" font-weight="600" fill="#18181b">支持 Cursor / Claude / Codex</text>
+    </g>
+
+    <!-- Machine-readable Agent API -->
+    <g transform="translate(24 224)">
+      <rect x="0" y="0" width="316" height="76" rx="12" fill="#18181b"/>
+      <text x="16" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif"
+            font-size="14" font-weight="700" fill="#93c5fd">GET /api/agent/v1/lessons/flex</text>
+      <text x="16" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif"
+            font-size="14" fill="#a1a1aa">/llms.txt · /llms-full.txt · Skill</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,92 @@
+.practice-result {
+  max-width: 820px;
+}
+
+.practice-result-head {
+  padding-top: 18px;
+}
+
+.practice-result-counts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 36px 0 44px;
+  background: var(--border-light);
+}
+
+.practice-result-counts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px 0;
+  background: var(--bg);
+}
+
+.practice-result-counts strong {
+  font-size: 42px;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.practice-result-counts span {
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.practice-review h2 {
+  margin-bottom: 12px;
+  font-size: 17px;
+}
+
+.practice-review-list {
+  border-top: 1px solid var(--border);
+}
+
+.practice-review-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 2px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.practice-review-item > span {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.practice-review-item strong {
+  font-weight: 600;
+}
+
+.practice-review-item small {
+  color: var(--text-3);
+}
+
+.practice-review-item:hover {
+  color: var(--brand);
+}
+
+.practice-result-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 34px;
+}
+
+.practice-text-action {
+  padding: 10px 6px;
+  color: var(--text-3);
+  background: transparent;
+  font-size: 13px;
+}
+
+.practice-text-action:hover {
+  color: var(--text);
+}
+

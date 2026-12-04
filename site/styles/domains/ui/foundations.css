@@ -1,0 +1,15 @@
+/* foundations module 场景样式 */
+
+/* space 场景:间距标注(虚线带,标出留白数值) */
+.space-sc-gap {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; flex: none;
+  border: 1px dashed var(--brand); border-radius: 3px;
+  background: var(--brand-light);
+  font-size: 12px; line-height: 1; color: var(--brand);
+}
+.space-sc-gap-h {
+  align-self: stretch; flex: none;
+  border: 1px dashed var(--brand); border-radius: 3px;
+  background: var(--brand-light);
+}

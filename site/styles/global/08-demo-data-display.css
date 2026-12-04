@@ -1,0 +1,902 @@
+/* 基础内容与数据展示（table / list / card / tag / badge / avatar / descriptions / statistic） */
+
+/* ============ Table 表格演示 ============ */
+.table-demo {
+  width: 100%;
+  max-width: 290px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 12px;
+}
+.dh-demo .table-demo {
+  max-width: 440px;
+  font-size: 13px;
+}
+.table-demo .t-row {
+  display: flex;
+  align-items: center;
+}
+.table-demo .t-row + .t-row {
+  border-top: 1px solid var(--border-light);
+}
+.table-demo .t-head {
+  background: var(--bg-soft);
+  font-weight: 600;
+}
+.table-demo .t-head .t-cell {
+  color: var(--text-2);
+}
+.table-demo .t-cell {
+  flex: 1;
+  padding: 7px 12px;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.table-demo .t-cell:first-child {
+  color: var(--text);
+}
+.table-demo .t-check {
+  flex: none;
+  width: 40px;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.table-demo .t-check .mk-box {
+  width: 15px;
+  height: 15px;
+}
+.table-demo .t-sort {
+  color: var(--text);
+  font-weight: 600;
+}
+.table-demo.striped .t-row:nth-child(odd):not(.t-head) {
+  background: var(--bg-soft);
+}
+.table-demo.compact .t-cell {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+/* ============ List 列表演示 ============ */
+.list-demo {
+  width: 100%;
+  max-width: 290px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.dh-demo .list-demo {
+  max-width: 400px;
+}
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+}
+.list-item + .list-item {
+  border-top: 1px solid var(--border-light);
+}
+.list-item .l-main {
+  flex: 1;
+  min-width: 0;
+  display: block;
+}
+.list-item .l-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.list-item .l-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+.list-item .l-extra {
+  flex: none;
+  font-size: 12px;
+  color: var(--text-3);
+}
+.list-item .btn {
+  flex: none;
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+/* ============ Card 卡片演示（.card-d 系列，勿与组件网格 .card 混淆） ============ */
+.card-d {
+  width: 220px;
+  max-width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: left;
+  transition:
+    box-shadow 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+.card-d:hover {
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+}
+.card-d .cd-cover {
+  height: 64px;
+  background: linear-gradient(135deg, var(--brand), #722ed1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+}
+.card-d .cd-body {
+  padding: 10px 12px;
+}
+.card-d .cd-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.card-d .cd-text {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: 3px;
+  line-height: 1.5;
+}
+.card-d .cd-actions {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border-light);
+}
+.card-d .cd-actions .btn {
+  padding: 3px 10px;
+  font-size: 12px;
+  pointer-events: none;
+}
+.card-d.flat {
+  border-color: transparent;
+  background: var(--bg-soft);
+}
+
+/* ============ Tag 标签补充：圆点 ============ */
+.tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
+
+/* ============ Badge 徽标演示 ============ */
+.badge-d {
+  position: relative;
+  display: inline-flex;
+}
+.badge-d .b-num {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  z-index: 1;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--red);
+  color:var(--on-status);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #fff;
+}
+.badge-d .b-dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  z-index: 1;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 1.5px solid #fff;
+}
+.badge-d .b-status {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: var(--green);
+}
+.badge-d .b-status.off {
+  background: #c9cdd4;
+}
+
+/* ============ Avatar 头像演示 ============ */
+.avatar-d {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.avatar-d.sm {
+  width: 26px;
+  height: 26px;
+  font-size: 12px;
+}
+.avatar-d.lg {
+  width: 52px;
+  height: 52px;
+  font-size: 19px;
+}
+.avatar-d.square {
+  border-radius: 8px;
+}
+.avatar-d .a-status {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: var(--green);
+}
+.avatar-group-d {
+  display: inline-flex;
+}
+.avatar-group-d .avatar-d {
+  border: 2px solid #fff;
+  margin-left: -9px;
+}
+.avatar-group-d .avatar-d:first-child {
+  margin-left: 0;
+}
+
+/* ============ Descriptions 描述列表演示 ============ */
+.desc-d {
+  width: 100%;
+  max-width: 300px;
+  font-size: 12px;
+}
+.dh-demo .desc-d {
+  max-width: 430px;
+  font-size: 13px;
+}
+.desc-d .d-row {
+  display: flex;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.desc-d .d-row:last-child {
+  border-bottom: none;
+}
+.desc-d .d-label {
+  width: 88px;
+  flex: none;
+  color: var(--text-3);
+}
+.desc-d .d-value {
+  color: var(--text);
+}
+.desc-d.vertical .d-row {
+  flex-direction: column;
+  gap: 2px;
+}
+.desc-d.vertical .d-label {
+  width: auto;
+}
+.desc-d.bordered {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.desc-d.bordered .d-row {
+  padding: 7px 12px;
+}
+.desc-d.bordered .d-label {
+  background: var(--bg-soft);
+  margin: -7px 12px -7px -12px;
+  padding: 7px 12px;
+}
+
+/* ============ Statistic 数值统计演示 ============ */
+.stat-d {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.stat-d .s-label {
+  font-size: 12px;
+  color: var(--text-3);
+}
+.stat-d .s-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.dh-demo .stat-d .s-value {
+  font-size: 34px;
+}
+.stat-d .s-value small {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-3);
+  margin-left: 2px;
+}
+.stat-d .s-trend {
+  font-size: 12px;
+  font-weight: 600;
+}
+.stat-d .s-trend.up {
+  color: var(--green);
+}
+.stat-d .s-trend.down {
+  color: var(--red);
+}
+/* 高级内容与数据展示（tabs / segmented / collapse / timeline / tree / carousel / empty / image） */
+
+/* ---- Tabs 补充（交互样式在 ui.css 的 .demo-tabs） ---- */
+.tabs-anat {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  max-width: 100%;
+  text-align: left;
+}
+.tabs-anat-bar {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--border);
+}
+.tabs-anat-tab {
+  position: relative;
+  padding: 7px 13px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.tabs-anat-tab.on {
+  color: var(--brand);
+  font-weight: 500;
+}
+.tabs-anat-tab.on::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--brand);
+  border-radius: 2px;
+}
+.tabs-anat-panel {
+  display: block;
+  padding: 12px 4px 2px;
+  font-size: 13px;
+  color: var(--text-3);
+}
+/* 变体：卡片型 */
+.tabs-v-card {
+  display: inline-flex;
+  gap: 6px;
+}
+.tabs-v-card i {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--text-2);
+  padding: 5px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px 6px 0 0;
+  background: var(--bg-soft);
+}
+.tabs-v-card i.on {
+  background: var(--bg);
+  color: var(--brand);
+  font-weight: 500;
+  border-bottom-color: #fff;
+}
+/* 变体：胶囊型 */
+.tabs-v-pill {
+  display: inline-flex;
+  gap: 2px;
+}
+.tabs-v-pill i {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--text-2);
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+.tabs-v-pill i.on {
+  background: var(--brand-light);
+  color: var(--brand);
+  font-weight: 500;
+}
+
+/* ---- Segmented 分段控件 ---- */
+.seg-ctl {
+  display: inline-flex;
+  gap: 2px;
+  background: var(--bg-hover);
+  border-radius: 9px;
+  padding: 3px;
+}
+.seg-opt {
+  padding: 5px 15px;
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.seg-opt.on {
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 500;
+  box-shadow: 0 1px 4px rgba(29, 33, 41, 0.14);
+}
+.seg-ctl.sm .seg-opt {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+.seg-rows {
+  width: 220px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.seg-rows i {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--bg-hover);
+}
+
+/* ---- Collapse 折叠面板 ---- */
+.cp-demo {
+  width: 280px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.cp-item {
+  display: block;
+  border-bottom: 1px solid var(--border-light);
+}
+.cp-item:first-child {
+  border-top: 1px solid var(--border-light);
+}
+.cp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 2px;
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 500;
+}
+.cp-arrow {
+  color: var(--text-3);
+  font-size: 12px;
+}
+.cp-body {
+  display: block;
+  padding: 0 2px 10px;
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+/* 变体：简洁无边框 */
+.cp-ghost .cp-item,
+.cp-ghost .cp-item:first-child {
+  border: none;
+}
+/* 变体：卡片式 */
+.cp-card {
+  gap: 8px;
+}
+.cp-card .cp-item,
+.cp-card .cp-item:first-child {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 0 10px;
+}
+
+/* ---- Timeline 时间轴 ---- */
+.tl-demo {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.tl-item {
+  display: flex;
+  gap: 10px;
+  position: relative;
+  padding-bottom: 14px;
+}
+.tl-item:last-child {
+  padding-bottom: 0;
+}
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 12px;
+  bottom: 0;
+  width: 1.5px;
+  background: var(--border);
+}
+.tl-item:last-child::before {
+  display: none;
+}
+.tl-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c9cdd4;
+  flex: none;
+  margin-top: 4px;
+  position: relative;
+  z-index: 1;
+}
+.tl-dot.done {
+  background: var(--green);
+}
+.tl-dot.doing {
+  background: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-light);
+}
+.tl-dot.fail {
+  background: var(--red);
+}
+.tl-cont {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.tl-cont b {
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 500;
+}
+.tl-cont span {
+  font-size: 12px;
+  color: var(--text-3);
+}
+/* 变体：水平式 */
+.tl-h {
+  display: flex;
+  width: 300px;
+  max-width: 100%;
+}
+.tl-h-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+}
+.tl-h-item::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: -50%;
+  right: 50%;
+  height: 1.5px;
+  background: var(--border);
+}
+.tl-h-item:first-child::before {
+  display: none;
+}
+.tl-h-item i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c9cdd4;
+  position: relative;
+  z-index: 1;
+}
+.tl-h-item i.done {
+  background: var(--green);
+}
+.tl-h-item i.doing {
+  background: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-light);
+}
+.tl-h-item b {
+  font-size: 12px;
+  color: var(--text);
+  font-weight: 500;
+}
+.tl-h-item span {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* ---- Tree 树形控件 ---- */
+.tr-demo {
+  width: 230px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  text-align: left;
+}
+.tr-node {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 4px;
+  border-radius: 5px;
+}
+.tr-node:hover {
+  background: var(--bg-soft);
+}
+.tr-arrow {
+  width: 12px;
+  font-size: 12px;
+  color: var(--text-3);
+  text-align: center;
+  flex: none;
+}
+.tr-label {
+  color: var(--text-2);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.tr-label.on {
+  color: var(--brand);
+  background: var(--brand-light);
+}
+.tr-children {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 17px;
+}
+/* 变体：可勾选 */
+.tr-box {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  flex: none;
+  position: relative;
+  border: 1.5px solid #c9cdd4;
+  background: var(--bg);
+}
+.tr-box.on {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+.tr-box.on::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 7px;
+  border-right: 1.5px solid #fff;
+  border-bottom: 1.5px solid #fff;
+  transform: rotate(45deg);
+}
+/* 变体：带连接线 */
+.tr-line .tr-children {
+  border-left: 1px solid var(--border);
+  margin-left: 10px;
+  padding-left: 11px;
+}
+
+/* ---- Carousel 走马灯 ---- */
+.cr-demo {
+  width: 250px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cr-body {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cr-stage {
+  display: block;
+  flex: 1;
+  height: 86px;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+.cr-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+}
+.cr-slide.a {
+  background: url("/assets/slide-summer.png") center/cover;
+}
+.cr-slide.b {
+  background: url("/assets/slide-city.png") center/cover;
+}
+.cr-slide.c {
+  background: url("/assets/slide-forest.png") center/cover;
+}
+.cr-slide {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+}
+.cr-arrow {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  box-shadow: 0 1px 4px rgba(29, 33, 41, 0.1);
+}
+.cr-dots {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+.cr-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--border);
+}
+.cr-dots i.on {
+  width: 14px;
+  background: var(--brand);
+}
+/* 变体：淡入淡出 */
+.cr-fade .cr-slide.b {
+  opacity: 0.45;
+}
+/* 变体：卡片式 */
+.cr-cards {
+  overflow: visible;
+  display: flex;
+  gap: 6px;
+}
+.cr-cards .cr-slide {
+  position: static;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.cr-cards .cr-slide.a {
+  flex: 2;
+}
+.cr-cards .cr-slide.b,
+.cr-cards .cr-slide.c {
+  flex: 1;
+  opacity: 0.5;
+  font-size: 0;
+}
+
+/* ---- Empty 空状态 ---- */
+.ep-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.ep-illus {
+  display: block;
+  width: 72px;
+  height: 56px;
+  border-radius: 6px;
+  background: url("/assets/empty-box.png") center/contain no-repeat;
+  position: relative;
+}
+.ep-illus.alt {
+  filter: hue-rotate(175deg);
+}
+.ep-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+}
+.ep-text b {
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 500;
+}
+.ep-text span {
+  font-size: 12px;
+  color: var(--text-3);
+}
+.ep-demo .btn {
+  padding: 5px 14px;
+  font-size: 13px;
+}
+
+/* ---- Image 图片 ---- */
+.im-demo {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.im-box {
+  display: block;
+  width: 92px;
+  height: 66px;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+.im-photo {
+  position: absolute;
+  inset: 0;
+  background: url("/assets/photo-cat.png") center/cover;
+}
+.im-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(29, 33, 41, 0.45);
+  color: #fff;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.im-box.fail {
+  background: var(--bg-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.im-fallback {
+  font-size: 12px;
+  color: var(--text-3);
+  text-align: center;
+  line-height: 1.5;
+}
+/* 变体：完整显示 / 圆形 */
+.im-contain {
+  background: var(--bg-hover);
+}
+.im-contain .im-photo {
+  inset: 10px 0;
+}
+.im-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+}

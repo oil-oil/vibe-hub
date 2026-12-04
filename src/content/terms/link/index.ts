@@ -1,0 +1,255 @@
+import { defineTerm } from "../../define-term.ts";
+
+export default defineTerm({
+  id: "link",
+  name: "Link",
+  cn: "链接",
+  cat: "按钮与链接",
+  tagline: "链接是带用户前往另一个页面、页内位置或资源地址的可点击文本或元素",
+  desc: "例如“查看订单详情”可打开详情页，“下载发票”可取得文件。链接不应用来提交或保存数据；这类动作应使用按钮。",
+  quote: "这段文字要能让人点，点了跳到另一个页面。",
+  references: [
+    {
+      title: "<a> 锚元素",
+      title_en: "<a>: The Anchor element",
+      source: "MDN",
+      url: "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a",
+    },
+    {
+      title: "链接模式",
+      title_en: "Link Pattern",
+      source: "WAI-ARIA APG",
+      url: "https://www.w3.org/WAI/ARIA/apg/patterns/link/",
+    },
+  ],
+  demo: '<div class="link-p">还没有账号？<a class="link-a">立即注册</a><br>遇到问题了？看看<a class="link-a">帮助文档</a>或<a class="link-a">官方社区 ↗</a></div>',
+  demoDetail:
+    '<div class="link-article">\n    <div class="link-article-title">把提示词写好的三个习惯</div>\n    <p>上手之前，建议先翻一遍<a class="link-a">组件图鉴</a>，遇到不认识的术语随时查<a class="link-a">官方文档 ↗</a>，再回到本教程继续。</p>\n    <a class="link-a">阅读全文 →</a>\n  </div>',
+  use: [
+    {
+      t: "<b>页面之间跳转</b>：去详情页、去设置页",
+      m: "btn-vs-link",
+    },
+    {
+      t: "<b>正文里引用资料</b>：协议、文档，不打断阅读节奏",
+      m: "sw-agree",
+    },
+    {
+      t: "<b>次级入口</b>：列表末尾的“查看详情 →”",
+      m: "link-more",
+    },
+    {
+      t: "<b>跳到外部网站</b>：加 ↗ 告诉别人会离开本站",
+      m: "link-external",
+    },
+  ],
+  dont: [
+    {
+      t: "需要<b>执行操作</b>，如提交、删除、保存：使用 {c:button}",
+      m: "btn-form",
+    },
+    {
+      t: "<b>整段文字都做成链接</b>，点击范围过大且链接目的不清楚",
+      m: "link-long",
+      bad: true,
+    },
+    {
+      t: "文案只写<b>“点击这里”</b>，不说点了去哪",
+      m: "link-here",
+      bad: true,
+    },
+    {
+      t: "做成<b>和普通文字一样</b>，用户难以辨认它可以点击",
+      m: "link-invisible",
+      bad: true,
+    },
+  ],
+  scenes: ["文章正文引用", "“查看详情”入口", "登录 / 注册互跳", "外部文档跳转"],
+  sceneUI: [
+    '<div style="max-width:400px;margin:0 auto">\n      <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px">把提示词写好的三个习惯</div>\n      <div style="font-size:12px;color:var(--text-2);line-height:1.9;margin-bottom:8px">上手之前，建议先翻一遍<a class="link-a">组件图鉴</a>，遇到不认识的术语随时查<a class="link-a">官方文档 ↗</a>，再回到本教程继续，边学边练效果最好。</div>\n      <a class="link-a" style="font-size:12px">阅读全文 →</a>\n    </div>',
+    '<div style="max-width:400px;margin:0 auto">\n      <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border-light)">\n        <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500;color:var(--text)">官网改版设计稿</div><div style="font-size:12px;color:var(--text-3)">林小hu 更新于 2 小时前</div></div>\n        <a class="link-a" style="font-size:12px;flex:none">查看详情 →</a>\n      </div>\n      <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border-light)">\n        <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500;color:var(--text)">支付流程走查报告</div><div style="font-size:12px;color:var(--text-3)">陈小机 更新于昨天</div></div>\n        <a class="link-a" style="font-size:12px;flex:none">查看详情 →</a>\n      </div>\n      <div style="display:flex;align-items:center;gap:10px;padding:9px 0">\n        <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500;color:var(--text)">新手引导埋点方案</div><div style="font-size:12px;color:var(--text-3)">林小hu 更新于 3 天前</div></div>\n        <a class="link-a" style="font-size:12px;flex:none">查看详情 →</a>\n      </div>\n    </div>',
+    '<div style="max-width:300px;margin:0 auto;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow-card)">\n      <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:12px">登录账号</div>\n      <input class="demo-input" style="width:100%;margin-bottom:10px" value="you@example.com">\n      <button class="btn btn-primary" style="width:100%;margin-bottom:12px">登 录</button>\n      <div style="display:flex;justify-content:space-between;font-size:12px">\n        <a class="link-a">忘记密码</a>\n        <span style="color:var(--text-3)">还没有账号？<a class="link-a">立即注册</a></span>\n      </div>\n    </div>',
+    '<div style="max-width:400px;margin:0 auto;border:1px solid var(--red);border-left:3px solid var(--red);border-radius:10px;padding:12px 14px;background:var(--red-light)">\n      <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px">部署失败：构建超时</div>\n      <div style="font-size:12px;color:var(--text-2);line-height:1.8">第 3 步「安装依赖」超过 10 分钟被中断。建议按<a class="link-a">构建优化指南 ↗</a>开启缓存，或去<a class="link-a">官方社区 ↗</a>发帖求助。</div>\n    </div>',
+  ],
+  anatomy: {
+    demo: '<span class="ap" data-ap="root"><a class="link-a" style="font-size:15px"><span class="ap" data-ap="label">查看使用文档</span><span class="ap" data-ap="icon">&nbsp;↗</span></a></span>',
+    parts: [
+      {
+        key: "root",
+        cn: "链接本体",
+        en: "Link",
+        desc: "整段可点击区域，要通过文字样式、悬停和焦点状态让人看得出可以打开",
+        desc_en:
+          "The full clickable area; text styling, hover, and focus states should make its behavior recognizable",
+      },
+      {
+        key: "label",
+        cn: "链接文字",
+        en: "Anchor Text",
+        desc: "说清楚点了去哪，别写“点击这里”",
+        desc_en: "Says where the click takes you; never write “click here”",
+      },
+      {
+        key: "icon",
+        cn: "外部图标",
+        en: "External Icon",
+        desc: "可选，↗ 表示会离开本站",
+        desc_en: "Optional, ↗ marks that you're leaving the site",
+      },
+    ],
+    demo_en:
+      '<span class="ap" data-ap="root"><a class="link-a" style="font-size:15px"><span class="ap" data-ap="label">View usage documentation</span><span class="ap" data-ap="icon"> ↗</span></a></span>',
+  },
+  variants: [
+    {
+      cn: "内联链接",
+      en: "Inline",
+      demo: '<span class="link-p">详情见<a class="link-a">帮助文档</a></span>',
+      demo_en: '<span class="link-p">See the <a class="link-a">help docs</a> for details</span>',
+      when: "正文中间跳资料，不打断阅读",
+      when_en: "Jump to references mid-sentence without breaking the reading flow",
+    },
+    {
+      cn: "独立链接",
+      en: "Standalone",
+      demo: '<a class="link-a">查看全部动态 →</a>',
+      demo_en: '<a class="link-a">View all activity →</a>',
+      when: "单独一行做次级入口，如查看全部",
+      when_en: "A secondary entry on its own line, like view all",
+    },
+    {
+      cn: "外部链接",
+      en: "External",
+      demo: '<a class="link-a">官方文档 ↗</a>',
+      demo_en: '<a class="link-a">Official docs ↗</a>',
+      when: "会跳到站外时用它，记得带 ↗",
+      when_en: "Use when the destination is off-site — remember the ↗",
+    },
+    {
+      cn: "弱链接",
+      en: "Subtle",
+      demo: '<a class="link-a link-subtle">收起评论</a>',
+      demo_en: '<a class="link-a link-subtle">Collapse comments</a>',
+      when: "收起、换一批这类不重要的跳转",
+      when_en: "Low-stakes jumps like collapse or show another batch",
+    },
+  ],
+  lessonPractice: {
+    title: "订单号点开后要进入独立详情页，网址可复制，也能用浏览器返回。怎样实现最合适？",
+    options: [
+      {
+        id: "real-link",
+        label: "把订单号做成指向详情地址的链接",
+        correct: true,
+        feedback: "链接会表达明确目的地，同时保留复制地址、浏览器返回和键盘访问能力。",
+      },
+      {
+        id: "inline-button",
+        label: "用按钮在当前列表下方展开详情",
+        correct: false,
+        feedback: "按钮适合执行当前页动作，但展开内容不会形成可复制的独立详情地址。",
+      },
+      {
+        id: "clickable-text",
+        label: "给普通文字绑定点击并替换当前内容",
+        correct: false,
+        feedback: "普通文字缺少链接语义，也容易丢失地址、焦点和浏览器导航能力。",
+      },
+    ],
+    en: {
+      title:
+        "Clicking an order number should open its own detail page with a copyable URL and browser Back support. What fits best?",
+      options: [
+        {
+          id: "real-link",
+          label: "Make the order number a link to the detail URL",
+          correct: true,
+          feedback:
+            "A link provides a real destination plus URL copying, browser history, and keyboard access.",
+        },
+        {
+          id: "inline-button",
+          label: "Use a button to expand details below the current list",
+          correct: false,
+          feedback:
+            "A button can reveal content, but it does not provide the independent, copyable destination requested.",
+        },
+        {
+          id: "clickable-text",
+          label: "Attach a click handler to plain text and replace the page content",
+          correct: false,
+          feedback:
+            "Plain clickable text lacks link semantics and can lose URL, focus, and browser navigation behavior.",
+        },
+      ],
+    },
+  },
+  lessonAgentPrompt: {
+    title: "你可以这样告诉 AI Agent",
+    text: "把订单号改成指向对应详情地址的链接，不要用普通文字绑定点击。请验证链接可用键盘聚焦、可复制地址，并且进入详情后浏览器返回能回到订单列表。",
+    en: {
+      title: "You can say this to an AI Agent",
+      text: "Turn each order number into a link to its detail URL instead of attaching a click handler to plain text. Verify keyboard focus, URL copying, and browser Back returning to the order list.",
+    },
+  },
+  en: {
+    tagline: "Click to open another page, location, or file",
+    desc: "A link takes people to another page, a place on the same page, or a downloadable file. Its text should make the destination clear, and keyboard users need a visible focus state. Use a {c:button} for actions such as saving or submitting.",
+    use: [
+      {
+        t: "Open another page or website",
+        m: "btn-vs-link",
+      },
+      {
+        t: "Jump to a section on the current page",
+        m: "sw-agree",
+      },
+      {
+        t: "Open documentation or a referenced source",
+        m: "link-more",
+      },
+      {
+        t: "Download a file or resource",
+        m: "link-external",
+      },
+    ],
+    dont: [
+      {
+        t: "Use a link to submit, save, or delete data",
+        m: "btn-form",
+      },
+      {
+        t: "Write only “click here” without naming the destination",
+        m: "link-long",
+        bad: true,
+      },
+      {
+        t: "Style it like plain text so people miss it",
+        m: "link-here",
+        bad: true,
+      },
+      {
+        t: "Open a new tab without a reason or a visible hint",
+        m: "link-invisible",
+        bad: true,
+      },
+    ],
+    scenes: ["Inline reference", "View details", "Sign in or sign up", "External documentation"],
+    demo: '<div class="link-p">No account yet? <a class="link-a">Sign up now</a><br>Running into issues? Check the <a class="link-a">help docs</a> or the <a class="link-a">community ↗</a></div>',
+    demoDetail:
+      '<div class="link-article">\n    <div class="link-article-title">Three habits for better prompts</div>\n    <p>Before diving in, skim the <a class="link-a">component gallery</a> first, look up unfamiliar terms in the <a class="link-a">official docs ↗</a> anytime, then come back and keep going.</p>\n    <a class="link-a">Read the full article →</a>\n  </div>',
+    sceneUI: [
+      '<div style="max-width:400px;margin:0 auto">\n      <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px">Three habits for better prompts</div>\n      <div style="font-size:12px;color:var(--text-2);line-height:1.9;margin-bottom:8px">Before diving in, skim the <a class="link-a">component gallery</a> first, look up unfamiliar terms in the <a class="link-a">official docs ↗</a> anytime, then come back and keep going — learning by doing works best.</div>\n      <a class="link-a" style="font-size:12px">Read the full article →</a>\n    </div>',
+      '<div style="max-width:400px;margin:0 auto">\n      <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border-light)">\n        <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500;color:var(--text)">Website redesign mockups</div><div style="font-size:12px;color:var(--text-3)">Alex updated 2 hours ago</div></div>\n        <a class="link-a" style="font-size:12px;flex:none">View details →</a>\n      </div>\n      <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border-light)">\n        <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500;color:var(--text)">Payment flow review report</div><div style="font-size:12px;color:var(--text-3)">Maya updated yesterday</div></div>\n        <a class="link-a" style="font-size:12px;flex:none">View details →</a>\n      </div>\n      <div style="display:flex;align-items:center;gap:10px;padding:9px 0">\n        <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500;color:var(--text)">Onboarding tracking plan</div><div style="font-size:12px;color:var(--text-3)">Alex updated 3 days ago</div></div>\n        <a class="link-a" style="font-size:12px;flex:none">View details →</a>\n      </div>\n    </div>',
+      '<div style="max-width:300px;margin:0 auto;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow-card)">\n      <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:12px">Sign in to your account</div>\n      <input class="demo-input" style="width:100%;margin-bottom:10px" value="you@example.com">\n      <button class="btn btn-primary" style="width:100%;margin-bottom:12px">Sign In</button>\n      <div style="display:flex;justify-content:space-between;font-size:12px">\n        <a class="link-a">Forgot password</a>\n        <span style="color:var(--text-3)">No account yet? <a class="link-a">Sign up now</a></span>\n      </div>\n    </div>',
+      '<div style="max-width:400px;margin:0 auto;border:1px solid var(--red);border-left:3px solid var(--red);border-radius:10px;padding:12px 14px;background:var(--red-light)">\n      <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px">Deploy failed: build timed out</div>\n      <div style="font-size:12px;color:var(--text-2);line-height:1.8">Step 3 “Install dependencies” was killed after 10 minutes. Enable caching with the <a class="link-a">build optimization guide ↗</a>, or ask for help in the <a class="link-a">community ↗</a>.</div>\n    </div>',
+    ],
+    quote: "Make this text clickable so it takes people to another page.",
+  },
+  sceneUI_en: [
+    '<div style="max-width:400px;margin:0 auto">\n      <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px">Three habits for better prompts</div>\n      <div style="font-size:12px;color:var(--text-2);line-height:1.9;margin-bottom:8px">Before diving in, skim the <a class="link-a">component gallery</a> first, look up unfamiliar terms in the <a class="link-a">official docs ↗</a> anytime, then come back and keep going — learning by doing works best.</div>\n      <a class="link-a" style="font-size:12px">Read the full article →</a>\n    </div>',
+    '<div style="max-width:400px;margin:0 auto">\n      <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border-light)">\n        <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500;color:var(--text)">Website redesign mockups</div><div style="font-size:12px;color:var(--text-3)">Alex updated 2 hours ago</div></div>\n        <a class="link-a" style="font-size:12px;flex:none">View details →</a>\n      </div>\n      <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border-light)">\n        <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500;color:var(--text)">Payment flow review report</div><div style="font-size:12px;color:var(--text-3)">Maya updated yesterday</div></div>\n        <a class="link-a" style="font-size:12px;flex:none">View details →</a>\n      </div>\n      <div style="display:flex;align-items:center;gap:10px;padding:9px 0">\n        <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500;color:var(--text)">Onboarding tracking plan</div><div style="font-size:12px;color:var(--text-3)">Alex updated 3 days ago</div></div>\n        <a class="link-a" style="font-size:12px;flex:none">View details →</a>\n      </div>\n    </div>',
+    '<div style="max-width:300px;margin:0 auto;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow-card)">\n      <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:12px">Sign in to your account</div>\n      <input class="demo-input" style="width:100%;margin-bottom:10px" value="you@example.com">\n      <button class="btn btn-primary" style="width:100%;margin-bottom:12px">Sign In</button>\n      <div style="display:flex;justify-content:space-between;font-size:12px">\n        <a class="link-a">Forgot password</a>\n        <span style="color:var(--text-3)">No account yet? <a class="link-a">Sign up now</a></span>\n      </div>\n    </div>',
+    '<div style="max-width:400px;margin:0 auto;border:1px solid var(--red);border-left:3px solid var(--red);border-radius:10px;padding:12px 14px;background:var(--red-light)">\n      <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px">Deploy failed: build timed out</div>\n      <div style="font-size:12px;color:var(--text-2);line-height:1.8">Step 3 “Install dependencies” was killed after 10 minutes. Enable caching with the <a class="link-a">build optimization guide ↗</a>, or ask for help in the <a class="link-a">community ↗</a>.</div>\n    </div>',
+  ],
+});

@@ -1,0 +1,616 @@
+/* ============ 迷你示意图原语（什么时候用 / 不用 的配图） ============ */
+.mk {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 12px 10px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.5;
+  min-height: 64px;
+}
+/* 错误示范：右上角红叉 */
+.mk.bad::after {
+  content: "✕";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--red);
+  color:var(--on-status);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mk-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.mk-row.between {
+  justify-content: space-between;
+}
+
+/* 白色小面板 */
+.mk-win {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+}
+/* 骨架线 */
+.mk-line {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: #e5e6eb;
+}
+
+/* 迷你按钮 */
+.mk-btn {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  border-radius: 4px;
+  padding: 3px 9px;
+  font-size: 12px;
+  line-height: 1.4;
+  border: 1px solid transparent;
+}
+.mk-btn.primary {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.mk-btn.outline {
+  border-color: var(--border);
+  color: var(--text-2);
+  background: var(--bg);
+}
+.mk-btn.danger {
+  background: var(--red-light);
+  color: var(--red);
+}
+.mk-btn.text {
+  color: var(--brand);
+  padding: 3px 4px;
+}
+.mk-link {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* 迷你输入 / 选择器 */
+.mk-input {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 8px;
+  min-width: 104px;
+  color: var(--text);
+  font-size: 12px;
+}
+.mk-input em {
+  color: var(--text-3);
+  font-style: normal;
+}
+.mk-input.focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 12%, transparent);
+}
+.mk-textarea {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 8px;
+  width: 100%;
+  color: var(--text-2);
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mk-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 8px;
+  color: var(--text);
+  font-size: 12px;
+}
+.mk-caret {
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--text-3);
+  border-bottom: 1.5px solid var(--text-3);
+  transform: rotate(45deg) translateY(-2px);
+}
+/* 展开的下拉 */
+.mk-drop {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(29, 33, 41, 0.12);
+  display: flex;
+  flex-direction: column;
+  width: 130px;
+  padding: 4px;
+}
+.mk-opt {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mk-opt.on {
+  background: var(--brand-light);
+  color: var(--brand);
+}
+/* 级联 */
+.mk-casc {
+  display: flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(29, 33, 41, 0.12);
+}
+.mk-casc .mk-opt {
+  width: 76px;
+  border-radius: 0;
+}
+
+/* 迷你开关 */
+.mk-switch {
+  width: 30px;
+  height: 17px;
+  border-radius: 999px;
+  flex: none;
+  background: #c9cdd4;
+  position: relative;
+  display: inline-block;
+}
+.mk-switch i {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+}
+.mk-switch.on {
+  background: var(--brand);
+}
+.mk-switch.on i {
+  left: 15px;
+}
+
+/* 迷你勾选 / 单选 */
+.mk-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.mk-box {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1.5px solid #c9cdd4;
+  background: var(--bg);
+  position: relative;
+  flex: none;
+}
+.mk-box.on {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+.mk-box.on::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 7px;
+  box-sizing: border-box;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translate(-50%, -60%) rotate(45deg);
+  transform-origin: center;
+}
+.mk-radio {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid #c9cdd4;
+  background: var(--bg);
+  position: relative;
+  flex: none;
+}
+.mk-radio.on {
+  border-color: var(--brand);
+}
+.mk-radio.on::after {
+  content: "";
+  position: absolute;
+  inset: 2.5px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+/* 迷你标签页 */
+.mk-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--border);
+  width: 100%;
+}
+.mk-tab {
+  padding: 3px 8px;
+  color: var(--text-3);
+  border-bottom: 2px solid transparent;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.mk-tab.on {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+
+/* 迷你标签 */
+.mk-tag {
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.mk-tag.blue {
+  color: var(--brand);
+  background: var(--brand-light);
+}
+.mk-tag.green {
+  color: var(--green);
+  background: var(--green-light);
+}
+.mk-tag.red {
+  color: var(--red);
+  background: var(--red-light);
+}
+.mk-tag.orange {
+  color: var(--warning);
+  background: var(--warning-light);
+}
+.mk-tag.gray {
+  color: var(--text-2);
+  background: var(--bg-hover);
+}
+
+/* 迷你 Toast */
+.mk-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 4px 10px;
+  box-shadow: 0 2px 8px rgba(29, 33, 41, 0.1);
+  font-size: 12px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.mk-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  flex: none;
+}
+.mk-dot.red {
+  background: var(--red);
+}
+
+/* 场景画（小窗口 + 遮罩 + 弹窗 / 浮层） */
+.mk-scene {
+  position: relative;
+  width: 100%;
+  height: 88px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--border-light);
+}
+.mk-scene.tall {
+  height: 110px;
+}
+.mk-skel {
+  position: absolute;
+  inset: 0;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mk-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(29, 33, 41, 0.32);
+}
+.mk-modal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 78%;
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 8px 10px;
+  box-shadow: 0 4px 16px rgba(29, 33, 41, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.mk-modal .m-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+.mk-modal .m-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-top: 2px;
+}
+.mk-modal .m-actions .mk-btn {
+  padding: 2px 7px;
+  font-size: 12px;
+}
+.mk-modal.small {
+  width: 58%;
+}
+.mk-modal.offset {
+  left: 62%;
+  top: 42%;
+}
+.mk-toast-float {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+.mk-notif {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 66%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 9px;
+  box-shadow: 0 4px 14px rgba(29, 33, 41, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.mk-notif b {
+  font-size: 12px;
+  color: var(--text);
+}
+.mk-alert {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  background: var(--red-light);
+  border: 1px solid #fdcdc5;
+  border-radius: 5px;
+  padding: 5px 9px;
+  font-size: 12px;
+  color: var(--red);
+}
+
+/* 步骤条 */
+.mk-steps {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.mk-step {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-3);
+  font-size: 12px;
+}
+.mk-step i {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  flex: none;
+  border: 1.5px solid #c9cdd4;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-style: normal;
+}
+.mk-step.on {
+  color: var(--brand);
+}
+.mk-step.on i {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.mk-step-bar {
+  width: 16px;
+  height: 1.5px;
+  background: var(--border);
+}
+
+/* Loading / 进度 / 环形图 */
+.mk-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--brand-light);
+  border-top-color: var(--brand);
+  animation: mk-spin 0.8s linear infinite;
+}
+@keyframes mk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.mk-progress {
+  width: 100%;
+  height: 5px;
+  border-radius: 99px;
+  background: #ebedf0;
+  overflow: hidden;
+}
+.mk-progress i {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+  border-radius: 99px;
+}
+.mk-progress.stuck i {
+  background: #c9cdd4;
+}
+.mk-donut {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex: none;
+  background: conic-gradient(var(--brand) 0 66%, #ebedf0 66% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mk-donut i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--text-2);
+  font-style: normal;
+}
+
+/* Tooltip 示意 */
+.mk-tip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.mk-tip-bubble {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--inverse-bg);
+  color: var(--inverse-text);
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+  z-index: 2;
+}
+.mk-tip-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 3.5px solid transparent;
+  border-top-color: var(--text);
+}
+.mk-icon-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  font-size: 12px;
+}
+.mk-popover {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(29, 33, 41, 0.14);
+  padding: 7px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 2;
+}
+
+/* 手机框（移动端无悬停示意） */
+.mk-phone {
+  width: 44px;
+  height: 76px;
+  border: 2px solid var(--text-3);
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 6px 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* 截断文本 */
+.mk-truncate {
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+  color: var(--text);
+}
+
