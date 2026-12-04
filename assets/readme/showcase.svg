@@ -2,134 +2,151 @@
      width="1200" height="390" viewBox="0 0 1200 390"
      role="img" aria-labelledby="sc-en-title sc-en-desc">
   <title id="sc-en-title">What You Learn on VibeHub</title>
-  <desc id="sc-en-desc">Three hand-drawn visual cards illustrating VibeHub's interactive term diagrams across 8 domains, Avoid AI Slop practice checks, and the Agent API with companion Skill.</desc>
+  <desc id="sc-en-desc">Three airy visual cards illustrating VibeHub's 413 interactive term diagrams across 8 domains, Avoid AI Slop practice checks, and the Agent API with companion Skill.</desc>
 
   <defs>
-    <marker id="sc-arr" viewBox="0 0 10 10" refX="8" refY="5"
+    <filter id="sc-shadow-en" x="-8%" y="-8%" width="116%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.04"/>
+    </filter>
+    <marker id="sc-arr-en" viewBox="0 0 10 10" refX="8" refY="5"
             markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3559d8"/>
     </marker>
   </defs>
 
-  <!-- Canvas -->
-  <rect x="0" y="0" width="1200" height="390" rx="22" fill="#fafafa"/>
-  <rect x="1" y="1" width="1198" height="388" rx="21" fill="none" stroke="#e4e4e7" stroke-width="2"/>
+  <!-- Airy Outer Canvas -->
+  <rect x="0.5" y="0.5" width="1199" height="389" rx="20" fill="#f9fafc" stroke="#ebedf0" stroke-width="1"/>
 
   <!-- COLUMN 1: Visual Glossary Across 8 Domains -->
-  <g id="card-terms" transform="translate(32 28)">
-    <rect x="0" y="0" width="364" height="334" rx="16" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.8"/>
-    <text x="24" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif"
-          font-size="16" font-weight="700" fill="#3559d8">01  VISUAL TERMS</text>
+  <g id="card-terms" transform="translate(30 28)">
+    <rect x="0" y="0" width="366" height="334" rx="14" fill="#ffffff" stroke="#e5e8ef" stroke-width="1" filter="url(#sc-shadow-en)"/>
+    <text x="24" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="14" font-weight="600" fill="#3559d8">01  VISUAL TERMS</text>
     <text x="24" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-          font-size="22" font-weight="700" fill="#18181b">413 Illustrated Concepts</text>
+          font-size="21" font-weight="700" fill="#18181b">413 Illustrated Concepts</text>
 
-    <!-- Hand-drawn mini diagrams stack -->
     <!-- Mini 1: Hover state -->
-    <g transform="translate(24 90)">
-      <rect x="0" y="0" width="316" height="62" rx="10" fill="#f8fafc" stroke="#e4e4e7" stroke-width="1.4"/>
-      <text x="16" y="25" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif" font-size="14" font-weight="700" fill="#52525b">UI · Hover</text>
-      <rect x="16" y="33" width="96" height="20" rx="5" fill="#e4e4e7"/>
-      <text x="64" y="47" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#52525b">Default</text>
-      <line x1="120" y1="43" x2="144" y2="43" stroke="#3559d8" stroke-width="1.8" marker-end="url(#sc-arr)"/>
-      <rect x="152" y="32" width="112" height="22" rx="6" fill="#3559d8"/>
-      <text x="208" y="47" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#ffffff">Hover state</text>
-      <!-- Pointer arrow -->
+    <g transform="translate(22 88)">
+      <rect x="0" y="0" width="322" height="64" rx="10" fill="#f7f8fa" stroke="#edf0f5" stroke-width="1"/>
+      <text x="16" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600" fill="#5e6470">UI · Hover</text>
+      <rect x="16" y="33" width="90" height="22" rx="6" fill="#ffffff" stroke="#e5e8ef" stroke-width="1"/>
+      <text x="61" y="48" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#52525b">Default</text>
+      <line x1="114" y1="44" x2="140" y2="44" stroke="#3559d8" stroke-width="1.6" marker-end="url(#sc-arr-en)"/>
+      <rect x="148" y="32" width="116" height="24" rx="6" fill="#3559d8"/>
+      <text x="206" y="48" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#ffffff">Hover state</text>
       <path d="M 278 36 L 278 54 L 283 49 L 288 55 L 291 53 L 286 47 L 292 47 z" fill="#18181b"/>
     </g>
 
     <!-- Mini 2: API Proxy flow -->
-    <g transform="translate(24 164)">
-      <rect x="0" y="0" width="316" height="62" rx="10" fill="#f8fafc" stroke="#e4e4e7" stroke-width="1.4"/>
-      <text x="16" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif" font-size="14" font-weight="700" fill="#52525b">AI · API Proxy</text>
-      <rect x="16" y="34" width="68" height="20" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-      <text x="50" y="48" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif" font-size="12" font-weight="600" fill="#18181b">App</text>
-      <line x1="88" y1="44" x2="112" y2="44" stroke="#3559d8" stroke-width="1.6" marker-end="url(#sc-arr)"/>
-      <rect x="118" y="34" width="76" height="20" rx="5" fill="#eef2ff" stroke="#3559d8" stroke-width="1.4"/>
-      <text x="156" y="48" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif" font-size="12" font-weight="700" fill="#2a46b4">Relay</text>
-      <line x1="198" y1="44" x2="222" y2="44" stroke="#3559d8" stroke-width="1.6" marker-end="url(#sc-arr)"/>
-      <rect x="228" y="34" width="72" height="20" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-      <text x="264" y="48" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif" font-size="12" font-weight="600" fill="#18181b">Model</text>
+    <g transform="translate(22 164)">
+      <rect x="0" y="0" width="322" height="64" rx="10" fill="#f7f8fa" stroke="#edf0f5" stroke-width="1"/>
+      <text x="16" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600" fill="#5e6470">AI · API Proxy</text>
+      <rect x="16" y="33" width="70" height="22" rx="6" fill="#ffffff" stroke="#e5e8ef" stroke-width="1"/>
+      <text x="51" y="48" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" fill="#18181b">App</text>
+      <line x1="91" y1="44" x2="114" y2="44" stroke="#3559d8" stroke-width="1.5" marker-end="url(#sc-arr-en)"/>
+      <rect x="120" y="33" width="78" height="22" rx="6" fill="#eef2ff" stroke="#c7d5fa" stroke-width="1"/>
+      <text x="159" y="48" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#3559d8">Relay</text>
+      <line x1="203" y1="44" x2="226" y2="44" stroke="#3559d8" stroke-width="1.5" marker-end="url(#sc-arr-en)"/>
+      <rect x="232" y="33" width="74" height="22" rx="6" fill="#ffffff" stroke="#e5e8ef" stroke-width="1"/>
+      <text x="269" y="48" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" fill="#18181b">Model</text>
     </g>
 
     <!-- Mini 3: Git Branch -->
-    <g transform="translate(24 238)">
-      <rect x="0" y="0" width="316" height="62" rx="10" fill="#f8fafc" stroke="#e4e4e7" stroke-width="1.4"/>
-      <text x="16" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif" font-size="14" font-weight="700" fill="#52525b">Git · Branch &amp; Merge</text>
-      <line x1="28" y1="46" x2="288" y2="46" stroke="#18181b" stroke-width="2.2"/>
-      <path d="M 90 46 C 110 46, 116 32, 136 32 L 214 32 C 232 32, 238 46, 256 46" fill="none" stroke="#3559d8" stroke-width="2.2"/>
-      <circle cx="42" cy="46" r="5" fill="#18181b"/>
-      <circle cx="90" cy="46" r="5" fill="#18181b"/>
-      <circle cx="154" cy="32" r="5" fill="#3559d8"/>
-      <circle cx="204" cy="32" r="5" fill="#3559d8"/>
-      <circle cx="256" cy="46" r="5.5" fill="#287947"/>
+    <g transform="translate(22 240)">
+      <rect x="0" y="0" width="322" height="64" rx="10" fill="#f7f8fa" stroke="#edf0f5" stroke-width="1"/>
+      <text x="16" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600" fill="#5e6470">Git · Branch &amp; Merge</text>
+      <line x1="28" y1="47" x2="294" y2="47" stroke="#27272a" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 90 47 C 110 47, 116 33, 136 33 L 218 33 C 236 33, 242 47, 260 47" fill="none" stroke="#3559d8" stroke-width="2"/>
+      <circle cx="44" cy="47" r="4.5" fill="#27272a"/>
+      <circle cx="90" cy="47" r="4.5" fill="#27272a"/>
+      <circle cx="154" cy="33" r="4.5" fill="#3559d8"/>
+      <circle cx="206" cy="33" r="4.5" fill="#3559d8"/>
+      <circle cx="260" cy="47" r="5" fill="#287947"/>
     </g>
   </g>
 
   <!-- COLUMN 2: Practice & Avoid AI Slop -->
-  <g id="card-practice" transform="translate(418 28)">
-    <rect x="0" y="0" width="364" height="334" rx="16" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.8"/>
-    <text x="24" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif"
-          font-size="16" font-weight="700" fill="#b94046">02  JUDGMENT &amp; ANTI-SLOP</text>
+  <g id="card-practice" transform="translate(417 28)">
+    <rect x="0" y="0" width="366" height="334" rx="14" fill="#ffffff" stroke="#e5e8ef" stroke-width="1" filter="url(#sc-shadow-en)"/>
+    <text x="24" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="14" font-weight="600" fill="#b94046">02  JUDGMENT &amp; ANTI-SLOP</text>
     <text x="24" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-          font-size="22" font-weight="700" fill="#18181b">Verify Before Shipping</text>
+          font-size="21" font-weight="700" fill="#18181b">Verify Before Shipping</text>
 
     <!-- Bad AI default card -->
-    <g transform="translate(24 90)">
-      <rect x="0" y="0" width="316" height="94" rx="12" fill="#fff5f5" stroke="#fecaca" stroke-width="1.5"/>
-      <rect x="14" y="14" width="154" height="24" rx="6" fill="#fee2e2"/>
-      <text x="91" y="31" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif"
-            font-size="13" font-weight="700" fill="#b91c1c">✗ VAGUE AI DEFAULT</text>
-      <text x="16" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-            font-size="16" font-weight="500" fill="#7f1d1d">“Make it look modern &amp; clean”</text>
-      <text x="16" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-            font-size="15" fill="#991b1b">→ generic gradients, nested cards</text>
+    <g transform="translate(22 88)">
+      <rect x="0" y="0" width="322" height="100" rx="10" fill="#fff7f7" stroke="#fad8d5" stroke-width="1"/>
+      <rect x="14" y="14" width="154" height="24" rx="6" fill="#ffeceb"/>
+      <text x="91" y="30.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="12" font-weight="600" fill="#b94046">✗ VAGUE AI DEFAULT</text>
+      <text x="16" y="61" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+            font-size="15.5" font-weight="500" fill="#7f1d1d">“Make it look modern &amp; clean”</text>
+      <text x="16" y="85" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+            font-size="14" fill="#9f2b30">→ generic gradients, nested cards</text>
     </g>
 
     <!-- Good concrete rule card -->
-    <g transform="translate(24 198)">
-      <rect x="0" y="0" width="316" height="102" rx="12" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
-      <rect x="14" y="14" width="174" height="24" rx="6" fill="#dcfce7"/>
-      <text x="101" y="31" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif"
-            font-size="13" font-weight="700" fill="#166534">✓ CONCRETE ACCEPTANCE</text>
-      <text x="16" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-            font-size="16" font-weight="600" fill="#14532d">Name the pattern + check boundary</text>
-      <text x="16" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-            font-size="15" fill="#166534">→ interactive quiz &amp; AI Slop guide</text>
+    <g transform="translate(22 202)">
+      <rect x="0" y="0" width="322" height="102" rx="10" fill="#f3fbf5" stroke="#cdecd6" stroke-width="1"/>
+      <rect x="14" y="14" width="174" height="24" rx="6" fill="#e5f7ea"/>
+      <text x="101" y="30.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="12" font-weight="600" fill="#287947">✓ CONCRETE ACCEPTANCE</text>
+      <text x="16" y="61" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+            font-size="15.5" font-weight="600" fill="#185230">Name the pattern + check boundary</text>
+      <text x="16" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+            font-size="14" fill="#287947">→ interactive quiz &amp; AI Slop guide</text>
     </g>
   </g>
 
   <!-- COLUMN 3: Agent API & Skill -->
   <g id="card-agent" transform="translate(804 28)">
-    <rect x="0" y="0" width="364" height="334" rx="16" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.8"/>
-    <text x="24" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif"
-          font-size="16" font-weight="700" fill="#287947">03  AGENT API &amp; SKILL</text>
+    <rect x="0" y="0" width="366" height="334" rx="14" fill="#ffffff" stroke="#e5e8ef" stroke-width="1" filter="url(#sc-shadow-en)"/>
+    <text x="24" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="14" font-weight="600" fill="#287947">03  AGENT API &amp; SKILL</text>
     <text x="24" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-          font-size="22" font-weight="700" fill="#18181b">Human + Agent Ready</text>
+          font-size="21" font-weight="700" fill="#18181b">Human + Agent Ready</text>
 
     <!-- Companion Skill card -->
-    <g transform="translate(24 90)">
-      <rect x="0" y="0" width="316" height="122" rx="12" fill="#f8fafc" stroke="#e4e4e7" stroke-width="1.4"/>
-      <text x="16" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif"
-            font-size="14" font-weight="700" fill="#287947">VIBEHUB AGENT SKILL</text>
+    <g transform="translate(22 88)">
+      <rect x="0" y="0" width="322" height="122" rx="10" fill="#f7f8fa" stroke="#edf0f5" stroke-width="1"/>
+      <text x="16" y="25" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="12.5" font-weight="600" fill="#287947">VIBEHUB AGENT SKILL</text>
 
-      <rect x="16" y="38" width="284" height="32" rx="7" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.2"/>
-      <circle cx="32" cy="54" r="5" fill="#3559d8"/>
-      <text x="48" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-            font-size="15" font-weight="600" fill="#18181b">Plain speech → exact terms</text>
+      <rect x="14" y="36" width="294" height="34" rx="7" fill="#ffffff" stroke="#e5e8ef" stroke-width="1"/>
+      <circle cx="30" cy="53" r="4.5" fill="#3559d8"/>
+      <text x="45" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+            font-size="14.5" font-weight="500" fill="#18181b">Plain speech → exact terms</text>
 
-      <rect x="16" y="78" width="284" height="32" rx="7" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.2"/>
-      <circle cx="32" cy="94" r="5" fill="#287947"/>
-      <text x="48" y="99" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-            font-size="15" font-weight="600" fill="#18181b">Works in Cursor / Claude / Codex</text>
+      <rect x="14" y="78" width="294" height="34" rx="7" fill="#ffffff" stroke="#e5e8ef" stroke-width="1"/>
+      <circle cx="30" cy="95" r="4.5" fill="#287947"/>
+      <text x="45" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+            font-size="14.5" font-weight="500" fill="#18181b">Works in Cursor / Claude / Codex</text>
     </g>
 
-    <!-- Machine-readable Agent API terminal block -->
-    <g transform="translate(24 224)">
-      <rect x="0" y="0" width="316" height="76" rx="12" fill="#18181b"/>
-      <text x="16" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif"
-            font-size="14" font-weight="700" fill="#93c5fd">GET /api/agent/v1/lessons/flex</text>
-      <text x="16" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif"
-            font-size="14" fill="#a1a1aa">/llms.txt · /llms-full.txt · Skill</text>
+    <!-- Light, airy Agent API surface card -->
+    <g transform="translate(22 222)">
+      <rect x="0" y="0" width="322" height="82" rx="10" fill="#f7f8fa" stroke="#edf0f5" stroke-width="1"/>
+
+      <rect x="14" y="14" width="42" height="22" rx="5" fill="#eef2ff" stroke="#c7d5fa" stroke-width="1"/>
+      <text x="35" y="29" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="11.5" font-weight="700" fill="#3559d8">GET</text>
+      <text x="65" y="29.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="13" font-weight="600" fill="#18181b">/api/agent/v1/lessons/flex</text>
+
+      <!-- Surface endpoint pills -->
+      <g transform="translate(14 46)">
+        <rect x="0" y="0" width="84" height="24" rx="6" fill="#ffffff" stroke="#e5e8ef" stroke-width="1"/>
+        <text x="42" y="15.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+              font-size="11.5" fill="#5e6470">/llms.txt</text>
+
+        <rect x="92" y="0" width="118" height="24" rx="6" fill="#ffffff" stroke="#e5e8ef" stroke-width="1"/>
+        <text x="151" y="15.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+              font-size="11.5" fill="#5e6470">/llms-full.txt</text>
+
+        <rect x="218" y="0" width="76" height="24" rx="6" fill="#ffffff" stroke="#e5e8ef" stroke-width="1"/>
+        <text x="256" y="15.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+              font-size="11.5" font-weight="500" fill="#5e6470">Agent Skill</text>
+      </g>
     </g>
   </g>
 </svg>
