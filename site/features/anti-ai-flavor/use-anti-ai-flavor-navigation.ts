@@ -10,7 +10,7 @@ import type { FlavorEntry } from "./anti-ai-flavor-types";
 export function useAntiAiFlavorNavigation(entries: readonly FlavorEntry[]) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const savedViewRef = useRef<{ id: string | null; top: number }>({ id: null, top: 0 });
-  const transitioningRef = useRef(false);
+  const navTokenRef = useRef(0);
 
   useEffect(() => {
     const syncHash = () => {
@@ -28,9 +28,9 @@ export function useAntiAiFlavorNavigation(entries: readonly FlavorEntry[]) {
 
   function openEntry(event: MouseEvent<HTMLAnchorElement>, entry: FlavorEntry) {
     event.preventDefault();
-    if (transitioningRef.current) return;
     const card = event.currentTarget.closest<HTMLElement>(".aif-term-card");
     if (!card) return;
+    const token = ++navTokenRef.current;
 
     savedViewRef.current = { id: entry.id, top: card.getBoundingClientRect().top };
     const historyState =
@@ -49,7 +49,6 @@ export function useAntiAiFlavorNavigation(entries: readonly FlavorEntry[]) {
       return;
     }
 
-    transitioningRef.current = true;
     document.documentElement.dataset.dir = "open";
     card.classList.add("is-opening");
     card.style.viewTransitionName = "morph";
@@ -63,18 +62,19 @@ export function useAntiAiFlavorNavigation(entries: readonly FlavorEntry[]) {
       if (body) body.style.viewTransitionName = "detail-body-enter";
     });
     transition.finished.finally(() => {
+      card.classList.remove("is-opening");
+      if (navTokenRef.current !== token) return;
       const hero = document.getElementById("detail-hero");
       if (hero) hero.style.viewTransitionName = "";
       const body = document.querySelector<HTMLElement>(".aif-detail .detail-body");
       if (body) body.style.viewTransitionName = "";
-      card.classList.remove("is-opening");
       document.documentElement.dataset.dir = "";
-      transitioningRef.current = false;
     });
   }
 
   function closeEntry(selected: FlavorEntry | null) {
-    if (!selected || transitioningRef.current) return;
+    if (!selected) return;
+    const token = ++navTokenRef.current;
     const sourceId = selected.id;
     const saved = savedViewRef.current;
     const restoreCatalog = () => {
@@ -109,7 +109,6 @@ export function useAntiAiFlavorNavigation(entries: readonly FlavorEntry[]) {
       return;
     }
 
-    transitioningRef.current = true;
     const hero = document.getElementById("detail-hero");
     if (hero) {
       hero.style.viewTransitionName = "morph";
@@ -122,14 +121,15 @@ export function useAntiAiFlavorNavigation(entries: readonly FlavorEntry[]) {
     transition.finished.finally(() => {
       const card = document.querySelector<HTMLElement>(`.aif-term-card[data-id="${sourceId}"]`);
       if (card) card.style.viewTransitionName = "";
-      document.documentElement.dataset.dir = "";
-      transitioningRef.current = false;
+      if (navTokenRef.current === token) {
+        document.documentElement.dataset.dir = "";
+      }
       syncHistory();
     });
   }
 
   function navigateEntry(entry: FlavorEntry, direction: "prev" | "next") {
-    if (transitioningRef.current) return;
+    const token = ++navTokenRef.current;
     savedViewRef.current = { id: entry.id, top: savedViewRef.current.top };
     window.history.replaceState(
       { ...(window.history.state || {}), aifDetailId: entry.id },
@@ -143,7 +143,6 @@ export function useAntiAiFlavorNavigation(entries: readonly FlavorEntry[]) {
       return;
     }
 
-    transitioningRef.current = true;
     document.documentElement.dataset.dir = direction;
     const body = document.querySelector<HTMLElement>(".aif-detail .detail-body");
     if (body) body.style.viewTransitionName = "detail-body";
@@ -154,10 +153,10 @@ export function useAntiAiFlavorNavigation(entries: readonly FlavorEntry[]) {
       if (nextBody) nextBody.style.viewTransitionName = "detail-body";
     });
     transition.finished.finally(() => {
+      if (navTokenRef.current !== token) return;
       const nextBody = document.querySelector<HTMLElement>(".aif-detail .detail-body");
       if (nextBody) nextBody.style.viewTransitionName = "";
       document.documentElement.dataset.dir = "";
-      transitioningRef.current = false;
     });
   }
 

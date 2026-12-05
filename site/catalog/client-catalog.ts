@@ -64,7 +64,9 @@ export const CLIENT_ENTRIES: readonly ClientCatalogEntry[] = initialEntries;
 
 let snapshot = initialSnapshot;
 const entriesById = new Map(initialEntries.map((entry) => [entry.id, entry]));
+const initialEntriesById = new Map(initialEntries.map((entry) => [entry.id, entry]));
 const listeners = new Set<ClientCatalogListener>();
+const entryListeners = new Map<string, Set<ClientCatalogListener>>();
 const detailFetchPromises = new Map<string, Promise<CatalogDetail>>();
 const detailFetchAttempts = new Map<string, number>();
 const hydratedEntryIds = new Set<string>();
@@ -72,6 +74,38 @@ const hydratedEntryIds = new Set<string>();
 export function subscribe(listener: ClientCatalogListener): () => void {
   listeners.add(listener);
   return () => listeners.delete(listener);
+}
+
+/**
+ * Subscribe only to hydration updates for a single entry ID so hydrating a
+ * detail page never forces the catalog list to re-render or re-filter.
+ */
+export function subscribeClientEntry(
+  id: string | null,
+  listener: ClientCatalogListener,
+): () => void {
+  if (!id) return () => {};
+  let bucket = entryListeners.get(id);
+  if (!bucket) {
+    bucket = new Set<ClientCatalogListener>();
+    entryListeners.set(id, bucket);
+  }
+  bucket.add(listener);
+  return () => {
+    const currentBucket = entryListeners.get(id);
+    if (!currentBucket) return;
+    currentBucket.delete(listener);
+    if (currentBucket.size === 0) entryListeners.delete(id);
+  };
+}
+
+export function getServerClientEntry(id: string | null): ClientCatalogEntry | null {
+  if (!id) return null;
+  return initialEntriesById.get(id) ?? null;
+}
+
+export function isClientEntryHydrated(id: string | null | undefined): boolean {
+  return Boolean(id && hydratedEntryIds.has(id));
 }
 
 export function getSnapshot(): ClientCatalogSnapshot {
@@ -104,6 +138,7 @@ function publishEntry(
   });
   entriesById.set(id, nextEntry);
   listeners.forEach((listener) => listener());
+  entryListeners.get(id)?.forEach((listener) => listener());
   return nextEntry;
 }
 

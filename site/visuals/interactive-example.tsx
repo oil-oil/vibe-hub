@@ -1,7 +1,8 @@
 "use client";
 
-import { lazy, Suspense, useId, useRef, useState } from "react";
+import { Suspense, useId, useRef, useState } from "react";
 import type { InteractiveExample } from "../../src/content/model/types";
+import { createPreloadedComponent } from "../features/detail/preloaded-component";
 import {
   GIT_EXPANSION_STEP_PREFIX_TO_ID,
   GIT_EXPANSION_VISUAL_ID_SET,
@@ -9,7 +10,10 @@ import {
   type GitExpansionVisualId,
 } from "./concept-visual-ids";
 
-const MotionExpansionVisual = lazy(() =>
+const motionExpansionResource = createPreloadedComponent<{
+  example: InteractiveExample;
+  locale: "zh" | "en";
+}>(() =>
   import("./expansion/motion-expansion-visuals").then((mod) => ({
     default: function MotionExpansionWrapper({
       example,
@@ -23,14 +27,22 @@ const MotionExpansionVisual = lazy(() =>
   })),
 );
 
-const GitExpansionVisual = lazy(() =>
+const gitExpansionResource = createPreloadedComponent<{
+  kind: GitExpansionVisualId;
+  example: InteractiveExample;
+  locale: "zh" | "en";
+}>(() =>
   import("./expansion/git-expansion-visuals").then((mod) => ({
     default: mod.GitExpansionVisual,
   })),
 );
 
-function isMotionExpansionExample(example: InteractiveExample): boolean {
-  const firstStepId = example.steps[0]?.id ?? "";
+const MotionExpansionVisual = motionExpansionResource.Component;
+const GitExpansionVisual = gitExpansionResource.Component;
+
+function isMotionExpansionExample(example?: InteractiveExample, kind?: string): boolean {
+  if (kind && MOTION_EXPANSION_VISUAL_ID_SET.has(kind)) return true;
+  const firstStepId = example?.steps[0]?.id ?? "";
   const separatorIndex = firstStepId.indexOf("__");
   if (separatorIndex <= 0) return false;
   return MOTION_EXPANSION_VISUAL_ID_SET.has(firstStepId.slice(0, separatorIndex));
@@ -38,15 +50,37 @@ function isMotionExpansionExample(example: InteractiveExample): boolean {
 
 function resolveGitVisualId(
   kind: string | undefined,
-  example: InteractiveExample,
+  example?: InteractiveExample,
 ): GitExpansionVisualId | null {
   if (kind && GIT_EXPANSION_VISUAL_ID_SET.has(kind)) return kind as GitExpansionVisualId;
-  const firstStepId = example.steps[0]?.id ?? "";
+  const firstStepId = example?.steps[0]?.id ?? "";
   if (!firstStepId) return null;
   for (const [prefix, id] of GIT_EXPANSION_STEP_PREFIX_TO_ID) {
     if (firstStepId.startsWith(prefix)) return id;
   }
   return null;
+}
+
+export function preloadInteractiveExampleVisual(
+  kind: string | undefined,
+  example?: InteractiveExample,
+): Promise<void> {
+  if (isMotionExpansionExample(example, kind)) {
+    return motionExpansionResource.preload().then(() => undefined);
+  }
+  if (resolveGitVisualId(kind, example)) {
+    return gitExpansionResource.preload().then(() => undefined);
+  }
+  return Promise.resolve();
+}
+
+export function isInteractiveExampleVisualReady(
+  kind: string | undefined,
+  example?: InteractiveExample,
+): boolean {
+  if (isMotionExpansionExample(example, kind)) return motionExpansionResource.isReady();
+  if (resolveGitVisualId(kind, example)) return gitExpansionResource.isReady();
+  return true;
 }
 
 export default function InteractiveExampleVisual({

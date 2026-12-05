@@ -1,14 +1,10 @@
 "use client";
 
 import { startSiteViewTransition } from "../../view-transition.ts";
-import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
+import { useCallback, useRef, useState } from "react";
 import type { Dispatch, RefObject } from "react";
 import { flushSync } from "react-dom";
-import {
-  getClientEntry,
-  hasClientEntry,
-  type ClientCatalogEntry,
-} from "../../catalog/client-catalog.ts";
+import { hasClientEntry, type ClientCatalogEntry } from "../../catalog/client-catalog.ts";
 import type { AppEntry, AppLocale } from "../../app-types.ts";
 import { canVT, scrollTopInstant, syncUrl } from "../shell/navigation-helpers.ts";
 import {
@@ -16,11 +12,25 @@ import {
   type RouteView,
   type ShellAction,
 } from "../shell/use-shell-state.ts";
-import { loadRequiredPacks } from "../shell/style-resources.ts";
-import { preloadEntryChunks } from "./detail-resources.tsx";
+import { arePacksReadySync, loadRequiredPacks } from "../shell/style-resources.ts";
+import { isEntryChunksReadySync, preloadEntryChunks } from "./detail-resources.tsx";
 
 type CatalogEntry = ClientCatalogEntry & AppEntry;
 export type DetailTransitionDirection = "next" | "prev";
+
+/**
+ * Brief head-start budget (ms) before launching the morph transition progressively.
+ * On fast/cached networks the full detail finishes well within 36ms for a single-pass
+ * transition; on high-RTT connections we never stall the click and immediately expand
+ * the hero using in-memory list data while the detail body streams in behind the morph.
+ */
+const PROGRESSIVE_MORPH_BUDGET_MS = 36;
+
+function waitBudget(ms: number): Promise<"timeout"> {
+  return new Promise((resolve) => {
+    window.setTimeout(() => resolve("timeout"), ms);
+  });
+}
 
 interface UseDetailNavigationOptions {
   readonly activeMacroRef: RefObject<string>;
@@ -40,6 +50,8 @@ interface UseDetailNavigationOptions {
 interface UseDetailNavigationResult {
   readonly cancelPendingNavigation: () => void;
   readonly detailIdRef: RefObject<string | null>;
+  readonly detailLoadErrorId: string | null;
+  readonly detailReadyTick: number;
   readonly goDetail: (
     id: string,
     direction: DetailTransitionDirection,
@@ -55,6 +67,7 @@ interface UseDetailNavigationResult {
     entry: AppEntry | null | undefined,
     options?: { notify?: boolean },
   ) => Promise<boolean>;
+  readonly retryCurrentDetail: () => void;
   readonly transitionToCatalog: (nextRoute: RouteView, sourceId: string | null) => Promise<void>;
 }
 
@@ -77,37 +90,8 @@ export function useDetailNavigation({
   const navigationRequestRef = useRef(0);
   const savedViewRef = useRef<{ id: string | null; top: number }>({ id: null, top: 0 });
   const openingCardRef = useRef<HTMLElement | null>(null);
-  const committedEntriesRef = useRef(catalogEntries);
-  const catalogCommitWaitersRef = useRef(new Map<CatalogEntry, Set<() => void>>());
-
-  useLayoutEffect(() => {
-    committedEntriesRef.current = catalogEntries;
-    catalogEntries.forEach((entry) => {
-      const waiters = catalogCommitWaitersRef.current.get(entry);
-      if (!waiters) return;
-      catalogCommitWaitersRef.current.delete(entry);
-      waiters.forEach((resolve) => resolve());
-    });
-  }, [catalogEntries]);
-
-  useEffect(
-    () => () => {
-      catalogCommitWaitersRef.current.forEach((waiters) => {
-        waiters.forEach((resolve) => resolve());
-      });
-      catalogCommitWaitersRef.current.clear();
-    },
-    [],
-  );
-
-  const waitForCatalogCommit = useCallback((entry: CatalogEntry): Promise<void> => {
-    if (committedEntriesRef.current.includes(entry)) return Promise.resolve();
-    return new Promise((resolve) => {
-      const waiters = catalogCommitWaitersRef.current.get(entry) || new Set<() => void>();
-      waiters.add(resolve);
-      catalogCommitWaitersRef.current.set(entry, waiters);
-    });
-  }, []);
+  const [detailReadyTick, setDetailReadyTick] = useState(0);
+  const [detailLoadErrorId, setDetailLoadErrorId] = useState<string | null>(null);
 
   const clearOpeningCard = useCallback(() => {
     const card = openingCardRef.current;
@@ -120,7 +104,16 @@ export function useDetailNavigation({
   const cancelPendingNavigation = useCallback(() => {
     navigationRequestRef.current += 1;
     clearOpeningCard();
+    setDetailLoadErrorId(null);
   }, [clearOpeningCard]);
+
+  const isEntryPreparedSync = useCallback((entry: AppEntry | null | undefined): boolean => {
+    if (!entry) return false;
+    return (
+      arePacksReadySync((api) => api.packsForEntry(entry as ClientCatalogEntry)) &&
+      isEntryChunksReadySync(entry)
+    );
+  }, []);
 
   const prepareEntry = useCallback(
     async (
@@ -144,25 +137,89 @@ export function useDetailNavigation({
     [detailLoadFailed, showToast],
   );
 
+  const attachBackgroundPrepare = useCallback(
+    (entry: AppEntry, requestId: number, preparePromise: Promise<boolean>) => {
+      void preparePromise.then((ok) => {
+        if (requestId !== navigationRequestRef.current) return;
+        if (ok) {
+          setDetailLoadErrorId((currentError) => (currentError === entry.id ? null : currentError));
+          setDetailReadyTick((tick) => tick + 1);
+        } else {
+          setDetailLoadErrorId(entry.id);
+        }
+      });
+    },
+    [],
+  );
+
+  const retryCurrentDetail = useCallback(() => {
+    const id = detailIdRef.current;
+    if (!id) return;
+    const entry = catalogEntries.find((item) => item.id === id);
+    if (!entry) return;
+    const requestId = ++navigationRequestRef.current;
+    setDetailLoadErrorId(null);
+    const preparePromise = prepareEntry(entry, { notify: true });
+    attachBackgroundPrepare(entry, requestId, preparePromise);
+  }, [attachBackgroundPrepare, catalogEntries, prepareEntry]);
+
   const openDetail = useCallback(
     async (id: string, cardEl: HTMLElement, origin: "favorites" | null = null): Promise<void> => {
       if (openingCardRef.current) return;
-      const requestId = ++navigationRequestRef.current;
-      openingCardRef.current = cardEl;
-      cardEl.classList.add("is-opening");
-      cardEl.setAttribute("aria-busy", "true");
       const entry = catalogEntries.find((item) => item.id === id);
-      if (!(await prepareEntry(entry)) || requestId !== navigationRequestRef.current) {
-        clearOpeningCard();
-        return;
-      }
+      if (!entry) return;
 
-      const preparedEntry = getClientEntry(id) as CatalogEntry | null;
-      if (preparedEntry && preparedEntry !== entry) {
-        await waitForCatalogCommit(preparedEntry);
+      const requestId = ++navigationRequestRef.current;
+      setDetailLoadErrorId(null);
+      openingCardRef.current = cardEl;
+
+      const preparedSync = isEntryPreparedSync(entry);
+      if (!preparedSync) {
+        cardEl.classList.add("is-opening");
+        cardEl.setAttribute("aria-busy", "true");
+
+        const packsReadyNow = arePacksReadySync((api) =>
+          api.packsForEntry(entry as ClientCatalogEntry),
+        );
+        const packsPromise = packsReadyNow
+          ? Promise.resolve()
+          : loadRequiredPacks((api) => api.packsForEntry(entry as ClientCatalogEntry));
+        const preparePromise = Promise.all([packsPromise, preloadEntryChunks(entry)])
+          .then(() => true)
+          .catch((error) => {
+            console.error("Failed to prepare catalog entry", error);
+            showToast(detailLoadFailed);
+            return false;
+          });
+
+        if (!packsReadyNow) {
+          try {
+            await packsPromise;
+          } catch {
+            clearOpeningCard();
+            showToast(detailLoadFailed);
+            return;
+          }
+          if (requestId !== navigationRequestRef.current) {
+            clearOpeningCard();
+            return;
+          }
+        }
+
+        const raceResult = await Promise.race([
+          preparePromise.then((ok) => (ok ? ("ready" as const) : ("failed" as const))),
+          waitBudget(PROGRESSIVE_MORPH_BUDGET_MS),
+        ]);
         if (requestId !== navigationRequestRef.current) {
           clearOpeningCard();
           return;
+        }
+        if (raceResult === "failed") {
+          clearOpeningCard();
+          return;
+        }
+        if (raceResult === "timeout") {
+          attachBackgroundPrepare(entry, requestId, preparePromise);
         }
       }
 
@@ -176,8 +233,6 @@ export function useDetailNavigation({
       if (openingCardRef.current !== liveCard) {
         clearOpeningCard();
         openingCardRef.current = liveCard;
-        liveCard.classList.add("is-opening");
-        liveCard.setAttribute("aria-busy", "true");
       }
 
       savedViewRef.current = { id, top: liveCard.getBoundingClientRect().top };
@@ -239,15 +294,17 @@ export function useDetailNavigation({
     },
     [
       activeMacroRef,
+      attachBackgroundPrepare,
       catalogEntries,
       catalogRef,
       clearOpeningCard,
+      detailLoadFailed,
       dispatchRoute,
+      isEntryPreparedSync,
       locale,
       markSeen,
-      prepareEntry,
       query,
-      waitForCatalogCommit,
+      showToast,
     ],
   );
 
@@ -332,9 +389,47 @@ export function useDetailNavigation({
       returnId: string | null = null,
     ): Promise<void> => {
       if (id === detailIdRef.current) return;
-      const requestId = ++navigationRequestRef.current;
       const entry = catalogEntries.find((item) => item.id === id);
-      if (!(await prepareEntry(entry)) || requestId !== navigationRequestRef.current) return;
+      if (!entry) return;
+
+      const requestId = ++navigationRequestRef.current;
+      setDetailLoadErrorId(null);
+
+      if (!isEntryPreparedSync(entry)) {
+        const packsReadyNow = arePacksReadySync((api) =>
+          api.packsForEntry(entry as ClientCatalogEntry),
+        );
+        const packsPromise = packsReadyNow
+          ? Promise.resolve()
+          : loadRequiredPacks((api) => api.packsForEntry(entry as ClientCatalogEntry));
+        const preparePromise = Promise.all([packsPromise, preloadEntryChunks(entry)])
+          .then(() => true)
+          .catch((error) => {
+            console.error("Failed to prepare catalog entry", error);
+            showToast(detailLoadFailed);
+            return false;
+          });
+
+        if (!packsReadyNow) {
+          try {
+            await packsPromise;
+          } catch {
+            showToast(detailLoadFailed);
+            return;
+          }
+          if (requestId !== navigationRequestRef.current) return;
+        }
+
+        const raceResult = await Promise.race([
+          preparePromise.then((ok) => (ok ? ("ready" as const) : ("failed" as const))),
+          waitBudget(PROGRESSIVE_MORPH_BUDGET_MS),
+        ]);
+        if (requestId !== navigationRequestRef.current) return;
+        if (raceResult === "failed") return;
+        if (raceResult === "timeout") {
+          attachBackgroundPrepare(entry, requestId, preparePromise);
+        }
+      }
 
       markSeen(id);
       const validReturnId = returnId && hasClientEntry(returnId) ? returnId : null;
@@ -388,24 +483,30 @@ export function useDetailNavigation({
     },
     [
       activeMacroRef,
+      attachBackgroundPrepare,
       catalogEntries,
+      detailLoadFailed,
       detailOrigin,
       dispatchRoute,
       embedded,
+      isEntryPreparedSync,
       locale,
       markSeen,
-      prepareEntry,
       query,
+      showToast,
     ],
   );
 
   return {
     cancelPendingNavigation,
     detailIdRef,
+    detailLoadErrorId,
+    detailReadyTick,
     goDetail,
     goHome,
     openDetail,
     prepareEntry,
+    retryCurrentDetail,
     transitionToCatalog,
   };
 }

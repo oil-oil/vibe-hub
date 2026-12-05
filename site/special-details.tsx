@@ -1,10 +1,48 @@
-import { lazy, Suspense, type ReactNode } from "react";
-import type { EntryNameResolver } from "./app-types";
-import ConceptVisual from "./concept-visuals";
+import { Suspense, type ReactNode } from "react";
+import type { AppEntry, EntryNameResolver } from "./app-types";
+import ConceptVisual, { isConceptVisualReady, preloadConceptVisual } from "./concept-visuals";
+import { createPreloadedComponent } from "./features/detail/preloaded-component";
 import LessonExtras from "./lesson-extras";
 import { entryPath } from "./routes";
 
-const AgentSkillGuide = lazy(() => import("./agent-skill-guide"));
+const agentSkillGuideResource = createPreloadedComponent<{
+  module: AgentSkillGuideModule;
+  locale: Locale;
+}>(() => import("./agent-skill-guide"));
+const AgentSkillGuide = agentSkillGuideResource.Component;
+
+function resolveVisualModule(entry: AppEntry | null | undefined): ConceptVisualModule | undefined {
+  return entry?.modules?.find(
+    (module): module is ConceptVisualModule => module.type === "concept-visual",
+  );
+}
+
+/** Preload any lazy visual or skill-guide chunk needed by a concept entry. */
+export async function preloadSpecialEntryVisuals(
+  entry: AppEntry | null | undefined,
+): Promise<void> {
+  if (!entry) return;
+  const visual = resolveVisualModule(entry);
+  const kind = visual?.visualKind || entry.id;
+  const tasks: Promise<unknown>[] = [preloadConceptVisual(kind, visual?.example)];
+  const hasSkillGuide =
+    entry.id === "skill" ||
+    Boolean(entry.modules?.some((module) => module.type === "agent-skill-guide"));
+  if (hasSkillGuide) tasks.push(agentSkillGuideResource.preload());
+  await Promise.all(tasks);
+}
+
+export function isSpecialEntryVisualReady(entry: AppEntry | null | undefined): boolean {
+  if (!entry) return true;
+  const visual = resolveVisualModule(entry);
+  const kind = visual?.visualKind || entry.id;
+  if (!isConceptVisualReady(kind, visual?.example)) return false;
+  const hasSkillGuide =
+    entry.id === "skill" ||
+    Boolean(entry.modules?.some((module) => module.type === "agent-skill-guide"));
+  if (hasSkillGuide && !agentSkillGuideResource.isReady()) return false;
+  return true;
+}
 import type {
   AgentSkillGuideModule,
   BoundaryNoteModule,

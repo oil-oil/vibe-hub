@@ -60,11 +60,15 @@ function normalizeClientHead(): void {
   const absolute = (path: string): string => new URL(path, `${origin}/`).href;
   const setMeta = (key: string, selector: string, attributes: Record<string, string>) => {
     const node = ownedHeadNode(selector, key, () => document.createElement("meta"));
-    Object.entries(attributes).forEach(([name, value]) => node.setAttribute(name, value));
+    Object.entries(attributes).forEach(([name, value]) => {
+      if (node.getAttribute(name) !== value) node.setAttribute(name, value);
+    });
   };
   const setLink = (key: string, selector: string, attributes: Record<string, string>) => {
     const node = ownedHeadNode(selector, key, () => document.createElement("link"));
-    Object.entries(attributes).forEach(([name, value]) => node.setAttribute(name, value));
+    Object.entries(attributes).forEach(([name, value]) => {
+      if (node.getAttribute(name) !== value) node.setAttribute(name, value);
+    });
   };
 
   const titleNode = ownedHeadNode("title", "title", () => document.createElement("title"));
@@ -179,11 +183,18 @@ function ensureClientHeadObserver(): void {
       normalizeClientHead();
     });
   });
-  clientHeadObserver.observe(document.documentElement, {
-    childList: true,
-    subtree: true,
-    characterData: true,
-  });
+  if (document.head) {
+    clientHeadObserver.observe(document.head, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
+  }
+  if (document.body) {
+    clientHeadObserver.observe(document.body, {
+      childList: true,
+    });
+  }
 }
 
 export function syncClientHead({

@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import type { AppLocale, SpecialPage } from "../../app-types";
 import type { PracticeQuestion } from "../../catalog/practice-model.ts";
 import { prefetchPracticeQuestions } from "../practice/practice-resources.ts";
+import { prefetchStylePacks } from "./style-resources.ts";
 /* Skill and Lab render directly for full-route navigation. */
 import SkillPage from "../skill/skill-page.tsx";
 import LearningLab from "../lab/learning-lab.tsx";
@@ -19,6 +20,11 @@ const PracticePage = lazy(loadPracticePage);
 export function prefetchPracticePage() {
   prefetchPracticeQuestions();
   void loadPracticePage();
+}
+
+export function prefetchAntiAiFlavorPage() {
+  prefetchStylePacks(["anti-ai-flavor"]);
+  void loadAntiAiFlavorPage().catch(() => {});
 }
 
 export function ShellSpecialPage({
