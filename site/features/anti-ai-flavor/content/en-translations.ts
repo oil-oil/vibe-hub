@@ -303,6 +303,126 @@ export const EN_TRANSLATIONS: Readonly<Record<string, FlavorTranslation>> = {
     prompt:
       "Remove textbook essay transitions such as Moreover, Furthermore, Additionally, It is worth noting, In conclusion, and Ultimately. Let the facts connect naturally.",
   },
+  "backtick-plurals": {
+    request:
+      "Please stop writing `Skill`s and `diff`s—a bare plural 's' stuck onto backticks looks awkward.",
+    quote: "“Review all `diff`s before merging your `PR`s and updating local `Skill`s.”",
+    better: "“Review all diffs before merging your PRs and updating local Skills.”",
+    tagline:
+      "Gluing a bare plural 's' onto the end of inline code spans breaks the flow of technical prose.",
+    why: "Inline code marks literal commands, filenames, or symbols. Wrapping ordinary product nouns in backticks and hanging an 's' outside creates visual stutter that stands out in generated docs.",
+    examples: [
+      "Install three `Skill`s in your workspace.",
+      "Inspect the `diff`s across open `PR`s.",
+      "Manage background `Workflow`s automatically.",
+    ],
+    normal:
+      "You need the literal symbol and follow it with a plain noun, such as “multiple `config.json` files.”",
+    avoid:
+      "Use plain English plurals for concepts (Skills, PRs, diffs), or pair a literal code token with a following noun.",
+    prompt:
+      "Do not attach a bare plural 's' right after inline code backticks (like `Skill`s or `diff`s). Use plain English plurals or add a noun after the code span.",
+  },
+  "hype-buzzwords-en": {
+    request:
+      "Cut effortless, game-changer, and supercharge—just say what step the tool actually removes.",
+    quote: "“A true game-changer that effortlessly supercharges and revolutionizes your workflow.”",
+    better: "“Runs the linter on staged files in under two seconds before each commit.”",
+    tagline:
+      "Breathless launch superlatives make an ordinary utility read like a generic press ad.",
+    why: "Words like effortless, game-changer, revolutionize, and supercharge inflate routine improvements without explaining how the tool works or where its limits sit.",
+    examples: [
+      "Effortlessly supercharge your productivity.",
+      "A revolutionary game-changer for modern teams.",
+      "Turbocharge every step of your pipeline.",
+    ],
+    normal:
+      "You are quoting an external review or immediately pairing the claim with verifiable benchmarks.",
+    avoid:
+      "Replace promotional superlatives with the exact task automated, measured timing, and scope.",
+    prompt:
+      "Remove hype words such as effortless, game-changer, revolutionize, and supercharge. State the concrete action, speed, or limit instead.",
+  },
+  "press-release-closings-en": {
+    request: "Skip the “major milestone” and “paving the way” wrap-up—just state what ships next.",
+    quote: "“This release marks a major milestone, paving the way for a brighter future.”",
+    better:
+      "“Offline draft sync ships today; conflict resolution for shared docs is scheduled for next month.”",
+    tagline:
+      "Routine updates and short notes end with ceremonial milestone language instead of concrete outcomes.",
+    why: "Phrases like marks a pivotal milestone, paves the way, and serves as a testament inflate small changes into historical announcements while adding zero useful detail.",
+    examples: [
+      "This marks a pivotal milestone in our journey.",
+      "Paving the way for a new era of collaboration.",
+      "A testament to the power of modern tooling.",
+    ],
+    normal:
+      "An annual report or major release genuinely summarizes a dated milestone alongside concrete next steps.",
+    avoid: "Stop on the last concrete fact, or state the exact limitation and upcoming work.",
+    prompt:
+      "Remove press-release closings such as marks a milestone, paves the way, sets the stage, and testament to. End with a concrete result or next step.",
+  },
+  "stacked-hedges-en": {
+    request: "Stop stacking could potentially, might possibly, and to some extent in one sentence.",
+    quote: "“This setting could potentially reduce latency, though results might possibly vary.”",
+    better:
+      "“Enabling caching cuts repeat query latency by about 40% when the payload stays under 1 MB.”",
+    tagline:
+      "Piling two or three cautious qualifiers into one clause hides what actually causes the outcome.",
+    why: "Models often hedge defensively by combining could, potentially, might, possibly, and to some extent. Double hedging sounds evasive and takes up room where a real condition belongs.",
+    examples: [
+      "This approach could potentially improve speed.",
+      "It might possibly affect layouts to some extent.",
+      "In some cases, it may perhaps help reduce errors.",
+    ],
+    normal:
+      "Real uncertainty exists, and the sentence uses one plain qualifier while naming the deciding factor.",
+    avoid:
+      "Keep at most one qualifier (such as may or can) and explain the concrete condition behind it.",
+    prompt:
+      "Cut stacked hedges like could potentially, might possibly, and perhaps to some extent. Keep at most one qualifier and state the actual condition.",
+  },
+  "unsourced-claims-en": {
+    request:
+      "Drop unnamed “experts widely agree” claims and don’t write “100% guaranteed” without proof.",
+    quote: "“Experts widely agree this is best, and the fix is 100% guaranteed to stop all bugs.”",
+    better:
+      "“Passes all 48 integration tests on Node 22; older browser polyfills were not tested.”",
+    tagline:
+      "Unnamed authority and absolute guarantees project confidence where citations and test bounds belong.",
+    why: "Phrases like “experts widely agree” and “studies show” cannot be verified, while “100% guaranteed” overstates what a test suite can prove. Both undermine trust in technical writing.",
+    examples: [
+      "Experts widely agree this is the gold standard.",
+      "Multiple studies show faster onboarding.",
+      "100% guaranteed to prevent data loss forever.",
+    ],
+    normal:
+      "The sentence cites a named report, year, or link, or explains the exact check and scope behind a guarantee.",
+    avoid:
+      "Name the real source or remove the attribution, and replace absolutes with the exact environment and tests that passed.",
+    prompt:
+      "Remove unsourced attributions (experts agree, studies show) and absolute guarantees (100% guaranteed, completely eliminates). Cite real sources or state what was actually tested.",
+  },
+  "chat-pleasantries-en": {
+    request:
+      "Cut “Certainly! Great question!” and “I hope this helps!”—just give me the actual answer.",
+    quote: "“Certainly! Great question. Here is your summary—I hope this helps!”",
+    better: "“Here are the three breaking changes in v2.4 and how to update each call site.”",
+    tagline:
+      "Chatbot greetings, flattery, and sign-offs leak straight into finished docs, emails, and posts.",
+    why: "Wrappers like “Certainly!”, “Great question!”, and “I hope this helps!” belong to conversational assistant UIs. Left inside published copy or PR notes, they immediately signal unedited generated text.",
+    examples: [
+      "Certainly! I’d be happy to help with that.",
+      "Great question! Let’s break this down.",
+      "I hope this helps! Feel free to reach out anytime.",
+    ],
+    normal:
+      "You are writing a personal reply or support message where a brief closing fits the relationship.",
+    avoid:
+      "Begin directly with the first factual sentence and end once the requested information is complete.",
+    prompt:
+      "Strip chatbot wrappers such as Certainly!, Great question!, I’d be happy to help, and I hope this helps!. Start with the content and stop when done.",
+  },
   "centered-hero": {
     request:
       "Can we show the product first? Right now it is just another big headline with two buttons.",

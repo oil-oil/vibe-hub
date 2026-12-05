@@ -120,7 +120,6 @@ export const PAGE_COPY = {
     prevEntry: "上一个表现",
     nextEntry: "下一个表现",
     copyPrompt: "复制这段要求",
-    wordLintNav: "词汇自检与词表",
   },
   en: {
     eyebrow: "AI slop field guide",
@@ -148,6 +147,5 @@ export const PAGE_COPY = {
     prevEntry: "Previous pattern",
     nextEntry: "Next pattern",
     copyPrompt: "Copy this request",
-    wordLintNav: "Word lint",
   },
 } as const;

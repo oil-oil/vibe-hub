@@ -207,6 +207,12 @@
 .aif-preview-not-just-en,
 .aif-preview-em-dash-triads,
 .aif-preview-boosted-adjectives,
-.aif-preview-essay-transitions {
+.aif-preview-essay-transitions,
+.aif-preview-backtick-plurals,
+.aif-preview-hype-buzzwords-en,
+.aif-preview-press-release-en,
+.aif-preview-stacked-hedges-en,
+.aif-preview-unsourced-claims-en,
+.aif-preview-chat-pleasantries-en {
   font-family: Georgia, "Times New Roman", serif;
 }
