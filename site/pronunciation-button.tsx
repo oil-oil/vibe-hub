@@ -49,16 +49,25 @@ export default function PronunciationButton({
     return () => synth.removeEventListener?.("voiceschanged", syncVoice);
   }, []);
 
-  useEffect(() => {
+  const ensureAudio = () => {
+    if (audioRef.current) return audioRef.current;
+    if (typeof Audio === "undefined") return null;
     const audio = new Audio(`/audio/pronunciations/${encodeURIComponent(entryId)}.mp3`);
     audio.preload = "auto";
     audioRef.current = audio;
+    return audio;
+  };
+
+  useEffect(() => {
     setSpeaking(false);
     return () => {
-      audio.pause();
-      audio.removeAttribute("src");
-      audio.load();
-      if (audioRef.current === audio) audioRef.current = null;
+      const audio = audioRef.current;
+      if (audio) {
+        audio.pause();
+        audio.removeAttribute("src");
+        audio.load();
+        audioRef.current = null;
+      }
       if (utteranceRef.current && typeof window !== "undefined") {
         window.speechSynthesis?.cancel();
         utteranceRef.current = null;
@@ -97,7 +106,7 @@ export default function PronunciationButton({
   }
 
   function speak() {
-    const audio = audioRef.current;
+    const audio = ensureAudio();
     if (!audio) {
       speakWithSystemVoice();
       return;
@@ -135,6 +144,8 @@ export default function PronunciationButton({
     <button
       type="button"
       className={`pronunciation-button${speaking ? " is-speaking" : ""}`}
+      onPointerEnter={ensureAudio}
+      onFocus={ensureAudio}
       onClick={speak}
       aria-label={label}
       title={label}

@@ -5,7 +5,11 @@ import type { AppEntry, CatalogCardProps, CssVariables } from "../../app-types";
 import { TECH_BRAND_ICONS } from "../../tech-brand-icons.ts";
 import { FavoriteButton } from "../favorites/favorite-button.tsx";
 import { createPreviewResumeCache } from "./preview-resume.ts";
-import { scheduleIntentPrefetch } from "./intent-prefetch.ts";
+import {
+  HOVER_PREFETCH_DELAY_MS,
+  scheduleIntentPrefetch,
+  shouldSkipSpeculativePrefetch,
+} from "./intent-prefetch.ts";
 import { COMPACT_LIST_PREVIEW_IDS, NATURAL_LIST_PREVIEW_IDS } from "./list-preview-profiles.ts";
 
 /** Prefetch margin for list demos (px). Keep in sync with isNearViewport checks. */
@@ -498,7 +502,27 @@ export const CatalogCard = memo(function CatalogCard({
       className="card"
       data-id={entry.id}
       onPointerEnter={(event) => {
-        if (event.pointerType === "mouse" || event.pointerType === "pen") schedulePrefetch();
+        if (
+          (event.pointerType === "mouse" || event.pointerType === "pen") &&
+          !shouldSkipSpeculativePrefetch()
+        ) {
+          schedulePrefetch(HOVER_PREFETCH_DELAY_MS);
+        }
+      }}
+      onPointerDown={(event) => {
+        if (event.button !== 0) return;
+        const target = event.target instanceof Element ? event.target : null;
+        if (target?.closest(".favorite-button")) return;
+        if (
+          target?.closest(".card-demo") &&
+          target.closest(
+            "button, input, select, textarea, label, a, [data-drag], .demo-tag, .tip-wrap",
+          )
+        ) {
+          return;
+        }
+        cancelPrefetch();
+        void onPrefetch(entry);
       }}
       onPointerLeave={cancelPrefetch}
       onPointerCancel={cancelPrefetch}

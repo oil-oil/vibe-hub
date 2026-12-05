@@ -2,7 +2,7 @@ import { useLayoutEffect, type MutableRefObject, type RefObject } from "react";
 import type { AppEntry, SpecialPage } from "../../app-types";
 import type { ClientCatalogEntry } from "../../catalog/client-catalog.ts";
 import { searchCatalog } from "../../search.ts";
-import { detailChunkLoaders } from "../detail/detail-resources.tsx";
+import { warmSharedDetailChunks } from "../detail/detail-resources.tsx";
 import { ensurePacks } from "./style-resources.ts";
 
 export function useRouteWarmup({
@@ -24,14 +24,37 @@ export function useRouteWarmup({
   ) => Promise<boolean>;
 }): void {
   useLayoutEffect(() => {
+    let cancelled = false;
+    let idleId = 0;
+    let timerId = 0;
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    const scheduleWarmup = () => {
+      if (cancelled) return;
+      const warm = () => {
+        if (cancelled) return;
+        warmSharedDetailChunks();
+      };
+      if (idleWindow.requestIdleCallback) {
+        idleId = idleWindow.requestIdleCallback(warm, { timeout: 800 });
+      } else {
+        timerId = window.setTimeout(warm, 350);
+      }
+    };
+
     (async () => {
       if (initialSpecialPageRef.current) {
         await ensurePacks((api) => api.packsForSpecialPage(initialSpecialPageRef.current));
+        scheduleWarmup();
         return;
       }
       if (detailIdRef.current) {
         const entry = catalogEntriesRef.current.find((item) => item.id === detailIdRef.current);
         await prepareEntry(entry, { notify: false });
+        scheduleWarmup();
         return;
       }
       await ensurePacks((api) => api.packsForMacro(activeMacroRef.current));
@@ -43,19 +66,14 @@ export function useRouteWarmup({
         }).map((item) => item.entry);
         await ensurePacks((api) => api.packsForEntries(hits));
       }
-      const warm = () => {
-        detailChunkLoaders.lesson().catch(() => {});
-        detailChunkLoaders.special().catch(() => {});
-      };
-      const idleWindow = window as Window & {
-        requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
-      };
-      if (idleWindow.requestIdleCallback) {
-        idleWindow.requestIdleCallback(warm, { timeout: 5000 });
-      } else {
-        window.setTimeout(warm, 2000);
-      }
+      scheduleWarmup();
     })();
+
+    return () => {
+      cancelled = true;
+      if (idleId) idleWindow.cancelIdleCallback?.(idleId);
+      if (timerId) window.clearTimeout(timerId);
+    };
   }, [
     activeMacroRef,
     catalogEntriesRef,

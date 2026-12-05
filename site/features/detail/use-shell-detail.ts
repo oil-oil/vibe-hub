@@ -2,10 +2,13 @@ import { useCallback, useLayoutEffect, useMemo, useRef, type RefObject } from "r
 import type { AppEntry, AppLocale, SiteAppProps, UiStrings } from "../../app-types";
 import {
   ensureClientEntryDetail,
+  isClientEntryHydrated,
   seedClientEntryDetail,
   type ClientCatalogEntry,
 } from "../../catalog/client-catalog.ts";
+import { useClientEntry } from "../../catalog/use-client-catalog.ts";
 import type { useEntryCopy } from "../shell/use-entry-copy.ts";
+import { isEntryChunksReadySync, prefetchEntryNavigation } from "./detail-resources.tsx";
 import { FULL_PAGE_SCENE_CATEGORIES } from "./detail-render-helpers.ts";
 import { useDetailMarkdownCopy } from "./use-detail-markdown-copy.ts";
 import { useDetailReadability } from "./use-detail-readability.ts";
@@ -16,7 +19,9 @@ export function useShellDetail({
   copy,
   detailId,
   detailIdRef,
+  detailLoadErrorId,
   detailOrigin,
+  detailReadyTick,
   detailReturnId,
   embedded,
   favoriteIds,
@@ -24,6 +29,7 @@ export function useShellDetail({
   initialId,
   initialLocale,
   locale,
+  onRetryDetail,
   rootRef,
   showToast,
   strings,
@@ -33,7 +39,9 @@ export function useShellDetail({
   readonly copy: ReturnType<typeof useEntryCopy>;
   readonly detailId: string | null;
   readonly detailIdRef: RefObject<string | null>;
+  readonly detailLoadErrorId: string | null;
   readonly detailOrigin: "favorites" | null;
+  readonly detailReadyTick: number;
   readonly detailReturnId: string | null;
   readonly embedded: boolean;
   readonly favoriteIds: ReadonlySet<string>;
@@ -41,6 +49,7 @@ export function useShellDetail({
   readonly initialId: SiteAppProps["initialId"];
   readonly initialLocale: string;
   readonly locale: AppLocale;
+  readonly onRetryDetail: () => void;
   readonly rootRef: RefObject<HTMLDivElement | null>;
   readonly showToast: (text: string) => void;
   readonly strings: UiStrings;
@@ -56,6 +65,7 @@ export function useShellDetail({
     showToast,
     strings,
   });
+  const subscribedDetailEntry = useClientEntry(detailId) as AppEntry | null;
   const idx = detailId ? catalogEntries.findIndex((c) => c.id === detailId) : -1;
   const serverEntry = initialEntry?.id === initialId ? (initialEntry as AppEntry) : null;
   useLayoutEffect(() => {
@@ -69,8 +79,15 @@ export function useShellDetail({
   const current = useMemo(() => {
     if (idx < 0) return null;
     if (serverEntry?.id === detailId && locale === initialLocale) return serverEntry;
-    return catalogEntries[idx];
-  }, [catalogEntries, idx, detailId, initialLocale, locale, serverEntry]);
+    return subscribedDetailEntry ?? catalogEntries[idx];
+  }, [catalogEntries, idx, detailId, initialLocale, locale, serverEntry, subscribedDetailEntry]);
+  const detailReady = useMemo(() => {
+    void detailReadyTick;
+    if (!current) return false;
+    if (serverEntry?.id === current.id && locale === initialLocale) return true;
+    return isClientEntryHydrated(current.id) && isEntryChunksReadySync(current);
+  }, [current, detailReadyTick, initialLocale, locale, serverEntry]);
+  const detailLoadError = Boolean(current && detailLoadErrorId === current.id && !detailReady);
   const currentDistinctions = useMemo(
     () => (isEn ? current?.en?.distinctions || [] : current?.distinctions || []),
     [current, isEn],
@@ -142,6 +159,8 @@ export function useShellDetail({
         currentAliases,
         currentDistinctions,
         currentQuote,
+        detailLoadError,
+        detailReady,
         detailReturnEntry,
         detailTopbarRef,
         distinctionsLabel,
@@ -154,6 +173,8 @@ export function useShellDetail({
         markdownCopied,
         next,
         onCopyPrompt: handleDetailCopyPrompt,
+        onPrefetchEntry: prefetchEntryNavigation,
+        onRetryDetail,
         onToggleFavorite: handleCurrentFavoriteToggle,
         prerequisiteEntries,
         prev,

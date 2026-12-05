@@ -36,6 +36,12 @@ export function loadRequiredPacks(select: (api: StylePackApi) => readonly string
   return loadStylePackApi().then(run);
 }
 
+/** Synchronous check for already-loaded style packs; avoids microtask hops on hot card clicks. */
+export function arePacksReadySync(select: (api: StylePackApi) => readonly string[]): boolean {
+  if (!stylePackApi) return false;
+  return stylePackApi.areStylePacksReady(select(stylePackApi));
+}
+
 export function ensurePacks(select: (api: StylePackApi) => readonly string[]): Promise<void> {
   return loadRequiredPacks(select).catch(() => {});
 }
