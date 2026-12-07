@@ -22,10 +22,13 @@ import {
   AI_MODEL_VISUAL_ID_SET,
   FOUNDATION_CONCEPT_VISUAL_ID_SET,
   GIT_EXPANSION_VISUAL_ID_SET,
+  LAYOUT_EXPANSION_VISUAL_ID_SET,
+  MATERIAL_EXPANSION_VISUAL_ID_SET,
   MOTION_EXPANSION_VISUAL_ID_SET,
   PRODUCT_PLANNING_VISUAL_ID_SET,
   STACK_FRAMEWORK_VISUAL_ID_SET,
   TESTING_DELIVERY_VISUAL_ID_SET,
+  WEB_MOTION_EXPANSION_VISUAL_ID_SET,
 } from "./visuals/concept-visual-ids";
 import { VisualLocaleContext, type Locale } from "./visuals/shared-runtime";
 
@@ -138,7 +141,12 @@ function resourceForVisualKind(kind: string): PreloadedComponentResource<never> 
 
 function usesInteractiveExampleChunk(kind: string, example?: InteractiveExample): boolean {
   return Boolean(
-    example || MOTION_EXPANSION_VISUAL_ID_SET.has(kind) || GIT_EXPANSION_VISUAL_ID_SET.has(kind),
+    example ||
+    MOTION_EXPANSION_VISUAL_ID_SET.has(kind) ||
+    LAYOUT_EXPANSION_VISUAL_ID_SET.has(kind) ||
+    MATERIAL_EXPANSION_VISUAL_ID_SET.has(kind) ||
+    WEB_MOTION_EXPANSION_VISUAL_ID_SET.has(kind) ||
+    GIT_EXPANSION_VISUAL_ID_SET.has(kind),
   );
 }
 

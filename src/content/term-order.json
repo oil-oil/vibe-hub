@@ -411,5 +411,22 @@
   "context-compaction",
   "ai-eval",
   "guardrail",
-  "embedding"
+  "embedding",
+  "editorial-split",
+  "bleed-type",
+  "sticky-split",
+  "swiss-index",
+  "glass-dock",
+  "scrollytelling",
+  "film-grain",
+  "specular-border",
+  "tonal-layering",
+  "spotlight-stage",
+  "rolling-counter",
+  "damped-drawer",
+  "scroll-reveal",
+  "hero-reveal",
+  "marquee",
+  "horizontal-scroll",
+  "clip-path-reveal"
 ]

@@ -1,0 +1,545 @@
+/* List-card rich previews for Web Motion expansion terms (static/lightweight, no backdrop-filter) */
+.wm-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  gap: 6px;
+}
+
+/* ---- 1. Rolling Counter ---- */
+.wm-rolling {
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.wm-rolling-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.wm-rolling-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.wm-rolling-delta {
+  font-size: 10px;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--green);
+  background: var(--green-light);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.wm-rolling-digits {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.wm-digit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.wm-digit-sep {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-3);
+  margin: 0 1px;
+}
+
+.wm-digit.is-drum {
+  position: relative;
+  flex-direction: column;
+  overflow: hidden;
+  border-color: var(--brand);
+  background: var(--brand-light);
+  color: var(--brand);
+}
+
+.wm-digit.is-drum i {
+  font-style: normal;
+  font-size: 9px;
+  line-height: 1;
+  opacity: 0.35;
+}
+
+.wm-digit.is-drum b {
+  font-size: 15px;
+  line-height: 1.05;
+}
+
+.wm-rolling-foot,
+.wm-marquee-foot,
+.wm-hscroll-foot,
+.wm-clip-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--text-3);
+}
+
+.wm-rolling-foot code,
+.wm-clip-foot code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  color: var(--brand);
+  background: var(--brand-light);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* ---- 2. Damped Drawer ---- */
+.wm-drawer-viewport {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 98px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--bg-hover) 0%, var(--bg-soft) 100%);
+  overflow: hidden;
+}
+
+.wm-drawer-bg {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 6px 8px;
+}
+
+.wm-drawer-curve {
+  font-size: 9.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--brand);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.wm-drawer-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 9px 8px;
+  border-radius: 10px 10px 0 0;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.wm-drawer-handle {
+  align-self: center;
+  width: 28px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--brand);
+  opacity: 0.65;
+}
+
+.wm-drawer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--text);
+}
+
+.wm-drawer-row strong {
+  font-weight: 600;
+}
+
+.wm-drawer-row span {
+  font-size: 9.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--brand);
+}
+
+.wm-drawer-row.is-muted {
+  color: var(--text-3);
+}
+
+.wm-drawer-row.is-muted span {
+  color: var(--text-3);
+}
+
+/* ---- 3. Scroll Reveal ---- */
+.wm-reveal-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.wm-reveal-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  font-size: 11px;
+  color: var(--text);
+}
+
+.wm-reveal-item b {
+  flex: 1;
+  font-weight: 600;
+}
+
+.wm-reveal-item em {
+  font-style: normal;
+  font-size: 9.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 1px 5px;
+  border-radius: 999px;
+}
+
+.wm-reveal-item.is-shown em {
+  color: var(--green);
+  background: var(--green-light);
+}
+
+.wm-reveal-item.is-pending {
+  opacity: 0.45;
+  transform: translateY(2px);
+  border-style: dashed;
+}
+
+.wm-reveal-item.is-pending em {
+  color: var(--brand);
+  background: var(--brand-light);
+}
+
+.wm-reveal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
+  flex-shrink: 0;
+}
+
+.wm-reveal-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wm-reveal-line::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--brand);
+  opacity: 0.55;
+}
+
+.wm-reveal-line span {
+  position: relative;
+  padding: 0 6px;
+  background: var(--bg);
+  font-size: 9.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--brand);
+}
+
+/* ---- 4. Hero Reveal ---- */
+.wm-hero-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.wm-hero-h1,
+.wm-hero-sub,
+.wm-hero-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.wm-hero-h1 b {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.wm-hero-sub span {
+  font-size: 10.5px;
+  color: var(--text-3);
+}
+
+.wm-hero-h1 em,
+.wm-hero-sub em,
+.wm-hero-cta em {
+  font-style: normal;
+  font-size: 9.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--brand);
+  background: var(--brand-light);
+  padding: 1px 5px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.wm-hero-h1 em {
+  color: var(--green);
+  background: var(--green-light);
+}
+
+.wm-hero-cta {
+  justify-content: flex-start;
+}
+
+.wm-hero-cta em {
+  margin-left: auto;
+}
+
+.wm-hero-btn {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--on-brand);
+  background: var(--brand);
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+
+.wm-hero-chip {
+  font-size: 10px;
+  color: var(--text-2);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+.wm-hero-tl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.wm-hero-tl i {
+  display: block;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--brand);
+}
+
+.wm-hero-tl i.is-t1 {
+  opacity: 0.95;
+}
+
+.wm-hero-tl i.is-t2 {
+  opacity: 0.62;
+}
+
+.wm-hero-tl i.is-t3 {
+  opacity: 0.36;
+}
+
+/* ---- 5. Marquee ---- */
+.wm-marquee-mask {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 0;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+}
+
+.wm-marquee-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.wm-marquee-row.is-left {
+  transform: translateX(-8px);
+}
+
+.wm-marquee-row.is-right {
+  transform: translateX(8px);
+}
+
+.wm-marquee-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.wm-marquee-row i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.wm-marquee-row.is-right i {
+  background: #10b981;
+}
+
+.wm-marquee-foot em,
+.wm-hscroll-foot em {
+  font-style: normal;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  color: var(--brand);
+  background: var(--brand-light);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* ---- 6. Horizontal Scroll ---- */
+.wm-hscroll {
+  padding: 8px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.wm-hscroll-bar {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--bg-hover);
+  overflow: hidden;
+}
+
+.wm-hscroll-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--brand);
+}
+
+.wm-hscroll-track {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 26px;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.wm-hscroll-card {
+  height: 50px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+
+.wm-hscroll-card.is-peek {
+  opacity: 0.5;
+}
+
+.wm-hscroll-card.is-active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6px 10px;
+  border-color: var(--brand);
+  background: var(--brand-light);
+}
+
+.wm-hscroll-card.is-active b {
+  font-size: 11.5px;
+  color: var(--text);
+}
+
+.wm-hscroll-card.is-active span {
+  font-size: 9.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--brand);
+}
+
+/* ---- 7. Clip-Path Reveal ---- */
+.wm-clip-canvas {
+  position: relative;
+  height: 74px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.wm-clip-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 14px 14px;
+  opacity: 0.45;
+}
+
+.wm-clip-revealed {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 12px;
+  background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 55%, #0ea5e9 100%);
+  color: #ffffff;
+  clip-path: polygon(0 0, 74% 0, 58% 100%, 0 100%);
+}
+
+.wm-clip-tag {
+  font-size: 8.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.08em;
+  opacity: 0.82;
+}
+
+.wm-clip-revealed b {
+  font-size: 12px;
+  font-weight: 700;
+}

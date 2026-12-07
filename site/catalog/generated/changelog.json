@@ -1,9 +1,151 @@
 {
-  "generatedAt": "2026-12-04T13:20:08.603Z",
-  "totalDays": 25,
-  "totalTermsTracked": 413,
+  "generatedAt": "2026-12-07T04:00:30.854Z",
+  "totalDays": 26,
+  "totalTermsTracked": 430,
   "totalUpdatesTracked": 50,
   "days": [
+    {
+      "date": "2026-12-07",
+      "items": [],
+      "terms": [
+        {
+          "id": "editorial-split",
+          "cn": "编辑部不对称分栏",
+          "name": "Editorial Split",
+          "cat": "页面布局",
+          "tagline": "用非对称栏宽比例搭配克制留白，把核心叙事文字与主视觉区拉开主次层级的双栏布局。",
+          "enTagline": "A two-column layout that pairs asymmetric column widths with restrained whitespace to establish clear visual hierarchy between copy and focal media."
+        },
+        {
+          "id": "bleed-type",
+          "cn": "出血大字排版",
+          "name": "Bleed Type",
+          "cat": "文字",
+          "tagline": "让超大展示字体紧贴甚至微微越过容器边缘裁切，借海报级尺度和负空间制造冲击力的排版手法。",
+          "enTagline": "Oversized display typography that pushes right against or slightly past its container edge to create poster-like scale and tension."
+        },
+        {
+          "id": "sticky-split",
+          "cn": "吸顶分栏滚动",
+          "name": "Sticky Split",
+          "cat": "页面布局",
+          "tagline": "一侧内容在滚动过程中保持吸顶停留，另一侧连续纵向滚动展开多段详情的双栏布局。",
+          "enTagline": "A two-column layout where one column stays pinned with position: sticky while the adjacent column scrolls through multiple sections."
+        },
+        {
+          "id": "swiss-index",
+          "cn": "瑞士编目索引",
+          "name": "Swiss Index",
+          "cat": "页面布局",
+          "tagline": "以等宽序号、严格对齐的多列元数据和 1px 细横线构成、主打高扫读效率的瑞士网格目录列表。",
+          "enTagline": "A high-scannability directory list built from monospaced index numbers, strict shared column tracks, and 1px hairline dividers."
+        },
+        {
+          "id": "glass-dock",
+          "cn": "磨砂悬浮坞",
+          "name": "Glass Dock",
+          "cat": "导航",
+          "tagline": "悬浮在视口底部（或侧边）、带半透明磨砂背景与高光描边、用于高频入口切换的胶囊导航栏。",
+          "enTagline": "A floating frosted-glass pill navigation bar anchored near the viewport edge with translucent blur, specular border, and compact icon triggers."
+        },
+        {
+          "id": "scrollytelling",
+          "cn": "滚动叙事",
+          "name": "Scrollytelling",
+          "cat": "页面布局",
+          "tagline": "将固定可视化舞台与分段滚动文字绑定，随读者滚动进度逐步切换画面焦点以推进故事的交互式页面结构。",
+          "enTagline": "An interactive narrative layout that pins a shared visual stage and transitions its focus in sync with scrolling story chapters."
+        },
+        {
+          "id": "film-grain",
+          "cn": "纸纹与胶片噪点",
+          "name": "Film Grain",
+          "cat": "外观",
+          "tagline": "在纯色或渐变表面叠加极低透明度的细微颗粒，消除数字界面塑料感并带来纸张或胶片触感的材质手法。",
+          "enTagline": "Overlaying ultra-low-opacity micro grain on flat colors or gradients to remove digital plastic flatness and evoke paper or film texture."
+        },
+        {
+          "id": "specular-border",
+          "cn": "镜面高光描边",
+          "name": "Specular Border",
+          "cat": "外观",
+          "tagline": "用方向性渐变模拟顶部自然受光，让 1px 边框在受光边明亮、两侧渐隐、底边沉入暗部的精细描边技法。",
+          "enTagline": "A directional 1px gradient border that mimics natural overhead lighting—bright on the lit edge, fading along the sides, and receding at the bottom."
+        },
+        {
+          "id": "tonal-layering",
+          "cn": "明度分区层次",
+          "name": "Tonal Layering",
+          "cat": "外观",
+          "tagline": "通过同色相下逐级递增或递减的表面明度差来划分界面区域与层级，减少对硬边框和重阴影依赖的视觉组织方法。",
+          "enTagline": "Using stepped lightness levels within one neutral hue to separate interface regions and elevation, reducing reliance on harsh borders and heavy shadows."
+        },
+        {
+          "id": "spotlight-stage",
+          "cn": "暗棚聚光灯",
+          "name": "Spotlight Stage",
+          "cat": "外观",
+          "tagline": "在暗色展示舞台上叠加柔和的径向顶部光束或随指针微动的光斑，将视线自然聚焦到核心产品或卡片上的布光手法。",
+          "enTagline": "A dark-stage lighting technique using diffused overhead radial beams or cursor-tracked glows to guide attention toward a focal product or card."
+        },
+        {
+          "id": "rolling-counter",
+          "cn": "数值滚动变化",
+          "name": "Rolling Counter",
+          "cat": "动画",
+          "tagline": "在数值更新或首次呈现时，通过平滑插值或滚轮位移动画过渡到目标数字的动效。",
+          "enTagline": "An animation that smoothly interpolates or rolls digits to a new target value whenever a metric updates or enters view."
+        },
+        {
+          "id": "damped-drawer",
+          "cn": "阻尼抽屉",
+          "name": "Damped Drawer",
+          "cat": "动画",
+          "tagline": "支持跟手拖拽，并在越界拉伸时施加非线性阻力、松手后按位移和速度弹性归位或收起的抽屉动效。",
+          "enTagline": "A draggable drawer motion pattern with 1:1 tracking, rubber-band over-pull resistance, and velocity-aware spring settling."
+        },
+        {
+          "id": "scroll-reveal",
+          "cn": "滚动渐显",
+          "name": "Scroll Reveal",
+          "cat": "动画",
+          "tagline": "当页面区块首次滚入可见视口阈值时，触发一次克制的淡入与小幅上移的出场动效。",
+          "enTagline": "A one-time entrance animation that fades and subtly lifts a section the first time it crosses into the viewport."
+        },
+        {
+          "id": "hero-reveal",
+          "cn": "首屏开场动效",
+          "name": "Hero Reveal",
+          "cat": "动画",
+          "tagline": "在页面打开后的前几百毫秒内，按主次顺序编排首屏核心标题、按钮与主视觉出场的开场动效。",
+          "enTagline": "A tightly choreographed opening sequence that brings above-the-fold hero elements into place by priority within the first half-second."
+        },
+        {
+          "id": "marquee",
+          "cn": "无限跑马灯",
+          "name": "Marquee",
+          "cat": "动画",
+          "tagline": "把一组徽章、Logo 或短卡片首尾无缝衔接并沿单向持续匀速滚动的无限循环条带。",
+          "enTagline": "A seamlessly looping horizontal strip that glides badges, logos, or short cards continuously with feathered edges and hover-to-pause."
+        },
+        {
+          "id": "horizontal-scroll",
+          "cn": "横向滚动",
+          "name": "Horizontal Scroll",
+          "cat": "动画",
+          "tagline": "让一组内容沿水平方向滑动浏览，常配合 CSS 吸附对齐（scroll-snap）与进度指示提供顺手体验的交互轨道。",
+          "enTagline": "A horizontal track for browsing a row of cards sideways, paired with CSS scroll-snap alignment, peeking edges, and progress feedback."
+        },
+        {
+          "id": "clip-path-reveal",
+          "cn": "遮罩展开",
+          "name": "Clip-Path Reveal",
+          "cat": "动画",
+          "tagline": "通过动态改变 CSS `clip-path` 裁切区域（如矩形幕布、圆形光圈或斜切多边形）逐步揭开画面的展开动效。",
+          "enTagline": "An entrance or transition animation that progressively uncovers content by animating a CSS `clip-path` geometry such as `inset()`, `circle()`, or `polygon()`."
+        }
+      ]
+    },
     {
       "date": "2026-12-04",
       "items": [],
