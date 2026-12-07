@@ -1,9 +1,47 @@
 {
-  "generatedAt": "2026-12-04T13:20:08.603Z",
-  "totalDays": 25,
-  "totalTermsTracked": 413,
+  "generatedAt": "2026-12-07T03:48:53.298Z",
+  "totalDays": 26,
+  "totalTermsTracked": 417,
   "totalUpdatesTracked": 50,
   "days": [
+    {
+      "date": "2026-12-07",
+      "items": [],
+      "terms": [
+        {
+          "id": "film-grain",
+          "cn": "纸纹与胶片噪点",
+          "name": "Film Grain",
+          "cat": "外观",
+          "tagline": "在纯色或渐变表面叠加极低透明度的细微颗粒，消除数字界面塑料感并带来纸张或胶片触感的材质手法。",
+          "enTagline": "Overlaying ultra-low-opacity micro grain on flat colors or gradients to remove digital plastic flatness and evoke paper or film texture."
+        },
+        {
+          "id": "specular-border",
+          "cn": "镜面高光描边",
+          "name": "Specular Border",
+          "cat": "外观",
+          "tagline": "用方向性渐变模拟顶部自然受光，让 1px 边框在受光边明亮、两侧渐隐、底边沉入暗部的精细描边技法。",
+          "enTagline": "A directional 1px gradient border that mimics natural overhead lighting—bright on the lit edge, fading along the sides, and receding at the bottom."
+        },
+        {
+          "id": "tonal-layering",
+          "cn": "明度分区层次",
+          "name": "Tonal Layering",
+          "cat": "外观",
+          "tagline": "通过同色相下逐级递增或递减的表面明度差来划分界面区域与层级，减少对硬边框和重阴影依赖的视觉组织方法。",
+          "enTagline": "Using stepped lightness levels within one neutral hue to separate interface regions and elevation, reducing reliance on harsh borders and heavy shadows."
+        },
+        {
+          "id": "spotlight-stage",
+          "cn": "暗棚聚光灯",
+          "name": "Spotlight Stage",
+          "cat": "外观",
+          "tagline": "在暗色展示舞台上叠加柔和的径向顶部光束或随指针微动的光斑，将视线自然聚焦到核心产品或卡片上的布光手法。",
+          "enTagline": "A dark-stage lighting technique using diffused overhead radial beams or cursor-tracked glows to guide attention toward a focal product or card."
+        }
+      ]
+    },
     {
       "date": "2026-12-04",
       "items": [],

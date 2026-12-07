@@ -411,5 +411,9 @@
   "context-compaction",
   "ai-eval",
   "guardrail",
-  "embedding"
+  "embedding",
+  "film-grain",
+  "specular-border",
+  "tonal-layering",
+  "spotlight-stage"
 ]

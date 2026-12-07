@@ -1,0 +1,329 @@
+/* List-card rich previews for Material & Lighting expansion terms (no backdrop-filter, no continuous heavy animation) */
+
+.mat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ---- 1. Film Grain (split warm flat vs. 4.5% SVG feTurbulence paper card) ---- */
+.mat-grain-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(118, 96, 68, 0.22);
+  background: #f2ece1;
+  box-shadow: 0 1px 2px rgba(34, 24, 12, 0.06);
+}
+
+.mat-grain-half {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 13px 12px;
+  min-height: 102px;
+  overflow: hidden;
+  color: #2c241b;
+}
+
+.mat-grain-half.is-flat {
+  background: #f4efe6;
+  border-right: 1px dashed rgba(118, 96, 68, 0.34);
+}
+
+.mat-grain-half.is-textured {
+  background: linear-gradient(145deg, #f3ece0 0%, #e7dcc9 100%);
+}
+
+.mat-grain-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.34'/%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+.mat-grain-pill {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(44, 36, 27, 0.08);
+  color: #5b4d3e;
+  line-height: 1.3;
+}
+
+.mat-grain-pill.is-accent {
+  background: #2c241b;
+  color: #f7f1e6;
+}
+
+.mat-grain-word {
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #241d15;
+  line-height: 1.25;
+}
+
+.mat-grain-sub {
+  position: relative;
+  z-index: 1;
+  font-size: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #70604e;
+}
+
+[data-theme="dark"] .mat-grain-split {
+  border-color: rgba(232, 218, 195, 0.2);
+}
+
+/* ---- 2. Specular Border (obsidian dark stage: plain 1px vs. top-lit specular 1px) ---- */
+.mat-spec-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 13px 11px;
+  min-height: 102px;
+  align-items: center;
+  border-radius: 10px;
+  background: radial-gradient(ellipse 80% 55% at 74% 0%, rgba(186, 212, 255, 0.14), transparent 72%),
+    #0b0f17;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mat-spec-mini {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 10px 9px;
+  border-radius: 9px;
+  background: #121723;
+  color: #f1f5f9;
+  min-width: 0;
+}
+
+.mat-spec-mini.is-plain {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.mat-spec-mini.is-lit {
+  background: linear-gradient(180deg, #171e2d 0%, #111622 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 6px 16px rgba(0, 0, 0, 0.42);
+}
+
+.mat-spec-mini.is-lit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(255, 255, 255, 0.14) 42%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.mat-spec-glint {
+  position: absolute;
+  top: 0;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.78), transparent);
+  pointer-events: none;
+}
+
+.mat-spec-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  margin-bottom: 3px;
+}
+
+.mat-spec-dot.is-lit {
+  background: #93c5fd;
+  box-shadow: 0 0 8px rgba(147, 197, 253, 0.65);
+}
+
+.mat-spec-mini b {
+  font-size: 12px;
+  font-weight: 600;
+  color: #f8fafc;
+  line-height: 1.25;
+}
+
+.mat-spec-mini span:last-child {
+  font-size: 10px;
+  color: rgba(226, 232, 240, 0.66);
+}
+
+/* ---- 3. Tonal Layering (nested 4-step Surface 0 -> 1 -> 2 -> 3) ---- */
+.mat-tonal-stack {
+  width: 100%;
+}
+
+.mat-tonal-s0 {
+  padding: 7px;
+  border-radius: 10px;
+  background: #e6ebf2;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+.mat-tonal-s1 {
+  margin-top: 5px;
+  padding: 7px;
+  border-radius: 8px;
+  background: #eff3f8;
+}
+
+.mat-tonal-s2 {
+  margin-top: 5px;
+  padding: 7px;
+  border-radius: 7px;
+  background: #f8fafc;
+}
+
+.mat-tonal-s3 {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  font-size: 11px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.mat-tonal-s3 em {
+  font-style: normal;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: var(--brand);
+  background: var(--brand-light);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.mat-tonal-lbl {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.2;
+}
+
+[data-theme="dark"] .mat-tonal-s0 {
+  background: #0b0e14;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .mat-tonal-s1 {
+  background: #131926;
+}
+
+[data-theme="dark"] .mat-tonal-s2 {
+  background: #1c2436;
+}
+
+[data-theme="dark"] .mat-tonal-s3 {
+  background: #27324a;
+  color: #f8fafc;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 4px 12px rgba(0, 0, 0, 0.38);
+}
+
+[data-theme="dark"] .mat-tonal-lbl {
+  color: #94a3b8;
+}
+
+/* ---- 4. Spotlight Stage (dark overhead studio beam illuminating focal panel) ---- */
+.mat-spot-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 12px 14px;
+  min-height: 102px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #070a10;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.mat-spot-beam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 62% at 50% -8%, rgba(147, 197, 253, 0.34) 0%, rgba(96, 165, 250, 0.12) 42%, transparent 74%),
+    radial-gradient(ellipse 46% 30% at 50% 0%, rgba(255, 255, 255, 0.24), transparent 70%);
+}
+
+.mat-spot-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 196px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(25, 33, 50, 0.92), rgba(14, 18, 28, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 20px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+.mat-spot-kicker {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #93c5fd;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.mat-spot-panel b {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.mat-spot-meta {
+  font-size: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: rgba(203, 213, 225, 0.72);
+}

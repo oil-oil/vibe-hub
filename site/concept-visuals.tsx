@@ -22,6 +22,7 @@ import {
   AI_MODEL_VISUAL_ID_SET,
   FOUNDATION_CONCEPT_VISUAL_ID_SET,
   GIT_EXPANSION_VISUAL_ID_SET,
+  MATERIAL_EXPANSION_VISUAL_ID_SET,
   MOTION_EXPANSION_VISUAL_ID_SET,
   PRODUCT_PLANNING_VISUAL_ID_SET,
   STACK_FRAMEWORK_VISUAL_ID_SET,
@@ -138,7 +139,10 @@ function resourceForVisualKind(kind: string): PreloadedComponentResource<never> 
 
 function usesInteractiveExampleChunk(kind: string, example?: InteractiveExample): boolean {
   return Boolean(
-    example || MOTION_EXPANSION_VISUAL_ID_SET.has(kind) || GIT_EXPANSION_VISUAL_ID_SET.has(kind),
+    example ||
+    MOTION_EXPANSION_VISUAL_ID_SET.has(kind) ||
+    MATERIAL_EXPANSION_VISUAL_ID_SET.has(kind) ||
+    GIT_EXPANSION_VISUAL_ID_SET.has(kind),
   );
 }
 

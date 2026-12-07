@@ -126,6 +126,15 @@ export const MOTION_EXPANSION_VISUAL_IDS = [
   "pointer-events",
 ] as const;
 
+export const MATERIAL_EXPANSION_VISUAL_IDS = [
+  "film-grain",
+  "specular-border",
+  "tonal-layering",
+  "spotlight-stage",
+] as const;
+
+export type MaterialExpansionVisualId = (typeof MATERIAL_EXPANSION_VISUAL_IDS)[number];
+
 export const GIT_EXPANSION_VISUAL_IDS = [
   "rebase",
   "cherry-pick",
@@ -162,5 +171,8 @@ export const FOUNDATION_CONCEPT_VISUAL_ID_SET: ReadonlySet<string> = new Set(
 );
 export const MOTION_EXPANSION_VISUAL_ID_SET: ReadonlySet<string> = new Set(
   MOTION_EXPANSION_VISUAL_IDS,
+);
+export const MATERIAL_EXPANSION_VISUAL_ID_SET: ReadonlySet<string> = new Set(
+  MATERIAL_EXPANSION_VISUAL_IDS,
 );
 export const GIT_EXPANSION_VISUAL_ID_SET: ReadonlySet<string> = new Set(GIT_EXPANSION_VISUAL_IDS);
