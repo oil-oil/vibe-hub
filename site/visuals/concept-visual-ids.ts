@@ -126,6 +126,18 @@ export const MOTION_EXPANSION_VISUAL_IDS = [
   "pointer-events",
 ] as const;
 
+export const WEB_MOTION_EXPANSION_VISUAL_IDS = [
+  "rolling-counter",
+  "damped-drawer",
+  "scroll-reveal",
+  "hero-reveal",
+  "marquee",
+  "horizontal-scroll",
+  "clip-path-reveal",
+] as const;
+
+export type WebMotionExpansionVisualId = (typeof WEB_MOTION_EXPANSION_VISUAL_IDS)[number];
+
 export const GIT_EXPANSION_VISUAL_IDS = [
   "rebase",
   "cherry-pick",
@@ -162,5 +174,8 @@ export const FOUNDATION_CONCEPT_VISUAL_ID_SET: ReadonlySet<string> = new Set(
 );
 export const MOTION_EXPANSION_VISUAL_ID_SET: ReadonlySet<string> = new Set(
   MOTION_EXPANSION_VISUAL_IDS,
+);
+export const WEB_MOTION_EXPANSION_VISUAL_ID_SET: ReadonlySet<string> = new Set(
+  WEB_MOTION_EXPANSION_VISUAL_IDS,
 );
 export const GIT_EXPANSION_VISUAL_ID_SET: ReadonlySet<string> = new Set(GIT_EXPANSION_VISUAL_IDS);

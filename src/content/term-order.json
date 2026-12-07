@@ -411,5 +411,12 @@
   "context-compaction",
   "ai-eval",
   "guardrail",
-  "embedding"
+  "embedding",
+  "rolling-counter",
+  "damped-drawer",
+  "scroll-reveal",
+  "hero-reveal",
+  "marquee",
+  "horizontal-scroll",
+  "clip-path-reveal"
 ]
