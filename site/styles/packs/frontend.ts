@@ -4,6 +4,7 @@ import "../domains/web/site-sections.css";
 import "../domains/web/site-foundations.css";
 import "../domains/web/frontend-expansion.css";
 import "../domains/web/visual-language.css";
+import "../domains/web/material-expansion-cards.css";
 import "../domains/web/mini-program.css";
 import "../domains/web/interaction-states.css";
 import "../domains/web/motion.css";

@@ -7,6 +7,7 @@ import {
   GIT_EXPANSION_STEP_PREFIX_TO_ID,
   GIT_EXPANSION_VISUAL_ID_SET,
   LAYOUT_EXPANSION_VISUAL_ID_SET,
+  MATERIAL_EXPANSION_VISUAL_ID_SET,
   MOTION_EXPANSION_VISUAL_ID_SET,
   type GitExpansionVisualId,
 } from "./concept-visual-ids";
@@ -24,6 +25,23 @@ const motionExpansionResource = createPreloadedComponent<{
       locale: "zh" | "en";
     }) {
       return mod.renderMotionExpansionVisual(example, locale);
+    },
+  })),
+);
+
+const materialExpansionResource = createPreloadedComponent<{
+  example: InteractiveExample;
+  locale: "zh" | "en";
+}>(() =>
+  import("./material-expansion-visuals").then((mod) => ({
+    default: function MaterialExpansionWrapper({
+      example,
+      locale,
+    }: {
+      example: InteractiveExample;
+      locale: "zh" | "en";
+    }) {
+      return mod.renderMaterialExpansionVisual(example, locale);
     },
   })),
 );
@@ -60,6 +78,7 @@ const layoutExpansionResource = createPreloadedComponent<{
 
 const MotionExpansionVisual = motionExpansionResource.Component;
 const LayoutExpansionVisual = layoutExpansionResource.Component;
+const MaterialExpansionVisual = materialExpansionResource.Component;
 const GitExpansionVisual = gitExpansionResource.Component;
 
 function isLayoutExpansionExample(example?: InteractiveExample, kind?: string): boolean {
@@ -76,6 +95,14 @@ function isMotionExpansionExample(example?: InteractiveExample, kind?: string): 
   const separatorIndex = firstStepId.indexOf("__");
   if (separatorIndex <= 0) return false;
   return MOTION_EXPANSION_VISUAL_ID_SET.has(firstStepId.slice(0, separatorIndex));
+}
+
+function isMaterialExpansionExample(example?: InteractiveExample, kind?: string): boolean {
+  if (kind && MATERIAL_EXPANSION_VISUAL_ID_SET.has(kind)) return true;
+  const firstStepId = example?.steps[0]?.id ?? "";
+  const separatorIndex = firstStepId.indexOf("__");
+  if (separatorIndex <= 0) return false;
+  return MATERIAL_EXPANSION_VISUAL_ID_SET.has(firstStepId.slice(0, separatorIndex));
 }
 
 function resolveGitVisualId(
@@ -101,6 +128,9 @@ export function preloadInteractiveExampleVisual(
   if (isLayoutExpansionExample(example, kind)) {
     return layoutExpansionResource.preload().then(() => undefined);
   }
+  if (isMaterialExpansionExample(example, kind)) {
+    return materialExpansionResource.preload().then(() => undefined);
+  }
   if (resolveGitVisualId(kind, example)) {
     return gitExpansionResource.preload().then(() => undefined);
   }
@@ -113,6 +143,7 @@ export function isInteractiveExampleVisualReady(
 ): boolean {
   if (isMotionExpansionExample(example, kind)) return motionExpansionResource.isReady();
   if (isLayoutExpansionExample(example, kind)) return layoutExpansionResource.isReady();
+  if (isMaterialExpansionExample(example, kind)) return materialExpansionResource.isReady();
   if (resolveGitVisualId(kind, example)) return gitExpansionResource.isReady();
   return true;
 }
@@ -130,7 +161,7 @@ export default function InteractiveExampleVisual({
   const panelId = useId();
   const controlsRef = useRef<HTMLDivElement>(null);
 
-  if (isMotionExpansionExample(example)) {
+  if (isMotionExpansionExample(example, kind)) {
     return (
       <Suspense fallback={null}>
         <MotionExpansionVisual example={example} locale={locale} />
@@ -141,6 +172,13 @@ export default function InteractiveExampleVisual({
     return (
       <Suspense fallback={null}>
         <LayoutExpansionVisual kind={kind} example={example} locale={locale} />
+      </Suspense>
+    );
+  }
+  if (isMaterialExpansionExample(example, kind)) {
+    return (
+      <Suspense fallback={null}>
+        <MaterialExpansionVisual example={example} locale={locale} />
       </Suspense>
     );
   }
