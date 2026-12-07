@@ -421,5 +421,12 @@
   "film-grain",
   "specular-border",
   "tonal-layering",
-  "spotlight-stage"
+  "spotlight-stage",
+  "rolling-counter",
+  "damped-drawer",
+  "scroll-reveal",
+  "hero-reveal",
+  "marquee",
+  "horizontal-scroll",
+  "clip-path-reveal"
 ]

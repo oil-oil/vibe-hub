@@ -9,6 +9,7 @@ import {
   LAYOUT_EXPANSION_VISUAL_ID_SET,
   MATERIAL_EXPANSION_VISUAL_ID_SET,
   MOTION_EXPANSION_VISUAL_ID_SET,
+  WEB_MOTION_EXPANSION_VISUAL_ID_SET,
   type GitExpansionVisualId,
 } from "./concept-visual-ids";
 
@@ -76,9 +77,27 @@ const layoutExpansionResource = createPreloadedComponent<{
   })),
 );
 
+const webMotionExpansionResource = createPreloadedComponent<{
+  example: InteractiveExample;
+  locale: "zh" | "en";
+}>(() =>
+  import("./web-motion-expansion-visuals").then((mod) => ({
+    default: function WebMotionExpansionWrapper({
+      example,
+      locale,
+    }: {
+      example: InteractiveExample;
+      locale: "zh" | "en";
+    }) {
+      return mod.renderWebMotionExpansionVisual(example, locale);
+    },
+  })),
+);
+
 const MotionExpansionVisual = motionExpansionResource.Component;
 const LayoutExpansionVisual = layoutExpansionResource.Component;
 const MaterialExpansionVisual = materialExpansionResource.Component;
+const WebMotionExpansionVisual = webMotionExpansionResource.Component;
 const GitExpansionVisual = gitExpansionResource.Component;
 
 function isLayoutExpansionExample(example?: InteractiveExample, kind?: string): boolean {
@@ -87,6 +106,14 @@ function isLayoutExpansionExample(example?: InteractiveExample, kind?: string): 
   const separatorIndex = firstStepId.indexOf("__");
   if (separatorIndex <= 0) return false;
   return LAYOUT_EXPANSION_VISUAL_ID_SET.has(firstStepId.slice(0, separatorIndex));
+}
+
+function isWebMotionExpansionExample(example?: InteractiveExample, kind?: string): boolean {
+  if (kind && WEB_MOTION_EXPANSION_VISUAL_ID_SET.has(kind)) return true;
+  const firstStepId = example?.steps[0]?.id ?? "";
+  const separatorIndex = firstStepId.indexOf("__");
+  if (separatorIndex <= 0) return false;
+  return WEB_MOTION_EXPANSION_VISUAL_ID_SET.has(firstStepId.slice(0, separatorIndex));
 }
 
 function isMotionExpansionExample(example?: InteractiveExample, kind?: string): boolean {
@@ -131,6 +158,9 @@ export function preloadInteractiveExampleVisual(
   if (isMaterialExpansionExample(example, kind)) {
     return materialExpansionResource.preload().then(() => undefined);
   }
+  if (isWebMotionExpansionExample(example, kind)) {
+    return webMotionExpansionResource.preload().then(() => undefined);
+  }
   if (resolveGitVisualId(kind, example)) {
     return gitExpansionResource.preload().then(() => undefined);
   }
@@ -144,7 +174,7 @@ export function isInteractiveExampleVisualReady(
   if (isMotionExpansionExample(example, kind)) return motionExpansionResource.isReady();
   if (isLayoutExpansionExample(example, kind)) return layoutExpansionResource.isReady();
   if (isMaterialExpansionExample(example, kind)) return materialExpansionResource.isReady();
-  if (resolveGitVisualId(kind, example)) return gitExpansionResource.isReady();
+  if (isWebMotionExpansionExample(example, kind)) return webMotionExpansionResource.isReady();
   return true;
 }
 
@@ -179,6 +209,13 @@ export default function InteractiveExampleVisual({
     return (
       <Suspense fallback={null}>
         <MaterialExpansionVisual example={example} locale={locale} />
+      </Suspense>
+    );
+  }
+  if (isWebMotionExpansionExample(example, kind)) {
+    return (
+      <Suspense fallback={null}>
+        <WebMotionExpansionVisual example={example} locale={locale} />
       </Suspense>
     );
   }
