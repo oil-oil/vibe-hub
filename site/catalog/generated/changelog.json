@@ -1,9 +1,63 @@
 {
-  "generatedAt": "2026-12-04T13:20:08.603Z",
-  "totalDays": 25,
-  "totalTermsTracked": 413,
+  "generatedAt": "2026-12-07T03:48:42.399Z",
+  "totalDays": 26,
+  "totalTermsTracked": 419,
   "totalUpdatesTracked": 50,
   "days": [
+    {
+      "date": "2026-12-07",
+      "items": [],
+      "terms": [
+        {
+          "id": "editorial-split",
+          "cn": "编辑部不对称分栏",
+          "name": "Editorial Split",
+          "cat": "页面布局",
+          "tagline": "用非对称栏宽比例搭配克制留白，把核心叙事文字与主视觉区拉开主次层级的双栏布局。",
+          "enTagline": "A two-column layout that pairs asymmetric column widths with restrained whitespace to establish clear visual hierarchy between copy and focal media."
+        },
+        {
+          "id": "bleed-type",
+          "cn": "出血大字排版",
+          "name": "Bleed Type",
+          "cat": "文字",
+          "tagline": "让超大展示字体紧贴甚至微微越过容器边缘裁切，借海报级尺度和负空间制造冲击力的排版手法。",
+          "enTagline": "Oversized display typography that pushes right against or slightly past its container edge to create poster-like scale and tension."
+        },
+        {
+          "id": "sticky-split",
+          "cn": "吸顶分栏滚动",
+          "name": "Sticky Split",
+          "cat": "页面布局",
+          "tagline": "一侧内容在滚动过程中保持吸顶停留，另一侧连续纵向滚动展开多段详情的双栏布局。",
+          "enTagline": "A two-column layout where one column stays pinned with position: sticky while the adjacent column scrolls through multiple sections."
+        },
+        {
+          "id": "swiss-index",
+          "cn": "瑞士编目索引",
+          "name": "Swiss Index",
+          "cat": "页面布局",
+          "tagline": "以等宽序号、严格对齐的多列元数据和 1px 细横线构成、主打高扫读效率的瑞士网格目录列表。",
+          "enTagline": "A high-scannability directory list built from monospaced index numbers, strict shared column tracks, and 1px hairline dividers."
+        },
+        {
+          "id": "glass-dock",
+          "cn": "磨砂悬浮坞",
+          "name": "Glass Dock",
+          "cat": "导航",
+          "tagline": "悬浮在视口底部（或侧边）、带半透明磨砂背景与高光描边、用于高频入口切换的胶囊导航栏。",
+          "enTagline": "A floating frosted-glass pill navigation bar anchored near the viewport edge with translucent blur, specular border, and compact icon triggers."
+        },
+        {
+          "id": "scrollytelling",
+          "cn": "滚动叙事",
+          "name": "Scrollytelling",
+          "cat": "页面布局",
+          "tagline": "将固定可视化舞台与分段滚动文字绑定，随读者滚动进度逐步切换画面焦点以推进故事的交互式页面结构。",
+          "enTagline": "An interactive narrative layout that pins a shared visual stage and transitions its focus in sync with scrolling story chapters."
+        }
+      ]
+    },
     {
       "date": "2026-12-04",
       "items": [],

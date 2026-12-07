@@ -411,5 +411,11 @@
   "context-compaction",
   "ai-eval",
   "guardrail",
-  "embedding"
+  "embedding",
+  "editorial-split",
+  "bleed-type",
+  "sticky-split",
+  "swiss-index",
+  "glass-dock",
+  "scrollytelling"
 ]

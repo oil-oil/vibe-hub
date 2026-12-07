@@ -10,6 +10,7 @@ import "../domains/web/motion.css";
 import "../domains/web/css-behaviors.css";
 import "../domains/web/pointer-selection.css";
 import "../domains/web/page-layouts.css";
+import "../domains/web/layout-expansion-cards.css";
 import "../domains/web/masonry-layout.css";
 import "../domains/web/split-screen-layout.css";
 import "../domains/web/positioning.css";

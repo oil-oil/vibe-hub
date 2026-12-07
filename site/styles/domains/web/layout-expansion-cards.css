@@ -1,0 +1,586 @@
+/* List-card rich previews for Modern Web Layout Skeleton expansion terms */
+
+.lex-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ---- 1. Editorial Split (4:8 asymmetric magazine hero) ---- */
+.lex-ed-grid {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  min-height: 132px;
+}
+
+.lex-ed-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lex-ed-eyebrow {
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--brand);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.lex-ed-copy strong {
+  font-size: 12px;
+  line-height: 1.15;
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.lex-ed-line {
+  display: block;
+  height: 3px;
+  width: 92%;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.lex-ed-line.is-short {
+  width: 64%;
+}
+
+.lex-ed-cta {
+  margin-top: 2px;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.lex-ed-visual {
+  position: relative;
+  border-radius: 7px;
+  padding: 7px 8px;
+  background: linear-gradient(135deg, #f3ede2 0%, #e4d8c5 55%, #d3c2a8 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  min-height: 72px;
+}
+
+[data-theme="dark"] .lex-ed-visual {
+  background: linear-gradient(135deg, #272420 0%, #383028 55%, #4a3d2f 100%);
+}
+
+.lex-ed-ratio {
+  align-self: flex-end;
+  font-size: 9px;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #1f1b16;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 1px 5px;
+  border-radius: 4px;
+  z-index: 1;
+}
+
+[data-theme="dark"] .lex-ed-ratio {
+  color: #f5efe6;
+  background: rgba(15, 13, 11, 0.65);
+}
+
+.lex-ed-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lex-ed-arch {
+  position: absolute;
+  left: 12px;
+  bottom: -10px;
+  width: 44px;
+  height: 58px;
+  border-radius: 26px 26px 0 0;
+  background: linear-gradient(180deg, #b85d3b 0%, #7d3822 100%);
+  opacity: 0.9;
+}
+
+.lex-ed-dot {
+  position: absolute;
+  right: 18px;
+  top: 26px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #1f1b16;
+  opacity: 0.16;
+}
+
+[data-theme="dark"] .lex-ed-dot {
+  background: #f5efe6;
+  opacity: 0.22;
+}
+
+.lex-ed-cap {
+  font-size: 9px;
+  font-weight: 600;
+  color: #2e251c;
+  z-index: 1;
+  align-self: flex-end;
+}
+
+[data-theme="dark"] .lex-ed-cap {
+  color: #e8ddd0;
+}
+
+/* ---- 2. Bleed Type (edge-to-edge cropped display wordmark) ---- */
+.lex-bl-frame {
+  position: relative;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+  min-height: 132px;
+  padding: 10px 0 9px;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lex-bl-guide {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  border-left: 1px dashed var(--brand);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.lex-bl-guide.is-l {
+  left: 12px;
+}
+
+.lex-bl-guide.is-r {
+  right: 12px;
+}
+
+.lex-bl-word {
+  font-size: 74px;
+  line-height: 0.84;
+  font-weight: 900;
+  letter-spacing: -0.065em;
+  color: var(--text);
+  white-space: nowrap;
+  text-align: center;
+  margin-inline: -12px;
+  user-select: none;
+}
+
+.lex-bl-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  font-size: 9.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.lex-bl-meta span {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.lex-bl-meta em {
+  font-style: normal;
+  color: var(--text-3);
+}
+
+/* ---- 3. Sticky Split (pinned left rail + scrolling right feed) ---- */
+.lex-ss-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 8px;
+  padding: 9px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  min-height: 132px;
+}
+
+.lex-ss-rail {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 7px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.lex-ss-pin {
+  align-self: flex-start;
+  font-size: 8.5px;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--brand);
+  background: var(--brand-light);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.lex-ss-rail strong {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.lex-ss-dots {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.lex-ss-dots i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.lex-ss-dots i.is-on {
+  width: 16px;
+  background: var(--brand);
+}
+
+.lex-ss-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: center;
+}
+
+.lex-ss-card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 10px;
+  color: var(--text-3);
+}
+
+.lex-ss-card span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.lex-ss-card em {
+  font-style: normal;
+  font-weight: 500;
+}
+
+.lex-ss-card.is-on {
+  border-color: var(--brand);
+  background: var(--brand-light);
+  color: var(--text);
+}
+
+.lex-ss-card.is-on span {
+  color: var(--brand);
+}
+
+/* ---- 4. Swiss Index (tabular hairline catalogue) ---- */
+.lex-swiss {
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 9px 10px;
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lex-sw-head,
+.lex-sw-row {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 6px;
+}
+
+.lex-sw-head {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--text);
+}
+
+.lex-sw-head span:last-child {
+  text-align: right;
+}
+
+.lex-sw-row {
+  padding: 3.5px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.lex-sw-row:last-child {
+  border-bottom: none;
+  padding-bottom: 1px;
+}
+
+.lex-sw-row code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 9.5px;
+  color: var(--text-3);
+  background: none;
+  padding: 0;
+}
+
+.lex-sw-row strong {
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lex-sw-row em {
+  font-style: normal;
+  text-align: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 9.5px;
+  color: var(--text-3);
+}
+
+.lex-sw-row.is-active {
+  background: var(--brand-light);
+  margin: 0 -5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-radius: 4px;
+}
+
+.lex-sw-row.is-active code {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* ---- 5. Glass Dock (frosted floating pill over soft mesh wallpaper, NO backdrop-filter on list card) ---- */
+.lex-dk-bg {
+  position: relative;
+  border-radius: 9px;
+  min-height: 132px;
+  padding: 14px 10px 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: linear-gradient(135deg, #dce8ff 0%, #f4e2f8 48%, #fde9d6 100%);
+}
+
+[data-theme="dark"] .lex-dk-bg {
+  background: linear-gradient(135deg, #1b2845 0%, #342146 52%, #3a261f 100%);
+}
+
+.lex-dk-blob {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.lex-dk-blob.is-a {
+  width: 68px;
+  height: 68px;
+  top: -18px;
+  left: 16px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.45) 0%, rgba(59, 130, 246, 0) 70%);
+}
+
+.lex-dk-blob.is-b {
+  width: 74px;
+  height: 74px;
+  top: -12px;
+  right: 12px;
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.45) 0%, rgba(244, 114, 182, 0) 70%);
+}
+
+.lex-dk-pill {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px 9px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.56) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 6px 16px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="dark"] .lex-dk-pill {
+  background: linear-gradient(180deg, rgba(30, 34, 46, 0.82) 0%, rgba(20, 23, 32, 0.72) 100%);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.lex-dk-ic {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.16);
+}
+
+.lex-dk-ic.is-1 {
+  background: linear-gradient(145deg, #60a5fa, #2563eb);
+}
+.lex-dk-ic.is-2 {
+  background: linear-gradient(145deg, #34d399, #059669);
+}
+.lex-dk-ic.is-3 {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  transform: translateY(-3px);
+  background: linear-gradient(145deg, #fb923c, #ea580c);
+}
+.lex-dk-ic.is-4 {
+  background: linear-gradient(145deg, #c084fc, #7c3aed);
+}
+.lex-dk-ic.is-5 {
+  background: linear-gradient(145deg, #f472b6, #db2777);
+}
+
+.lex-dk-ic.is-active i {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: #0f172a;
+}
+
+[data-theme="dark"] .lex-dk-ic.is-active i {
+  background: #f8fafc;
+}
+
+/* ---- 6. Scrollytelling (pinned data stage + 3 story beats) ---- */
+.lex-sc-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 8px;
+  padding: 9px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  min-height: 132px;
+}
+
+.lex-sc-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 7px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.lex-sc-badge {
+  align-self: flex-start;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--brand);
+  background: var(--brand-light);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.lex-sc-chart {
+  width: 100%;
+  height: 36px;
+  color: var(--brand);
+  overflow: visible;
+}
+
+.lex-sc-node {
+  fill: var(--brand);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+
+.lex-sc-metric {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.lex-sc-steps {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+
+.lex-sc-step {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 9.5px;
+  color: var(--text-3);
+  border: 1px solid transparent;
+}
+
+.lex-sc-step i {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.lex-sc-step.is-on {
+  background: var(--bg);
+  border-color: var(--brand);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.lex-sc-step.is-on i {
+  background: var(--brand);
+}

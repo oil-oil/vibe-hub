@@ -126,6 +126,15 @@ export const MOTION_EXPANSION_VISUAL_IDS = [
   "pointer-events",
 ] as const;
 
+export const LAYOUT_EXPANSION_VISUAL_IDS = [
+  "editorial-split",
+  "bleed-type",
+  "sticky-split",
+  "swiss-index",
+  "glass-dock",
+  "scrollytelling",
+] as const;
+
 export const GIT_EXPANSION_VISUAL_IDS = [
   "rebase",
   "cherry-pick",
@@ -162,5 +171,8 @@ export const FOUNDATION_CONCEPT_VISUAL_ID_SET: ReadonlySet<string> = new Set(
 );
 export const MOTION_EXPANSION_VISUAL_ID_SET: ReadonlySet<string> = new Set(
   MOTION_EXPANSION_VISUAL_IDS,
+);
+export const LAYOUT_EXPANSION_VISUAL_ID_SET: ReadonlySet<string> = new Set(
+  LAYOUT_EXPANSION_VISUAL_IDS,
 );
 export const GIT_EXPANSION_VISUAL_ID_SET: ReadonlySet<string> = new Set(GIT_EXPANSION_VISUAL_IDS);
