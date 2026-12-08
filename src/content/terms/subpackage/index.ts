@@ -118,8 +118,8 @@ export default defineTerm({
       ],
     },
     lessonAgentPrompt: {
-      title: "Send this to the AI Agent in your project",
-      text: "Inspect this WeChat mini program’s packages. Move rarely used return and repair pages into a support subpackage, keeping the entry and shared resources in the main package. Explain which pages moved. Without cached packages, verify the first home visit loads main, support loads on entry, and pages and order data still work.",
+      title: "You can say this to an AI Agent",
+      text: "Check this WeChat mini program's packages and move the rarely used return and repair pages into a support subpackage, keeping the home screen and shared components in the main package. Tell me which pages moved, and confirm that opening home only loads the main package while the subpackage downloads when entering support.",
     },
   },
   quote: "首页先打开，不常用的售后页能不能晚点再加载？",
@@ -203,11 +203,11 @@ export default defineTerm({
     },
   },
   lessonAgentPrompt: {
-    title: "可以这样发给项目里的 AI Agent",
-    text: "请检查这个微信小程序的代码包，把低频的退货和维修页放到售后分包，入口页与公共资源留在主包。完成后清楚说明哪些页面移动了，并在无缓存首次打开时核对：首页先取主包，进入售后才取分包，两个页面和订单数据都正常。",
+    title: "你可以这样告诉 AI Agent",
+    text: "帮我检查这个微信小程序的代码包，把不常用的退货和维修页拆到售后分包，首页和公共组件留在主包。改完告诉我挪了哪些页面，并确认首次打开首页只加载主包，点进售后页才下载分包。",
     en: {
-      title: "Send this to the AI Agent in your project",
-      text: "Inspect this WeChat mini program’s packages. Move rarely used return and repair pages into a support subpackage, keeping the entry and shared resources in the main package. Explain which pages moved. Without cached packages, verify the first home visit loads main, support loads on entry, and pages and order data still work.",
+      title: "You can say this to an AI Agent",
+      text: "Check this WeChat mini program's packages and move the rarely used return and repair pages into a support subpackage, keeping the home screen and shared components in the main package. Tell me which pages moved, and confirm that opening home only loads the main package while the subpackage downloads when entering support.",
     },
   },
   detailKind: "foundation-concept",

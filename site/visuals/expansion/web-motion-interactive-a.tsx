@@ -14,39 +14,36 @@ function easeOutCubic(p: number): number {
 
 /* ---- 1. Rolling Counter (数值滚动变化) ---- */
 
-const QUARTER_PRESETS = [
-  { zh: "Q1 基线", en: "Q1 Base", users: 12480, mrr: 48200, conv: 4.12 },
-  { zh: "Q2 增长", en: "Q2 Lift", users: 18111, mrr: 71840, conv: 5.38 },
-  { zh: "Q3 冲刺", en: "Q3 Peak", users: 24860, mrr: 96420, conv: 6.84 },
+const METRIC_PRESETS = [
+  { users: 12480, mrr: 48200, rate: 68.4 },
+  { users: 18111, mrr: 71840, rate: 81.2 },
+  { users: 24860, mrr: 96420, rate: 94.6 },
 ] as const;
 
 export function RollingCounterVisual({ locale }: { locale: Locale }) {
   const [presetIndex, setPresetIndex] = useState(0);
-  const [bonus, setBonus] = useState(0);
   const [tabular, setTabular] = useState(true);
-  const [reduced, setReduced] = useState(false);
 
-  const preset = QUARTER_PRESETS[presetIndex] ?? QUARTER_PRESETS[0];
-  const targetUsers = preset.users + bonus;
-  const targetMrr = preset.mrr + bonus * 4;
-  const targetConv = Number((preset.conv + (bonus > 0 ? 0.17 : 0)).toFixed(2));
+  const preset = METRIC_PRESETS[presetIndex] ?? METRIC_PRESETS[0];
+  const [displayUsers, setDisplayUsers] = useState<number>(preset.users);
+  const [displayMrr, setDisplayMrr] = useState<number>(preset.mrr);
+  const [displayRate, setDisplayRate] = useState<number>(preset.rate);
 
-  const [displayUsers, setDisplayUsers] = useState(targetUsers);
-  const [displayMrr, setDisplayMrr] = useState(targetMrr);
-  const [displayConv, setDisplayConv] = useState(targetConv);
-
-  const currentRef = useRef({ users: targetUsers, mrr: targetMrr, conv: targetConv });
+  const currentRef = useRef<{ users: number; mrr: number; rate: number }>({
+    users: preset.users,
+    mrr: preset.mrr,
+    rate: preset.rate,
+  });
 
   useEffect(() => {
     const prefersReduced =
-      reduced ||
-      (typeof window !== "undefined" &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
-      currentRef.current = { users: targetUsers, mrr: targetMrr, conv: targetConv };
-      setDisplayUsers(targetUsers);
-      setDisplayMrr(targetMrr);
-      setDisplayConv(targetConv);
+      currentRef.current = { users: preset.users, mrr: preset.mrr, rate: preset.rate };
+      setDisplayUsers(preset.users);
+      setDisplayMrr(preset.mrr);
+      setDisplayRate(preset.rate);
       return;
     }
 
@@ -58,13 +55,13 @@ export function RollingCounterVisual({ locale }: { locale: Locale }) {
     const tick = (now: number) => {
       const progress = Math.min(1, (now - start) / duration);
       const eased = easeOutCubic(progress);
-      const nextUsers = Math.round(from.users + (targetUsers - from.users) * eased);
-      const nextMrr = Math.round(from.mrr + (targetMrr - from.mrr) * eased);
-      const nextConv = Number((from.conv + (targetConv - from.conv) * eased).toFixed(2));
-      currentRef.current = { users: nextUsers, mrr: nextMrr, conv: nextConv };
+      const nextUsers = Math.round(from.users + (preset.users - from.users) * eased);
+      const nextMrr = Math.round(from.mrr + (preset.mrr - from.mrr) * eased);
+      const nextRate = Number((from.rate + (preset.rate - from.rate) * eased).toFixed(1));
+      currentRef.current = { users: nextUsers, mrr: nextMrr, rate: nextRate };
       setDisplayUsers(nextUsers);
       setDisplayMrr(nextMrr);
-      setDisplayConv(nextConv);
+      setDisplayRate(nextRate);
       if (progress < 1) {
         rafId = requestAnimationFrame(tick);
       }
@@ -72,110 +69,68 @@ export function RollingCounterVisual({ locale }: { locale: Locale }) {
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [targetUsers, targetMrr, targetConv, reduced]);
+  }, [preset.users, preset.mrr, preset.rate]);
 
   return (
     <VisualStage
       label={t(locale, "数值滚动变化交互演示", "Rolling counter interactive demo")}
       className="wmx-stage"
-      onPrevious={() => setPresetIndex((i) => Math.max(0, i - 1))}
-      onNext={() => setPresetIndex((i) => Math.min(QUARTER_PRESETS.length - 1, i + 1))}
+      onPrevious={() =>
+        setPresetIndex((i) => (i - 1 + METRIC_PRESETS.length) % METRIC_PRESETS.length)
+      }
+      onNext={() => setPresetIndex((i) => (i + 1) % METRIC_PRESETS.length)}
     >
       <div className="wmx-toolbar">
-        <SceneControls
-          items={[
-            t(locale, "开启 tabular-nums", "tabular-nums: ON"),
-            t(locale, "关闭 tabular-nums（观察抖动）", "tabular-nums: OFF (jitter)"),
-          ]}
-          value={tabular ? 0 : 1}
-          onChange={(v) => setTabular(v === 0)}
-        />
-        <div className="wmx-toolbar-actions">
-          <button
-            type="button"
-            className="wmx-action-btn is-primary"
-            onClick={() => setBonus((b) => b + 128)}
-          >
-            +128
-          </button>
-          <button
-            type="button"
-            className="wmx-action-btn"
-            onClick={() => {
-              setPresetIndex((i) => (i + 1) % QUARTER_PRESETS.length);
-              setBonus(0);
-            }}
-          >
-            {t(locale, "切换季度", "Next quarter")}
-          </button>
-          <button
-            type="button"
-            className="wmx-action-btn"
-            onClick={() => {
-              setPresetIndex(0);
-              setBonus(0);
-            }}
-          >
-            {t(locale, "复位", "Reset")}
-          </button>
-          <button
-            type="button"
-            className={`wmx-toggle-btn${reduced ? " on" : ""}`}
-            aria-pressed={reduced}
-            onClick={() => setReduced((v) => !v)}
-          >
-            {reduced
-              ? t(locale, "减少动效：开", "Reduced motion: on")
-              : t(locale, "减少动效：关", "Reduced motion: off")}
-          </button>
-        </div>
+        <button
+          type="button"
+          className="wmx-action-btn is-primary"
+          onClick={() => setPresetIndex((i) => (i + 1) % METRIC_PRESETS.length)}
+        >
+          {t(locale, "切换数据", "Update numbers")}
+        </button>
+        <button
+          type="button"
+          className={`wmx-toggle-btn${tabular ? " on" : ""}`}
+          aria-pressed={tabular}
+          onClick={() => setTabular((v) => !v)}
+        >
+          {tabular
+            ? t(locale, "等宽防抖：开", "Tabular numbers: On")
+            : t(locale, "等宽防抖：关", "Tabular numbers: Off")}
+        </button>
       </div>
 
-      <div className="wmx-canvas">
-        <div className="wmx-canvas-head">
-          <strong>
-            {t(locale, `营收与活跃看板 · ${preset.zh}`, `Revenue & Active KPI · ${preset.en}`)}
-          </strong>
-          <span className={`wmx-meta-pill${tabular ? " is-ok" : " is-warn"}`}>
-            {tabular ? "font-variant-numeric: tabular-nums" : "proportional-nums (jitter)"}
+      <div className="wmx-counter-board">
+        <div className="wmx-counter-cell">
+          <span className="wmx-counter-label">{t(locale, "月活用户", "Monthly active")}</span>
+          <div className={`wmx-counter-readout${tabular ? " is-tabular" : " is-proportional"}`}>
+            <span className="wmx-counter-num" aria-hidden="true">
+              {displayUsers.toLocaleString("en-US")}
+            </span>
+            <span className="wmx-counter-suffix">{t(locale, "人", "")}</span>
+          </div>
+          <span className="wmx-sr-only" aria-live="polite">
+            {preset.users}
           </span>
         </div>
 
-        <div className="wmx-counter-grid">
-          <div className="wmx-counter-card">
-            <span className="wmx-counter-label">{t(locale, "月活跃用户", "Monthly active")}</span>
-            <div className={`wmx-counter-readout${tabular ? " is-tabular" : " is-proportional"}`}>
-              <span className="wmx-counter-num" aria-hidden="true">
-                {displayUsers.toLocaleString("en-US")}
-              </span>
-              <span className="wmx-counter-unit">{t(locale, "人", "users")}</span>
-            </div>
-            <span className="wmx-sr-only" aria-live="polite">
-              {targetUsers}
+        <div className="wmx-counter-cell">
+          <span className="wmx-counter-label">{t(locale, "本月收入", "Monthly revenue")}</span>
+          <div className={`wmx-counter-readout${tabular ? " is-tabular" : " is-proportional"}`}>
+            <span className="wmx-counter-symbol">{t(locale, "¥", "$")}</span>
+            <span className="wmx-counter-num" aria-hidden="true">
+              {displayMrr.toLocaleString("en-US")}
             </span>
           </div>
+        </div>
 
-          <div className="wmx-counter-card">
-            <span className="wmx-counter-label">
-              {t(locale, "月经常性收入", "Monthly revenue")}
+        <div className="wmx-counter-cell">
+          <span className="wmx-counter-label">{t(locale, "完成率", "Completion")}</span>
+          <div className={`wmx-counter-readout${tabular ? " is-tabular" : " is-proportional"}`}>
+            <span className="wmx-counter-num" aria-hidden="true">
+              {displayRate.toFixed(1)}
             </span>
-            <div className={`wmx-counter-readout${tabular ? " is-tabular" : " is-proportional"}`}>
-              <span className="wmx-counter-prefix">$</span>
-              <span className="wmx-counter-num" aria-hidden="true">
-                {displayMrr.toLocaleString("en-US")}
-              </span>
-              <span className="wmx-counter-unit">/mo</span>
-            </div>
-          </div>
-
-          <div className="wmx-counter-card">
-            <span className="wmx-counter-label">{t(locale, "付费转化率", "Conversion rate")}</span>
-            <div className={`wmx-counter-readout${tabular ? " is-tabular" : " is-proportional"}`}>
-              <span className="wmx-counter-num" aria-hidden="true">
-                {displayConv.toFixed(2)}
-              </span>
-              <span className="wmx-counter-unit">%</span>
-            </div>
+            <span className="wmx-counter-suffix">%</span>
           </div>
         </div>
       </div>
@@ -184,13 +139,13 @@ export function RollingCounterVisual({ locale }: { locale: Locale }) {
         {tabular
           ? t(
               locale,
-              "已开启 tabular-nums：连续点击「+128」或「切换季度」，每位数字占宽完全一致，右侧单位与后缀纹丝不动。",
-              "With tabular-nums enabled, clicking +128 or switching quarters rolls every digit in fixed-width slots so trailing units never wobble.",
+              "等宽防抖已开启：点「切换数据」，每个数字占宽一致，后缀稳稳对齐。",
+              "Tabular numbers on: click Update numbers and watch digits roll smoothly without shifting.",
             )
           : t(
               locale,
-              "已关闭 tabular-nums：注意观察滚动过程中右侧单位与百分号，因 1 与 8 字宽不同，整行文字会明显左右晃动。",
-              "With tabular-nums disabled, watch the trailing unit suffix jitter horizontally every frame as narrow 1s and wide 8s pass by.",
+              "等宽防抖已关闭：再点「切换数据」，注意看数字和百分号会明显左右晃动。",
+              "Tabular numbers off: click Update numbers and watch the digits and suffix wobble horizontally.",
             )}
       </p>
     </VisualStage>

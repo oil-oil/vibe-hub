@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { AppEntry, AppLocale, TranslateItem } from "../../app-types";
 import { skillPath } from "../../routes";
 import { richText } from "./detail-render-helpers.ts";
-import { CheckIcon, CloseIcon, CopyIcon } from "./detail-ui.tsx";
+import { CheckIcon, CopyIcon } from "./detail-ui.tsx";
 
 export interface ResolvedAgentPrompt {
   readonly title: string;
@@ -128,16 +128,9 @@ export function AgentPromptCard({
       aria-labelledby={titleId}
     >
       <div className="agent-prompt-card-head">
-        <div className="agent-prompt-card-titles">
-          <h2 className="agent-prompt-card-title" id={titleId}>
-            {headingTitle}
-          </h2>
-          <span className="agent-prompt-card-sub">
-            {isEn
-              ? "Ready to paste into Cursor, Claude Code, or Codex"
-              : "可直接复制给 Cursor / Claude Code / Codex"}
-          </span>
-        </div>
+        <h2 className="agent-prompt-card-title" id={titleId}>
+          {headingTitle}
+        </h2>
 
         <div className="agent-prompt-card-actions">
           {hasBilingual && (
@@ -166,15 +159,7 @@ export function AgentPromptCard({
             onClick={handleCopy}
           >
             {copied ? <CheckIcon /> : <CopyIcon />}
-            <span>
-              {copied
-                ? isEn
-                  ? "Copied Prompt"
-                  : "已复制 Prompt"
-                : isEn
-                  ? "Copy Prompt"
-                  : "一键复制 Prompt"}
-            </span>
+            <span>{copied ? (isEn ? "Copied" : "已复制") : isEn ? "Copy" : "复制"}</span>
           </button>
         </div>
       </div>
@@ -183,10 +168,7 @@ export function AgentPromptCard({
         {hasContrast && (
           <div className="agent-prompt-pane is-avoid">
             <div className="agent-prompt-pane-head">
-              <span className="agent-prompt-badge is-avoid">
-                <CloseIcon />
-                <span>{isEn ? "Vague phrasing & misuse" : "模糊口语误区"}</span>
-              </span>
+              <span className="agent-prompt-label is-avoid">{isEn ? "Avoid" : "别这么说"}</span>
             </div>
             {vagueQuote && <p className="agent-prompt-vague-quote">“{vagueQuote}”</p>}
             <ul className="agent-prompt-avoid-list">
@@ -201,20 +183,13 @@ export function AgentPromptCard({
         )}
 
         <div className="agent-prompt-pane is-good">
-          <div className="agent-prompt-pane-head">
-            <span className="agent-prompt-badge is-good">
-              <CheckIcon />
-              <span>
-                {hasContrast
-                  ? isEn
-                    ? "Structured constraint prompt"
-                    : "精准结构化约束 Prompt"
-                  : isEn
-                    ? "Structured AI Agent prompt"
-                    : "精准结构化 Prompt"}
+          {hasContrast && (
+            <div className="agent-prompt-pane-head">
+              <span className="agent-prompt-label is-good">
+                {isEn ? "Send instead" : "这样发给 AI"}
               </span>
-            </span>
-          </div>
+            </div>
+          )}
           {resolved.kind === "code" ? (
             <code className="agent-prompt-code" lang={showEnglish ? "en" : undefined}>
               {resolved.text}

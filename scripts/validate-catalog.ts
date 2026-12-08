@@ -78,7 +78,7 @@ type LegacyFlowLesson = {
 const EXPECTED = {
   count: 430,
   idDigest: "575bc4eb3f1d241ab30113ea3ba77d0b580845a76641cf11f22b5c3f1ef65094",
-  zhDigest: "2c973a634555ffac6a5dcc82fd526ce34d041c474576778a7677f300de903661",
+  zhDigest: "70a8146f78852044a8b2868db16170791df638404449ad06f45a0c7527737193",
   categoryCounts: {
     网页基础: 16,
     小程序: 6,

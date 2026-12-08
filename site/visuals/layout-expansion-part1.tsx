@@ -12,41 +12,28 @@ function t(locale: Locale, zh: string, en: string): string {
 
 const EDITORIAL_MODES = [
   {
-    id: "asymmetric",
-    ratioLabel: "4 : 8",
-    zhTab: "4:8 编辑部不对称",
-    enTab: "4:8 Editorial",
-    zhNote: "左栏克制留白承载导语，右栏 8 栏宽度释放主视觉呼吸感，主次一眼分明。",
-    enNote:
-      "The narrow 4-column rail anchors crisp copy while the 8-column visual frame breathes with clear hierarchy.",
-  },
-  {
     id: "even",
-    ratioLabel: "6 : 6",
-    zhTab: "50/50 均分（平庸）",
-    enTab: "50/50 Even",
-    zhNote: "左右各占一半，视觉权重相同，容易显得像常见默认模板且留白松散。",
-    enNote:
-      "Equal halves split visual weight evenly, feeling generic while cramping the hero frame.",
+    zhTab: "普通 5:5 均分",
+    enTab: "Standard 5:5",
+    zhNote: "左右对半平分时，文字区略显空荡、主图也被挤窄，整体容易显得平淡。",
+    enNote: "An even 50/50 split gives both sides identical weight and cramps the focal visual.",
   },
   {
-    id: "inverted",
-    ratioLabel: "7 : 5",
-    zhTab: "5:7 反转焦点",
-    enTab: "7:5 Inverted",
-    zhNote: "相邻章节改为左图右文的 7:5 不对称反转，维持长页面阅读节奏不单调。",
-    enNote:
-      "Flipping the wide visual left in an alternating section sustains asymmetric rhythm down long pages.",
+    id: "asymmetric",
+    zhTab: "编辑部不对称分栏",
+    enTab: "Editorial Split",
+    zhNote: "把左栏收窄、右栏放宽后，文字和主图立刻拉开主次，画面舒展很多。",
+    enNote: "Keeping copy narrow on the left lets the main visual expand with clear hierarchy.",
   },
 ] as const;
 
 export function EditorialSplitVisual({ locale }: { locale: Locale }) {
-  const [mode, setMode] = useState(0);
-  const current = EDITORIAL_MODES[mode] ?? EDITORIAL_MODES[0];
+  const [mode, setMode] = useState(1);
+  const current = EDITORIAL_MODES[mode] ?? EDITORIAL_MODES[1];
 
   return (
     <VisualStage
-      label={t(locale, "编辑部不对称分栏对比演示", "Editorial split ratio comparison")}
+      label={t(locale, "编辑部不对称分栏对比演示", "Editorial split comparison")}
       className="lex-stage"
       onPrevious={() => setMode((m) => Math.max(0, m - 1))}
       onNext={() => setMode((m) => Math.min(EDITORIAL_MODES.length - 1, m + 1))}
@@ -57,58 +44,52 @@ export function EditorialSplitVisual({ locale }: { locale: Locale }) {
           value={mode}
           onChange={setMode}
         />
-        <span className={`lex-pill${mode === 1 ? "" : " is-ok"}`}>
-          {t(locale, `栏宽比 ${current.ratioLabel}`, `Grid ${current.ratioLabel}`)}
-        </span>
       </div>
 
-      <div className="lex-canvas">
+      <div className="lex-ed-browser">
+        <div className="lex-ed-nav" aria-hidden="true">
+          <span className="lex-ed-brand">MONO</span>
+          <div className="lex-ed-nav-links">
+            <span>{t(locale, "作品", "Work")}</span>
+            <span>{t(locale, "关于", "About")}</span>
+          </div>
+        </div>
+
         <div className={`lex-ed-stage is-${current.id}`}>
           <div className="lex-ed-col-copy">
             <div className="lex-ed-top">
-              <span className="lex-ed-tag">
-                {t(locale, "ISSUE 09 · 空间与秩序", "ISSUE 09 · SPACE & ORDER")}
-              </span>
-              <h4>{t(locale, "让主视觉拥有呼吸感", "Give the focal frame room to breathe")}</h4>
+              <span className="lex-ed-tag">09</span>
+              <h4>{t(locale, "光影与秩序", "Light & Order")}</h4>
               <p>
                 {t(
                   locale,
-                  "左栏只保留期号、标题与两行导语，把 65% 的横向空间留给真正需要展示的画面。",
-                  "Keep the narrow rail to an eyebrow, headline, and two-line lead so the primary media commands attention.",
+                  "左栏只放标题和两行简介，把更大的画幅留给真正的主角。",
+                  "Keep the left column brief so the primary visual takes center stage.",
                 )}
               </p>
             </div>
             <div className="lex-ed-foot">
-              <span className="lex-ed-btn">{t(locale, "阅读完整案例 →", "Read case study →")}</span>
-              <span className="lex-ed-cols-tag">
-                {mode === 0 ? "4 cols" : mode === 1 ? "6 cols" : "5 cols"}
-              </span>
+              <span className="lex-ed-btn">{t(locale, "查看案例 →", "Read story →")}</span>
             </div>
           </div>
 
           <div className="lex-ed-col-media">
-            <div className="lex-ed-media-top">
-              <span className="lex-ed-media-badge">{current.ratioLabel}</span>
-              <span className="lex-ed-media-cols">
-                {mode === 0 ? "8 cols" : mode === 1 ? "6 cols" : "7 cols"}
-              </span>
-            </div>
             <div className="lex-ed-poster" aria-hidden="true">
               <span className="lex-ed-sun" />
               <span className="lex-ed-arch-big" />
               <span className="lex-ed-pillar" />
             </div>
             <div className="lex-ed-media-cap">
-              <span>{t(locale, "图 01 — 建筑光影展陈页", "Fig. 01 — Architectural study")}</span>
+              <span>{t(locale, "图 01 · 建筑展陈", "Fig. 01 · Exhibition")}</span>
               <span>2026</span>
             </div>
           </div>
         </div>
-
-        <p className="lex-caption" role="status" aria-live="polite">
-          {t(locale, current.zhNote, current.enNote)}
-        </p>
       </div>
+
+      <p className="lex-caption" role="status" aria-live="polite">
+        {t(locale, current.zhNote, current.enNote)}
+      </p>
     </VisualStage>
   );
 }

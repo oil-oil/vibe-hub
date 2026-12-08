@@ -84,14 +84,46 @@
 }
 
 /* ---- 1. Editorial Split ---- */
-.lex-ed-stage {
-  display: grid;
-  gap: 14px;
-  padding: 16px;
-  border-radius: 10px;
+.lex-ed-browser {
+  border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--bg);
-  transition: grid-template-columns 0.28s ease;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="dark"] .lex-ed-browser {
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.24);
+}
+
+.lex-ed-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 22px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.lex-ed-brand {
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  color: var(--text);
+}
+
+.lex-ed-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.lex-ed-stage {
+  display: grid;
+  gap: 24px;
+  padding: 22px;
+  transition: grid-template-columns 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .lex-ed-stage.is-asymmetric {
@@ -102,54 +134,44 @@
   grid-template-columns: 1fr 1fr;
 }
 
-.lex-ed-stage.is-inverted {
-  grid-template-columns: 7fr 5fr;
-}
-
-.lex-ed-stage.is-inverted .lex-ed-col-media {
-  order: -1;
-}
-
 .lex-ed-col-copy {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
   min-width: 0;
+  padding: 6px 0;
 }
 
 .lex-ed-tag {
   display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 11.5px;
+  font-weight: 600;
   letter-spacing: 0.08em;
-  color: var(--brand);
+  color: var(--text-3);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .lex-ed-col-copy h4 {
-  margin: 0 0 8px;
-  font-size: 19px;
-  line-height: 1.25;
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.22;
   color: var(--text);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .lex-ed-col-copy p {
   margin: 0;
   font-size: 13.5px;
-  line-height: 1.55;
+  line-height: 1.65;
   color: var(--text-2);
 }
 
 .lex-ed-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  border-top: 1px solid var(--border-light);
 }
 
 .lex-ed-btn {
@@ -158,60 +180,20 @@
   color: var(--text);
 }
 
-.lex-ed-cols-tag,
-.lex-ed-media-cols {
-  font-size: 11.5px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  color: var(--text-3);
-}
-
 .lex-ed-col-media {
   position: relative;
-  border-radius: 9px;
-  padding: 14px;
-  min-height: 210px;
+  border-radius: 10px;
+  padding: 16px;
+  min-height: 236px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
   overflow: hidden;
-  background: linear-gradient(135deg, #f3ede2 0%, #e4d6c0 55%, #cfb99c 100%);
+  background: linear-gradient(140deg, #f5efe5 0%, #e6d8c3 55%, #d1bca0 100%);
 }
 
 [data-theme="dark"] .lex-ed-col-media {
-  background: linear-gradient(135deg, #27231e 0%, #3a3026 55%, #4e3f30 100%);
-}
-
-.lex-ed-media-top,
-.lex-ed-media-cap {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.lex-ed-media-badge {
-  font-size: 12px;
-  font-weight: 700;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  padding: 2px 8px;
-  border-radius: 5px;
-  background: rgba(255, 255, 255, 0.82);
-  color: #1f1b16;
-}
-
-[data-theme="dark"] .lex-ed-media-badge {
-  background: rgba(15, 13, 11, 0.72);
-  color: #f5efe6;
-}
-
-.lex-ed-col-media .lex-ed-media-cols {
-  color: rgba(31, 27, 22, 0.7);
-}
-
-[data-theme="dark"] .lex-ed-col-media .lex-ed-media-cols {
-  color: rgba(245, 239, 230, 0.7);
+  background: linear-gradient(140deg, #28231d 0%, #3a3025 55%, #4f3f2e 100%);
 }
 
 .lex-ed-poster {
@@ -222,37 +204,37 @@
 
 .lex-ed-sun {
   position: absolute;
-  right: 26px;
-  top: 44px;
-  width: 46px;
-  height: 46px;
+  right: 30px;
+  top: 32px;
+  width: 52px;
+  height: 52px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.5);
 }
 
 [data-theme="dark"] .lex-ed-sun {
-  background: rgba(245, 222, 185, 0.2);
+  background: rgba(245, 222, 185, 0.22);
 }
 
 .lex-ed-arch-big {
   position: absolute;
-  left: 24px;
-  bottom: -16px;
-  width: 112px;
-  height: 148px;
-  border-radius: 60px 60px 0 0;
+  left: 28px;
+  bottom: -18px;
+  width: 118px;
+  height: 162px;
+  border-radius: 62px 62px 0 0;
   background: linear-gradient(180deg, #b85d3b 0%, #74311c 100%);
   opacity: 0.92;
 }
 
 .lex-ed-pillar {
   position: absolute;
-  left: 152px;
+  left: 160px;
   bottom: -8px;
-  width: 34px;
-  height: 92px;
+  width: 36px;
+  height: 98px;
   border-radius: 6px 6px 0 0;
-  background: rgba(31, 27, 22, 0.16);
+  background: rgba(31, 27, 22, 0.14);
 }
 
 [data-theme="dark"] .lex-ed-pillar {
@@ -260,17 +242,40 @@
 }
 
 .lex-ed-media-cap {
-  font-size: 12px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
   font-weight: 500;
-  color: #1f1b16;
-  background: rgba(255, 255, 255, 0.78);
-  padding: 4px 10px;
+  color: rgba(31, 27, 22, 0.78);
+  background: rgba(255, 255, 255, 0.72);
+  padding: 5px 10px;
   border-radius: 6px;
+  backdrop-filter: blur(6px);
 }
 
 [data-theme="dark"] .lex-ed-media-cap {
-  color: #f5efe6;
-  background: rgba(15, 13, 11, 0.68);
+  color: rgba(245, 239, 230, 0.85);
+  background: rgba(15, 13, 11, 0.62);
+}
+
+@media (max-width: 640px) {
+  .lex-ed-nav {
+    padding: 10px 16px;
+  }
+  .lex-ed-stage,
+  .lex-ed-stage.is-asymmetric,
+  .lex-ed-stage.is-even {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+    gap: 16px;
+  }
+  .lex-ed-col-media {
+    min-height: 184px;
+  }
 }
 
 /* ---- 2. Bleed Type ---- */
