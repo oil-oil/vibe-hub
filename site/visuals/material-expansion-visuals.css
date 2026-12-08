@@ -807,13 +807,15 @@
 /* ---- 4. Spotlight Stage ---- */
 .matx-spot-canvas {
   position: relative;
-  border-radius: 12px;
-  padding: 18px;
-  background: #070a10;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  padding: 44px 24px;
+  background: #080a0f;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   overflow: hidden;
-  display: grid;
-  gap: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 272px;
   color: #f8fafc;
 }
 
@@ -822,21 +824,21 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  transition: opacity 0.22s ease;
+  transition: opacity 0.28s ease;
 }
 
 .matx-spot-overhead {
   background:
-    radial-gradient(ellipse 68% 54% at 50% -6%, rgba(147, 197, 253, 0.22) 0%, rgba(59, 130, 246, 0.08) 42%, transparent 74%),
-    radial-gradient(ellipse 36% 24% at 50% 0%, rgba(255, 255, 255, 0.16), transparent 70%);
+    radial-gradient(ellipse 68% 58% at 50% -10%, rgba(186, 214, 255, 0.22) 0%, rgba(120, 165, 255, 0.08) 44%, transparent 74%),
+    radial-gradient(ellipse 34% 22% at 50% 0%, rgba(255, 255, 255, 0.18), transparent 68%);
   opacity: 0;
 }
 
 .matx-spot-cursor {
   background: radial-gradient(
-    320px circle at var(--mx, 50%) var(--my, 35%),
-    rgba(186, 220, 255, 0.18) 0%,
-    rgba(96, 165, 250, 0.07) 40%,
+    360px circle at var(--mx, 50%) var(--my, 32%),
+    rgba(204, 226, 255, 0.17) 0%,
+    rgba(120, 165, 255, 0.06) 42%,
     transparent 72%
   );
   opacity: 0;
@@ -847,93 +849,103 @@
 }
 
 .matx-spot-canvas.is-pointer .matx-spot-overhead {
-  opacity: 0.45;
+  opacity: 0.42;
 }
 
 .matx-spot-canvas.is-pointer .matx-spot-cursor {
   opacity: 1;
 }
 
-.matx-spot-hud {
+.matx-spot-hero-card {
   position: relative;
   z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 14px;
+  padding: 28px 28px 24px;
+  background: linear-gradient(180deg, rgba(22, 27, 38, 0.88), rgba(12, 15, 22, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 18px 42px rgba(0, 0, 0, 0.48);
+  text-align: center;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 10px;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.matx-spot-tag {
-  font-size: 11px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
-  color: #93c5fd;
-}
-
-.matx-spot-canvas.is-flat .matx-spot-tag {
-  color: #94a3b8;
-}
-
-.matx-spot-hint {
-  font-size: 12px;
-  color: #94a3b8;
-}
-
-.matx-spot-cards {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.matx-spot-card {
-  border-radius: 11px;
-  padding: 15px;
-  background: linear-gradient(180deg, rgba(22, 29, 44, 0.86), rgba(13, 17, 27, 0.92));
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  display: grid;
-  gap: 6px;
-}
-
-.matx-spot-canvas.is-flat .matx-spot-card {
-  background: #0d1118;
-  border-color: rgba(255, 255, 255, 0.08);
+.matx-spot-canvas.is-flat .matx-spot-hero-card {
+  background: #0d1017;
+  border-color: rgba(255, 255, 255, 0.06);
   box-shadow: none;
 }
 
-.matx-spot-badge {
-  font-size: 10px;
+.matx-spot-kicker {
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+  color: rgba(186, 214, 255, 0.82);
+  transition: color 0.25s ease;
+}
+
+.matx-spot-canvas.is-flat .matx-spot-kicker {
+  color: rgba(148, 163, 184, 0.55);
+}
+
+.matx-spot-hero-card h4 {
+  margin: 0;
+  font-size: 20px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #93c5fd;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-.matx-spot-canvas.is-flat .matx-spot-badge {
-  color: #64748b;
-}
-
-.matx-spot-card strong {
-  font-size: 14.5px;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
   color: #f8fafc;
 }
 
-.matx-spot-card p {
+.matx-spot-hero-card p {
   margin: 0;
+  max-width: 340px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(203, 213, 225, 0.82);
+}
+
+.matx-spot-cta {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f1f5f9;
   font-size: 12.5px;
-  line-height: 1.55;
-  color: #cbd5e1;
+  font-weight: 550;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.matx-spot-canvas.is-flat .matx-spot-cta {
+  border-color: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(203, 213, 225, 0.68);
 }
 
 @media (max-width: 640px) {
-  .matx-spec-grid,
-  .matx-spot-cards {
+  .matx-spec-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .matx-spot-canvas {
+    padding: 28px 16px;
+    min-height: 236px;
+  }
+
+  .matx-spot-hero-card {
+    padding: 22px 18px 20px;
   }
 
   .matx-tonal-swatches {

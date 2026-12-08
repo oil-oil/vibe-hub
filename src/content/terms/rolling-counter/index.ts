@@ -5,9 +5,9 @@ export default defineTerm({
   name: "Rolling Counter",
   cn: "数值滚动变化",
   cat: "动画",
-  quote: "销售额和在线人数更新的时候，能不能像机械里程表一样平滑滚到新数字，不要生硬地一下跳变？",
-  tagline: "在数值更新或首次呈现时，通过平滑插值或滚轮位移动画过渡到目标数字的动效。",
-  desc: "仪表盘指标卡、实时营收看板或活动倒计时更新数据时，数值滚动变化能一眼凸显数字的增减幅度。实现时必须开启 `font-variant-numeric: tabular-nums` 等宽数字，防止每位数字宽度不同导致整行文字左右抖动；且高频刷新的实时日志或表格数字不宜反复滚动，并在开启减少动效时直接显示最终数值。",
+  quote: "数据更新的时候，能不能让数字像里程表一样顺滑滚到新值，不要一下子生硬地跳过去？",
+  tagline: "数字发生变化时，平滑过渡到新数值而不是瞬间跳变的动效。",
+  desc: "看板里的活跃用户、营收或完成率刷新时，让数字顺滑滚动一下，人眼一眼就能看出涨了还是跌了。做这个效果有个很重要的细节：一定要打开等宽数字（tabular-nums），否则 1 和 8 宽度不同，滚动时整行数字和后面的单位会一直左右晃。另外，每秒刷好几次的实时表格别加滚动动画，系统开启减少动效时直接显示结果就行。",
   aliases: ["Tabular Counter", "数字滚动动画", "滚轮计数器", "里程表数字", "Number Ticker"],
   prerequisites: ["transition", "easing"],
   references: [
@@ -28,68 +28,64 @@ export default defineTerm({
     {
       targetId: "statistic",
       label: "统计数值",
-      text: "{c:statistic} 是展示关键指标和趋势的数据组件本身；{c:rolling-counter} 是让指标里的数字从旧值平滑过渡到新值的动效表现。",
+      text: "{c:statistic} 是展示关键指标和趋势的数据卡片本身；{c:rolling-counter} 是让里面的数字从旧值平滑滚到新值的动效。",
     },
     {
       targetId: "transition",
       label: "过渡",
-      text: "{c:transition} 通常用于颜色、位移、透明度等连续 CSS 属性的平滑变化；{c:rolling-counter} 针对离散的数字文本，需要用插值或每位数字滚筒位移实现。",
+      text: "{c:transition} 通常用在颜色、位移、透明度这些样式变化上；{c:rolling-counter} 专门针对数字本身，让数值一步步滚到新结果。",
     },
   ],
   learning: {
     assumes: "见过仪表盘或里程表里数字顺滑滚动递增的效果。",
-    outcome:
-      "能给数值变化加上等宽防抖、前快后慢的平滑滚动效果，并在高频更新或减少动效下直接展示结果。",
+    outcome: "知道怎么让数字滚动得顺滑又不左右抖动，也知道哪些场景不该加这个动画。",
   },
   lessonPractice: {
     title:
-      "仪表盘营收数字在 600ms 内从 12,480 滚动到 12,608 时，整行文字和右侧的“元”字一直在左右晃动。最直接的根因和解法是什么？",
+      "看板里的营收数字从 12,480 滚动到 12,608 时，整行数字和后面的「元」一直在左右晃。最直接的解决办法是什么？",
     options: [
       {
         id: "enable-tabular-nums",
-        label: "给数字开启等宽数字（tabular-nums），锁定每位数字占宽",
+        label: "开启等宽数字（tabular-nums），统一字宽",
         feedback:
-          "对。比例字体中 1 比 8 窄，滚动时每一帧宽度都在变，导致整行抖动；开启 tabular-nums 后每位数字占宽一致，画面纹丝不动。",
+          "对。普通字体里 1 比 8 窄，滚起来整行就会跟着抖；开启等宽数字后，整行就纹丝不动了。",
         correct: true,
       },
       {
         id: "slow-down-counter",
-        label: "把滚动时长从 600ms 拉长到 3 秒，让左右晃动变慢一点",
-        feedback:
-          "拉长时长只会让文字晃动得更久，而且拖慢用户读取真实数字的速度，没有解决字符宽度变化的问题。",
+        label: "把滚动时间拉长到 3 秒，让晃动变慢一点",
+        feedback: "拉长时间只会让数字晃得更久，还会拖慢用户看清结果的速度。",
         correct: false,
       },
       {
         id: "add-blur-filter",
-        label: "滚动期间给数字加上模糊滤镜，遮住跳动的边缘",
-        feedback: "加模糊滤镜既会增加绘制开销，也会让关键指标变得难以辨认，治标不治本。",
+        label: "滚动的时候给数字加模糊效果，遮住抖动",
+        feedback: "变模糊只会让数字看不清，并没有解决字宽不一致的问题。",
         correct: false,
       },
     ],
     en: {
       title:
-        "While a revenue KPI rolls from 12,480 to 12,608 over 600ms, the entire line and its unit suffix jitter horizontally. What is the direct fix?",
+        "While a revenue number rolls from 12,480 to 12,608, the whole line and its trailing unit jitter horizontally. What is the direct fix?",
       options: [
         {
           id: "enable-tabular-nums",
-          label:
-            "Apply font-variant-numeric: tabular-nums so every digit shares the same fixed width",
+          label: "Turn on tabular numbers (tabular-nums) so every digit takes the same width",
           feedback:
-            "Correct. Proportional digits like 1 and 8 have different widths, shifting the line every frame; tabular-nums locks equal advance width so the counter stays rock steady.",
+            "Correct. In proportional fonts, 1 is narrower than 8, so the line shifts every frame; tabular numbers lock every digit to the same width.",
           correct: true,
         },
         {
           id: "slow-down-counter",
-          label: "Extend the animation duration from 600ms to 3 seconds so the jitter looks slower",
+          label: "Stretch the animation to 3 seconds so the wobble feels slower",
           feedback:
-            "A longer duration only prolongs the horizontal wobble and delays readers from seeing the real figure.",
+            "A slower animation just drags out the jitter and makes people wait to read the real number.",
           correct: false,
         },
         {
           id: "add-blur-filter",
-          label: "Blur the text during the roll so users do not notice the shifting edges",
-          feedback:
-            "Blurring adds paint cost and harms legibility without fixing the underlying width shift.",
+          label: "Blur the digits while rolling to hide the shifting edges",
+          feedback: "Blurring hurts legibility without fixing the changing digit widths.",
           correct: false,
         },
       ],
@@ -97,63 +93,63 @@ export default defineTerm({
   },
   lessonAgentPrompt: {
     title: "你可以这样告诉 AI Agent",
-    text: "请给看板顶部的核心 KPI 数字加上数值滚动变化（rolling counter）：数值更新时用 450ms 的 ease-out 缓动平滑过渡到目标值，必须给数字加上 `font-variant-numeric: tabular-nums` 防止左右抖动，且只用 `transform` 或 `requestAnimationFrame` 插值不触发布局重排。开启 `prefers-reduced-motion` 时跳过动画直接显示最终数值。",
+    text: "给顶部的核心指标数字加上平滑滚动效果：数据更新时前快后慢地滚到新数值，记得开启等宽数字（tabular-nums）防止滚动时左右抖动；如果用户开启了减少动效，就直接显示最终数字。",
     en: {
       title: "You can say this to an AI Agent",
-      text: "Add a rolling counter animation to the top KPI numbers: interpolate smoothly to the new value over 450ms with an ease-out curve, enforce `font-variant-numeric: tabular-nums` to eliminate horizontal jitter, and avoid layout reflows. When `prefers-reduced-motion` is enabled, render the final value immediately.",
+      text: "Add a smooth rolling counter to the top metric numbers: ease quickly into the new value when data updates, and enable tabular numerals so digits never jitter horizontally while rolling. Jump straight to the final number when reduced motion is turned on.",
     },
   },
   detailKind: "foundation-concept",
-  demo: '<div class="wm-card wm-rolling"><div class="wm-rolling-top"><span class="wm-rolling-label">月活跃用户</span><span class="wm-rolling-delta">+128</span></div><div class="wm-rolling-digits" aria-hidden="true"><span class="wm-digit">2</span><span class="wm-digit">4</span><span class="wm-digit-sep">,</span><span class="wm-digit">8</span><span class="wm-digit is-drum"><i>5</i><b>6</b><i>7</i></span><span class="wm-digit is-drum"><i>9</i><b>0</b><i>1</i></span></div><div class="wm-rolling-foot"><code>tabular-nums</code><span>等宽零抖动</span></div></div>',
+  demo: '<div class="wm-card wm-rolling"><div class="wm-rolling-top"><span class="wm-rolling-label">月活用户</span><span class="wm-rolling-delta">+128</span></div><div class="wm-rolling-digits" aria-hidden="true"><span class="wm-digit">2</span><span class="wm-digit">4</span><span class="wm-digit-sep">,</span><span class="wm-digit">8</span><span class="wm-digit is-drum"><i>5</i><b>6</b><i>7</i></span><span class="wm-digit is-drum"><i>9</i><b>0</b><i>1</i></span></div></div>',
   modules: [
     {
       type: "concept-visual",
-      title: "点击增减数值，并开关 tabular-nums 对比数字是否抖动",
+      title: "点一下切换数据，试试开和关等宽防抖的区别",
       visualKind: "rolling-counter",
       example: {
         label: "数值滚动变化与等宽防抖对比",
         steps: [
           {
             id: "rolling-counter__tabular",
-            label: "开启 tabular-nums",
-            demo: '<header class="record-header"><strong>KPI 数值 · tabular-nums</strong><span class="record-status is-success">对齐稳定</span></header><div class="record-content"><div class="record-row"><span>滚动表现</span><strong class="is-success">每位数字等宽，小数点与单位纹丝不动</strong></div></div>',
-            caption: "开启等宽数字后，无论数字滚过 1 还是 8，整行宽度保持恒定，读数清晰利落。",
+            label: "开启等宽防抖",
+            demo: '<header class="record-header"><strong>等宽数字 · 稳稳对齐</strong><span class="record-status is-success">推荐</span></header><div class="record-content"><div class="record-row"><span>效果</span><strong class="is-success">每个数字一样宽，滚动时单位和小数点纹丝不动</strong></div></div>',
+            caption: "开了等宽数字后，不管滚过 1 还是 8，整行宽度不变，看着非常利落。",
             action: {
-              label: "关闭 tabular-nums 看抖动",
+              label: "关掉等宽看抖动",
               target: "rolling-counter__proportional",
             },
           },
           {
             id: "rolling-counter__proportional",
-            label: "关闭 tabular-nums",
-            demo: '<header class="record-header"><strong>KPI 数值 · 比例字宽</strong><span class="record-status is-error">左右晃动</span></header><div class="record-content"><div class="record-row"><span>滚动表现</span><strong class="is-error">1 与 8 宽度不同，整行与后缀高频左右跳动</strong></div></div>',
-            caption: "未开启等宽数字时，数字滚动会引发整行高频微抖，视觉显得廉价且刺眼。",
+            label: "关闭等宽防抖",
+            demo: '<header class="record-header"><strong>普通字宽 · 左右晃动</strong><span class="record-status is-error">容易抖</span></header><div class="record-content"><div class="record-row"><span>效果</span><strong class="is-error">1 比 8 窄，滚起来整行和单位一直左右跳</strong></div></div>',
+            caption: "没开等宽数字时，数字一滚整行就会发抖，显得粗糙又晃眼。",
           },
         ],
       },
     },
     {
       type: "plain-explanation",
-      title: "数值滚动变化要做好哪三件事",
+      title: "做好数字滚动的三件小事",
       items: [
         {
-          title: "必加 tabular-nums 锁住列宽",
-          text: "这是数值动效的第一红线。开启 `font-variant-numeric: tabular-nums` 后，0 到 9 占据完全相同的横向宽度，逗号、小数点和右侧单位不会随着数字变化左右漂移。",
+          title: "一定要开等宽数字",
+          text: "让 0 到 9 占一样的横向宽度，小数点、逗号和后面的单位才不会跟着左右乱晃。",
         },
         {
-          title: "用前快后慢（ease-out）控制节奏",
-          text: "整体时长通常控制在 350ms 到 700ms 之间，前半段快速逼近、末尾几位数轻柔落定，既能感知变化量，又不会让用户干等。",
+          title: "前快后慢，半秒左右停稳",
+          text: "动画别拖太久，半秒上下最利落——开头快一点、快到终点时轻轻减速停住，既看得出变化又不让人干等。",
         },
         {
-          title: "屏幕阅读器只播报最终值",
-          text: "不要把每一帧中间数字都推给 `aria-live`，否则读屏软件会连续念出几十个无效数字；应把动画层标记为 `aria-hidden`，只在真实文本节点更新最终结果。",
+          title: "读屏只念最终结果",
+          text: "屏幕阅读器只需要读出最终的新数字，别把中间闪过的几十帧数字全念出来。",
         },
       ],
     },
     {
       type: "boundary-note",
-      title: "高频刷新表格不要给每个单元格加滚动动画",
-      text: "股票行情、实时日志或每秒刷新多次的监控列表，如果给几十个数字同时跑滚动动画，新旧动画会互相打断且消耗 CPU。这类场景直接跳变更新并配轻微底色闪烁即可，并在 `{c:prefers-reduced-motion}` 开启时直接展示最终数值。",
+      title: "高频刷新的表格别加滚动动画",
+      text: "行情看板、实时监控这种每秒刷新好几次的表格，如果每个格子都在滚，画面会乱成一团。直接更新数字即可，系统开启 `{c:prefers-reduced-motion}` 时也要跳过动画直接显示结果。",
     },
     {
       type: "learning-path",
@@ -163,111 +159,109 @@ export default defineTerm({
   ],
   en: {
     quote:
-      "When revenue or active user counts update, can the numbers roll smoothly like a mechanical odometer instead of snapping abruptly?",
+      "When our numbers update, can they roll smoothly to the new value like an odometer instead of snapping abruptly?",
     tagline:
-      "An animation that smoothly interpolates or rolls digits to a new target value whenever a metric updates or enters view.",
-    desc: "Rolling counters highlight magnitude changes on KPI cards, dashboards, and live metrics. Always pair them with `font-variant-numeric: tabular-nums` so differing digit widths never cause horizontal jitter, keep durations short with an ease-out curve, avoid animating high-frequency table cells, and jump straight to the final figure under reduced motion.",
-    demo: '<div class="wm-card wm-rolling"><div class="wm-rolling-top"><span class="wm-rolling-label">Monthly Active</span><span class="wm-rolling-delta">+128</span></div><div class="wm-rolling-digits" aria-hidden="true"><span class="wm-digit">2</span><span class="wm-digit">4</span><span class="wm-digit-sep">,</span><span class="wm-digit">8</span><span class="wm-digit is-drum"><i>5</i><b>6</b><i>7</i></span><span class="wm-digit is-drum"><i>9</i><b>0</b><i>1</i></span></div><div class="wm-rolling-foot"><code>tabular-nums</code><span>Zero jitter</span></div></div>',
+      "An animation that smoothly rolls digits to a new value instead of snapping instantly.",
+    desc: "Rolling counters make KPI changes immediately noticeable on dashboards and metric cards. Always enable tabular numbers (tabular-nums) so differing digit widths never make the line jitter horizontally. Skip rolling animations on high-frequency tables, and jump straight to the final figure under reduced motion.",
+    demo: '<div class="wm-card wm-rolling"><div class="wm-rolling-top"><span class="wm-rolling-label">Monthly Active</span><span class="wm-rolling-delta">+128</span></div><div class="wm-rolling-digits" aria-hidden="true"><span class="wm-digit">2</span><span class="wm-digit">4</span><span class="wm-digit-sep">,</span><span class="wm-digit">8</span><span class="wm-digit is-drum"><i>5</i><b>6</b><i>7</i></span><span class="wm-digit is-drum"><i>9</i><b>0</b><i>1</i></span></div></div>',
     learning: {
-      assumes: "You have seen dashboard counters or odometers smoothly roll between values.",
+      assumes: "You have seen dashboard counters or odometers roll smoothly between values.",
       outcome:
-        "Implement jitter-free rolling numbers with tabular-nums, crisp ease-out pacing, and immediate reduced-motion fallback.",
+        "Make rolling numbers feel crisp without horizontal jitter, and know when to skip the animation.",
     },
     distinctions: [
       {
         targetId: "statistic",
         label: "Statistic",
-        text: "{c:statistic} is the UI component presenting a key metric and its trend. {c:rolling-counter} is the motion technique that animates the numeric value from its previous state to the new one.",
+        text: "{c:statistic} is the card displaying a key metric and trend. {c:rolling-counter} is the motion that rolls the number from its old value to the new one.",
       },
       {
         targetId: "transition",
         label: "Transition",
-        text: "{c:transition} smoothly interpolates continuous CSS properties like color or opacity. {c:rolling-counter} animates discrete numeric text via value interpolation or per-digit vertical drums.",
+        text: "{c:transition} smoothly animates styles like color or position. {c:rolling-counter} specifically animates a number stepping from one value to another.",
       },
     ],
     lessonPractice: {
       title:
-        "While a revenue KPI rolls from 12,480 to 12,608 over 600ms, the entire line and its unit suffix jitter horizontally. What is the direct fix?",
+        "While a revenue number rolls from 12,480 to 12,608, the whole line and its trailing unit jitter horizontally. What is the direct fix?",
       options: [
         {
           id: "enable-tabular-nums",
-          label:
-            "Apply font-variant-numeric: tabular-nums so every digit shares the same fixed width",
+          label: "Turn on tabular numbers (tabular-nums) so every digit takes the same width",
           feedback:
-            "Correct. Proportional digits like 1 and 8 have different widths, shifting the line every frame; tabular-nums locks equal advance width so the counter stays rock steady.",
+            "Correct. In proportional fonts, 1 is narrower than 8, so the line shifts every frame; tabular numbers lock every digit to the same width.",
           correct: true,
         },
         {
           id: "slow-down-counter",
-          label: "Extend the animation duration from 600ms to 3 seconds so the jitter looks slower",
+          label: "Stretch the animation to 3 seconds so the wobble feels slower",
           feedback:
-            "A longer duration only prolongs the horizontal wobble and delays readers from seeing the real figure.",
+            "A slower animation just drags out the jitter and makes people wait to read the real number.",
           correct: false,
         },
         {
           id: "add-blur-filter",
-          label: "Blur the text during the roll so users do not notice the shifting edges",
-          feedback:
-            "Blurring adds paint cost and harms legibility without fixing the underlying width shift.",
+          label: "Blur the digits while rolling to hide the shifting edges",
+          feedback: "Blurring hurts legibility without fixing the changing digit widths.",
           correct: false,
         },
       ],
     },
     lessonAgentPrompt: {
       title: "You can say this to an AI Agent",
-      text: "Add a rolling counter animation to the top KPI numbers: interpolate smoothly to the new value over 450ms with an ease-out curve, enforce `font-variant-numeric: tabular-nums` to eliminate horizontal jitter, and avoid layout reflows. When `prefers-reduced-motion` is enabled, render the final value immediately.",
+      text: "Add a smooth rolling counter to the top metric numbers: ease quickly into the new value when data updates, and enable tabular numerals so digits never jitter horizontally while rolling. Jump straight to the final number when reduced motion is turned on.",
     },
     modules: [
       {
         type: "concept-visual",
-        title: "Trigger updates and toggle tabular-nums to inspect horizontal stability",
+        title: "Update the numbers and toggle tabular alignment to see the difference",
         visualKind: "rolling-counter",
         example: {
-          label: "Rolling counter with and without tabular-nums",
+          label: "Rolling counter stability comparison",
           steps: [
             {
               id: "rolling-counter__tabular",
-              label: "tabular-nums on",
-              demo: '<header class="record-header"><strong>KPI Counter · tabular-nums</strong><span class="record-status is-success">Rock steady</span></header><div class="record-content"><div class="record-row"><span>Alignment</span><strong class="is-success">Equal digit width keeps punctuation and suffix still</strong></div></div>',
+              label: "Tabular on",
+              demo: '<header class="record-header"><strong>Tabular numbers</strong><span class="record-status is-success">Rock steady</span></header><div class="record-content"><div class="record-row"><span>Result</span><strong class="is-success">Equal digit width keeps punctuation and units still</strong></div></div>',
               caption:
-                "With tabular-nums enabled, rolling past narrow and wide digits never shifts the line horizontally.",
+                "With tabular numbers on, rolling past 1s and 8s never shifts the line horizontally.",
               action: {
-                label: "Turn off tabular-nums",
+                label: "Turn off tabular numbers",
                 target: "rolling-counter__proportional",
               },
             },
             {
               id: "rolling-counter__proportional",
-              label: "tabular-nums off",
-              demo: '<header class="record-header"><strong>KPI Counter · proportional</strong><span class="record-status is-error">Horizontal jitter</span></header><div class="record-content"><div class="record-row"><span>Alignment</span><strong class="is-error">Changing glyph widths shake the suffix every frame</strong></div></div>',
+              label: "Tabular off",
+              demo: '<header class="record-header"><strong>Proportional digits</strong><span class="record-status is-error">Visible jitter</span></header><div class="record-content"><div class="record-row"><span>Result</span><strong class="is-error">Changing widths shake the trailing unit every frame</strong></div></div>',
               caption:
-                "Without tabular-nums, narrow digits like 1 cause the entire number and suffix to vibrate.",
+                "Without tabular numbers, narrow digits like 1 cause the whole line to wobble.",
             },
           ],
         },
       },
       {
         type: "plain-explanation",
-        title: "Three details that make a rolling counter feel polished",
+        title: "Three small details that make it feel right",
         items: [
           {
-            title: "Always lock width with tabular-nums",
-            text: "Setting `font-variant-numeric: tabular-nums` gives digits 0–9 identical width so separators, decimals, and trailing units stay completely stationary during the roll.",
+            title: "Always turn on tabular numbers",
+            text: "Giving 0–9 identical width keeps commas, decimals, and units completely steady while numbers roll.",
           },
           {
-            title: "Use a snappy ease-out curve",
-            text: "Keep duration around 350–700ms so the counter moves briskly at first and settles gently onto the final digit without making users wait.",
+            title: "Keep it brief and ease out",
+            text: "Around half a second is the sweet spot—brisk at the start, gently settling onto the final digit.",
           },
           {
-            title: "Announce only the final number to assistive tech",
-            text: "Mark the animated visual digits `aria-hidden` and expose only the settled final value to screen readers instead of announcing every intermediate frame.",
+            title: "Announce only the final value",
+            text: "Screen readers should read the settled final figure rather than every intermediate frame.",
           },
         ],
       },
       {
         type: "boundary-note",
         title: "Skip rolling animations on high-frequency tables",
-        text: "Tickers or monitoring tables that update multiple times per second get chaotic when dozens of cells animate at once. Swap values directly (optionally with a brief highlight) and always bypass rolling under `{c:prefers-reduced-motion}`.",
+        text: "Live tickers or monitoring tables that update multiple times a second get messy when dozens of cells roll at once. Swap values directly there, and bypass rolling under `{c:prefers-reduced-motion}`.",
       },
       {
         type: "learning-path",

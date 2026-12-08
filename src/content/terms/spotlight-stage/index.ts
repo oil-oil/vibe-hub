@@ -6,10 +6,9 @@ export default defineTerm({
   cn: "暗棚聚光灯",
   cat: "外观",
   quote:
-    "想给暗色官网的核心产品卡片做那种发布会展台的感觉，正上方打一束很柔和的微光，鼠标移过去光斑还能轻轻跟着走。",
-  tagline:
-    "在暗色展示舞台上叠加柔和的径向顶部光束或随指针微动的光斑，将视线自然聚焦到核心产品或卡片上的布光手法。",
-  desc: "暗色官网首屏、特性展示卡和硬件发布页常在深炭黑底面上方投下一束低饱和径向柔光，并在鼠标移动时用 CSS 变量更新局部高光坐标，营造出影棚展台般的临场感。聚光灯必须保持大半径与低不透明度（通常 8%–18%），避免强光盖过文字对比度，同时在移动端和减少动效模式下退化为静态柔光。",
+    "暗色官网放核心产品的地方，能不能像发布会展台那样，上方打一束很柔和的光，鼠标滑过去光晕还能轻轻跟着走？",
+  tagline: "在深色背景上打一束柔和的顶光或鼠标跟随光晕，把视线自然带到主角身上的布光做法。",
+  desc: "很多科技产品的深色首页都会在炭黑底色上方洒一束淡淡的柔光，鼠标移过卡片时，光晕也会轻轻跟着移动，看起来就像把产品摆在摄影棚的展台上。关键是要克制：光圈大一点、亮度低一点，别刺眼，也别盖过白字；手机端没有鼠标，保留淡淡的静态顶光就很好看。",
   aliases: ["暗棚聚光", "Dark Spotlight", "暗棚聚光灯舞台", "顶部聚光灯", "鼠标聚光"],
   prerequisites: ["dark-mode", "pointer-events"],
   references: [
@@ -30,69 +29,65 @@ export default defineTerm({
     {
       targetId: "style-dark-tech",
       label: "暗黑科技风",
-      text: "{c:style-dark-tech} 是整站级别的深色视觉风格；{c:spotlight-stage} 是其中专门用于核心展品区的布光构图技巧，核心在于用光束引导单一视觉焦点。",
+      text: "{c:style-dark-tech} 是整套深色视觉风格；{c:spotlight-stage} 是其中专门用来打亮核心产品展区的布光手法。",
     },
     {
       targetId: "hero",
       label: "首屏",
-      text: "{c:hero} 指页面最顶部的版块位置与信息结构；{c:spotlight-stage} 是可以放在首屏或关键特性卡片上的暗棚光影表现手法。",
+      text: "{c:hero} 指页面最顶部的开场区域；{c:spotlight-stage} 是一种暗棚打光方式，可以用在首屏，也可以用在重点产品卡片上。",
     },
   ],
   learning: {
-    assumes: "在科技产品发布页或暗色官网见过卡片上方有柔和顶光、鼠标移过时边缘微亮的效果。",
-    outcome:
-      "能用低饱和径向柔光和 CSS 变量指针追踪搭建克制的暗棚展示舞台，并做好文字对比度与移动端静态降级。",
+    assumes: "在科技产品深色官网见过卡片上方有柔和顶光、鼠标移过去微微发亮的效果。",
+    outcome: "能向 AI 说清克制的暗棚打光效果，既突出主角，又不影响白字清晰度和手机端观感。",
   },
   lessonPractice: {
     title:
-      "暗色产品页给卡片加了鼠标跟随聚光灯，但光斑太小太刺眼，白字在光斑里几乎看不清，而且移动端手指点不到时整个卡片一片漆黑。应该怎样调整？",
+      "暗色产品页给卡片加了鼠标跟随聚光灯，但光斑又小又刺眼，白字在光斑里几乎看不清，而且手机上没鼠标时卡片一片漆黑。怎么改更好？",
     options: [
       {
         id: "soft-large-radius-fallback",
-        label:
-          "把光斑改为大半径、低透明度（10%–16%）的柔和冷白/微蓝径向光，并保留默认顶部静光作为触屏与减少动效兜底",
-        feedback:
-          "对。大半径低不透明度的柔光才能托住氛围而不冲淡白字对比度，默认静态顶光又能保证无鼠标悬停的手机端同样精致。",
+        label: "把光圈放宽、亮度调低到若隐若现，并保留一束默认静态顶光给手机端兜底",
+        feedback: "对。大而轻的柔光才能衬托氛围又不影响看字，静态顶光也能让手机端同样有质感。",
         correct: true,
       },
       {
         id: "brighter-white-hotspot",
-        label: "把光斑中心提亮到 70% 纯白，再把文字改成灰色以避开亮斑",
-        feedback: "强白光斑配灰字只会彻底毁掉可读性，而且强对比亮斑会像手电筒一样晃眼。",
+        label: "把光斑中心调成刺眼的纯白，再把文字改成灰色避开亮斑",
+        feedback: "强白光配灰字只会更难看清，看起来也会像手电筒直射一样刺眼。",
         correct: false,
       },
       {
         id: "auto-sweep-loop",
-        label: "在手机端加一个快速左右扫射的探照灯循环动画，让卡片时刻保持高亮",
-        feedback:
-          "持续快速扫光既干扰阅读又消耗电量，还会触发减少动效用户的视觉不适；静置的柔和顶光更稳重耐看。",
+        label: "在手机端加一个快速左右来回扫射的探照灯动画，让卡片一直亮着",
+        feedback: "不停乱扫的光线既晃眼又费电，远不如一束安静的柔和顶光耐看。",
         correct: false,
       },
     ],
     en: {
       title:
-        "A dark product showcase adds a cursor-tracking spotlight, but the hotspot is harsh enough to wash out white text, and mobile users see a pitch-black card. How should it be refined?",
+        "A dark product showcase adds a cursor-tracking spotlight, but the glow is harsh enough to wash out white text, and mobile users see a pitch-black card. How should it be fixed?",
       options: [
         {
           id: "soft-large-radius-fallback",
           label:
-            "Use a wide, low-opacity (10%–16%) diffused radial glow and keep a default static overhead beam for touch devices and reduced motion",
+            "Make the glow wider and much softer, and keep a default static top light for mobile and reduced motion",
           feedback:
-            "Correct. A wide, restrained glow creates atmosphere without washing out text contrast, and a static overhead beam keeps mobile layouts polished.",
+            "Correct. A wide, subtle glow creates atmosphere without hurting readability, and a static top beam keeps mobile polished.",
           correct: true,
         },
         {
           id: "brighter-white-hotspot",
-          label: "Boost the center hotspot to 70% solid white and switch the text to gray",
+          label: "Boost the center hotspot to bright white and turn the text gray",
           feedback:
-            "A glaring white hotspot paired with gray copy destroys readability and feels like a harsh flashlight.",
+            "A harsh white hotspot with gray copy ruins legibility and feels like a flashlight glare.",
           correct: false,
         },
         {
           id: "auto-sweep-loop",
-          label: "Add a fast looping searchlight sweep on mobile so the card stays brightly lit",
+          label: "Add a fast looping searchlight sweep on mobile so the card stays lit",
           feedback:
-            "Fast looping sweeps distract readers, drain battery, and conflict with reduced-motion preferences; a calm static top glow works far better.",
+            "Constant sweeping motion is distracting and drains battery; a calm static top glow works much better.",
           correct: false,
         },
       ],
@@ -100,75 +95,69 @@ export default defineTerm({
   },
   lessonAgentPrompt: {
     title: "你可以这样告诉 AI Agent",
-    text: "请给暗色产品展示区做一个克制的暗棚聚光灯（Spotlight Stage）：底色用深炭黑（`#090C12`），上方叠一层静态柔光棚 `radial-gradient(ellipse 68% 52% at 50% 0%, rgba(120,165,255,0.16), transparent 72%)`；桌面端监听容器 `pointermove`，只更新 `--mx`、`--my` 两个 CSS 变量驱动一个 `320px` 半径、中心透明度不超过 `0.14` 的柔和跟随光斑（加 `pointer-events: none`），不要触发 React 高频重渲染。移动端和 `prefers-reduced-motion: reduce` 自动关闭指针跟随、保留静态顶光，确保卡片内所有白字对比度清晰。",
+    text: "给深色产品展示区加上暗棚聚光灯效果：深炭黑背景上方打一束很柔和的淡光，电脑端鼠标移过时让柔光轻轻跟着走，别太亮以免影响白字阅读；手机端和减少动效模式下保留静态顶光即可。",
     en: {
       title: "You can say this to an AI Agent",
-      text: "Build a restrained dark Spotlight Stage for the product showcase: use a deep charcoal canvas (`#090C12`) with a static overhead beam `radial-gradient(ellipse 68% 52% at 50% 0%, rgba(120,165,255,0.16), transparent 72%)`. On desktop pointers, update only `--mx` and `--my` CSS custom properties on `pointermove` to drive a `320px` diffused glow capped at `0.14` opacity (`pointer-events: none`) without React re-renders. Fall back to the static overhead glow on touch devices and under `prefers-reduced-motion: reduce`, keeping white text contrast crisp.",
+      text: "Add a subtle dark spotlight stage to the product showcase: place a soft, diffused overhead glow on a deep charcoal background, and let a gentle light follow the cursor on desktop without washing out white text. Keep a calm static top glow on mobile and when reduced motion is enabled.",
     },
   },
   detailKind: "foundation-concept",
-  demo: '<div class="mat-card mat-spotlight"><div class="mat-spot-stage"><span class="mat-spot-beam" aria-hidden="true"></span><div class="mat-spot-panel"><span class="mat-spot-kicker">STAGE 01</span><b>暗棚聚光展台</b><span class="mat-spot-meta">radial-gradient · 14%</span></div></div></div>',
+  demo: '<div class="mat-card mat-spotlight"><div class="mat-spot-stage"><span class="mat-spot-beam" aria-hidden="true"></span><div class="mat-spot-panel"><b>暗棚聚光展台</b><span class="mat-spot-meta">柔和顶光突出主角</span></div></div></div>',
   modules: [
     {
       type: "concept-visual",
-      title: "在舞台上移动鼠标，对比无光黑底、顶部柔光棚与指针跟随聚光",
+      title: "切一下灯光，感受有无聚光的质感差别",
       visualKind: "spotlight-stage",
       example: {
-        label: "暗棚聚光灯与鼠标跟随光斑演示",
+        label: "暗棚聚光灯效果对比",
         steps: [
           {
             id: "spotlight-stage__overhead",
-            label: "顶部柔光棚",
-            demo: '<header class="record-header"><strong>顶部径向柔光 · 14% 透明度</strong><span class="record-status is-success">主次立现</span></header><div class="record-content"><div class="record-row"><span>布光效果</span><strong class="is-success">柔和顶光自然把视线收束到中央产品卡，全端零开销</strong></div></div>',
-            caption:
-              "不依赖鼠标就能成立的经典展台布光：顶部一束大半径低饱和柔光，让黑底瞬间有了空间与焦点。",
+            label: "顶部聚光灯",
+            demo: '<header class="record-header"><strong>顶部柔光</strong><span class="record-status is-success">推荐默认</span></header><div class="record-content"><div class="record-row"><span>效果</span><strong class="is-success">柔和顶光自然把视线带到产品卡，手机电脑都好看</strong></div></div>',
+            caption: "不用鼠标也能成立的经典布光：一束淡淡的顶光就能让黑底立刻有空间感。",
             action: {
-              label: "开启鼠标跟随聚光",
+              label: "试试随鼠标移动",
               target: "spotlight-stage__pointer",
             },
           },
           {
             id: "spotlight-stage__pointer",
-            label: "鼠标跟随聚光",
-            demo: '<header class="record-header"><strong>Pointer 实时坐标 · --mx / --my</strong><span class="record-status is-success">丝滑跟手</span></header><div class="record-content"><div class="record-row"><span>交互手感</span><strong class="is-success">指针划过卡片时柔光轻缓跟随，离开后平滑淡出</strong></div></div>',
-            caption:
-              "桌面端通过 pointermove 写入 `--mx` / `--my` CSS 变量，让局部柔光轻巧跟随指针移动，赋予展台触感反馈。",
+            label: "随鼠标移动",
+            demo: '<header class="record-header"><strong>鼠标跟随柔光</strong><span class="record-status is-success">轻巧交互</span></header><div class="record-content"><div class="record-row"><span>手感</span><strong class="is-success">鼠标滑过展台时，柔光轻缓跟手，不晃眼</strong></div></div>',
+            caption: "电脑端鼠标滑过时柔光轻轻跟着走，给静态展示区多添一点细腻的互动感。",
             action: {
-              label: "对照无光扁平黑底",
+              label: "对比关闭聚光",
               target: "spotlight-stage__flat",
             },
           },
           {
             id: "spotlight-stage__flat",
-            label: "无光黑底（对照）",
-            demo: '<header class="record-header"><strong>纯平深黑底 · 0% 布光</strong><span class="record-status">平淡无焦点</span></header><div class="record-content"><div class="record-row"><span>对比结论</span><strong>缺少光影引导，卡片像贴在黑板上的普通色块</strong></div></div>',
-            caption: "完全没有光影层次的纯黑背景显得沉闷平淡，难以在首屏第一眼托出核心展品。",
+            label: "关闭聚光",
+            demo: '<header class="record-header"><strong>无光纯黑底</strong><span class="record-status">对照</span></header><div class="record-content"><div class="record-row"><span>效果</span><strong>少了光影层次，卡片容易显得沉闷平淡</strong></div></div>',
+            caption: "完全没有光影变化的纯黑背景，第一眼很难把视线聚到主角身上。",
           },
         ],
       },
     },
     {
       type: "plain-explanation",
-      title: "暗棚聚光灯做得高级而不土的三个要点",
+      title: "怎么打光才显得高级而不土",
       items: [
         {
-          title: "大半径 + 低透明度，绝不做硬边光圈",
-          text: "光斑半径宜大（260px–420px），中心透明度控制在 8%–18% 并平滑衰减到 `transparent 70%`；宁可若隐若现，也不要像手电筒直射。",
+          title: "光圈要大，亮度要轻",
+          text: "聚光灯不是手电筒。把光晕铺宽、透明度压低到若隐若现，既能烘托氛围，又不会把卡片上的白字照得发虚。",
         },
         {
-          title: "用 CSS 变量更新坐标，避免卡顿",
-          text: "在 `pointermove` 中直接写 `el.style.setProperty('--mx', ...)` 驱动背景 `radial-gradient`，不触发布局重排，也不必每次移动都走 React 状态重渲染。",
-        },
-        {
-          title: "触屏与减少动效自动退回静态顶光",
-          text: "手机端没有悬停指针，默认保留柔和的顶部静态光束即可；遇到 `prefers-reduced-motion: reduce` 时停止光斑追随，画面依然完整好看。",
+          title: "手机端保留安静的顶光就够了",
+          text: "手机上没有鼠标悬停，不需要硬做自动乱扫的动画；默认留一束柔和的顶部静态光，遇到减少动效设置时也保持静止。",
         },
       ],
     },
     {
       type: "boundary-note",
-      title: "一屏只打一束主光，别满屏开花",
-      text: "聚光灯的价值在于制造“唯一焦点”。如果页面上十个区块各自打着不同颜色的聚光，焦点会立刻抵消，还容易拉低正文 `{c:contrast}`；把舞台留给最核心的 1–2 个产品展区。",
+      title: "一屏只照一个主角，别到处打光",
+      text: "聚光灯好看是因为周围够暗。如果页面上五六个区块各自打着不同颜色的光，焦点就全散了，还容易影响正文 `{c:contrast}`；把舞台留给最核心的产品区就好。",
     },
     {
       type: "learning-path",
@@ -178,124 +167,118 @@ export default defineTerm({
   ],
   en: {
     quote:
-      "I want our dark hero product card to feel like a keynote stage—with a soft overhead spotlight and a subtle glow that follows the cursor.",
+      "I want our dark product showcase to feel like a keynote stage—with a soft light from above and a gentle glow that follows the cursor.",
     tagline:
-      "A dark-stage lighting technique using diffused overhead radial beams or cursor-tracked glows to guide attention toward a focal product or card.",
-    desc: "Dark product heroes and feature showcases often cast a wide, low-saturation radial beam from above and update CSS variables on pointer move so a subtle sheen follows the cursor. Keep the glow wide and restrained (8%–18% opacity) to protect text contrast, and fall back to static overhead lighting on touch screens and reduced motion.",
-    demo: '<div class="mat-card mat-spotlight"><div class="mat-spot-stage"><span class="mat-spot-beam" aria-hidden="true"></span><div class="mat-spot-panel"><span class="mat-spot-kicker">STAGE 01</span><b>Dark Spotlight</b><span class="mat-spot-meta">radial-gradient · 14%</span></div></div></div>',
+      "A dark-stage lighting effect using a soft overhead glow or subtle cursor light to guide attention to the main product.",
+    desc: "Dark product heroes often cast a wide, gentle glow from above on a charcoal background and let a soft sheen follow the cursor on desktop. Restraint is everything: keep the light wide and low-contrast so white text stays crisp, and fall back to a calm static top glow on mobile.",
+    demo: '<div class="mat-card mat-spotlight"><div class="mat-spot-stage"><span class="mat-spot-beam" aria-hidden="true"></span><div class="mat-spot-panel"><b>Dark Spotlight</b><span class="mat-spot-meta">Soft overhead focus</span></div></div></div>',
     learning: {
       assumes:
-        "You have seen dark product launches where a soft top beam or cursor sheen highlights the focal card.",
+        "You have seen dark product pages where a soft top light or cursor glow highlights the main card.",
       outcome:
-        "Create restrained overhead and pointer-tracked spotlight stages with CSS custom properties, preserving readability and mobile fallback.",
+        "Describe restrained dark-stage lighting to an AI Agent while keeping text readable and mobile layouts clean.",
     },
     distinctions: [
       {
         targetId: "style-dark-tech",
         label: "Dark Tech",
-        text: "{c:style-dark-tech} is a site-wide visual style. {c:spotlight-stage} is a focused lighting composition used to spotlight one key showcase area.",
+        text: "{c:style-dark-tech} is a site-wide visual style. {c:spotlight-stage} is a focused lighting technique for one key showcase area.",
       },
       {
         targetId: "hero",
         label: "Hero",
-        text: "{c:hero} refers to the top opening section of a page. {c:spotlight-stage} is a dark-stage lighting technique that can illuminate a hero or any focal feature card.",
+        text: "{c:hero} is the opening section at the top of a page. {c:spotlight-stage} is a lighting treatment you can apply to a hero or a featured product card.",
       },
     ],
     lessonPractice: {
       title:
-        "A dark product showcase adds a cursor-tracking spotlight, but the hotspot is harsh enough to wash out white text, and mobile users see a pitch-black card. How should it be refined?",
+        "A dark product showcase adds a cursor-tracking spotlight, but the glow is harsh enough to wash out white text, and mobile users see a pitch-black card. How should it be fixed?",
       options: [
         {
           id: "soft-large-radius-fallback",
           label:
-            "Use a wide, low-opacity (10%–16%) diffused radial glow and keep a default static overhead beam for touch devices and reduced motion",
+            "Make the glow wider and much softer, and keep a default static top light for mobile and reduced motion",
           feedback:
-            "Correct. A wide, restrained glow creates atmosphere without washing out text contrast, and a static overhead beam keeps mobile layouts polished.",
+            "Correct. A wide, subtle glow creates atmosphere without hurting readability, and a static top beam keeps mobile polished.",
           correct: true,
         },
         {
           id: "brighter-white-hotspot",
-          label: "Boost the center hotspot to 70% solid white and switch the text to gray",
+          label: "Boost the center hotspot to bright white and turn the text gray",
           feedback:
-            "A glaring white hotspot paired with gray copy destroys readability and feels like a harsh flashlight.",
+            "A harsh white hotspot with gray copy ruins legibility and feels like a flashlight glare.",
           correct: false,
         },
         {
           id: "auto-sweep-loop",
-          label: "Add a fast looping searchlight sweep on mobile so the card stays brightly lit",
+          label: "Add a fast looping searchlight sweep on mobile so the card stays lit",
           feedback:
-            "Fast looping sweeps distract readers, drain battery, and conflict with reduced-motion preferences; a calm static top glow works far better.",
+            "Constant sweeping motion is distracting and drains battery; a calm static top glow works much better.",
           correct: false,
         },
       ],
     },
     lessonAgentPrompt: {
       title: "You can say this to an AI Agent",
-      text: "Build a restrained dark Spotlight Stage for the product showcase: use a deep charcoal canvas (`#090C12`) with a static overhead beam `radial-gradient(ellipse 68% 52% at 50% 0%, rgba(120,165,255,0.16), transparent 72%)`. On desktop pointers, update only `--mx` and `--my` CSS custom properties on `pointermove` to drive a `320px` diffused glow capped at `0.14` opacity (`pointer-events: none`) without React re-renders. Fall back to the static overhead glow on touch devices and under `prefers-reduced-motion: reduce`, keeping white text contrast crisp.",
+      text: "Add a subtle dark spotlight stage to the product showcase: place a soft, diffused overhead glow on a deep charcoal background, and let a gentle light follow the cursor on desktop without washing out white text. Keep a calm static top glow on mobile and when reduced motion is enabled.",
     },
     modules: [
       {
         type: "concept-visual",
-        title:
-          "Move your pointer across the stage to compare unlit black, overhead beam, and pointer spotlight",
+        title: "Toggle the light to compare unlit dark, top glow, and cursor tracking",
         visualKind: "spotlight-stage",
         example: {
-          label: "Dark spotlight stage and cursor glow lab",
+          label: "Dark spotlight stage comparison",
           steps: [
             {
               id: "spotlight-stage__overhead",
-              label: "Overhead beam",
-              demo: '<header class="record-header"><strong>Overhead Radial Beam · 14% Opacity</strong><span class="record-status is-success">Clear focus</span></header><div class="record-content"><div class="record-row"><span>Lighting result</span><strong class="is-success">Soft top illumination draws the eye straight to the hero card</strong></div></div>',
+              label: "Overhead light",
+              demo: '<header class="record-header"><strong>Overhead glow</strong><span class="record-status is-success">Best default</span></header><div class="record-content"><div class="record-row"><span>Result</span><strong class="is-success">Soft top light draws focus naturally on desktop and mobile</strong></div></div>',
               caption:
-                "A timeless studio setup that works without a cursor: a wide, muted overhead radial beam gives dark surfaces immediate depth.",
+                "A soft overhead beam gives a dark surface instant depth without needing a cursor.",
               action: {
-                label: "Enable pointer spotlight",
+                label: "Try cursor follow",
                 target: "spotlight-stage__pointer",
               },
             },
             {
               id: "spotlight-stage__pointer",
-              label: "Pointer spotlight",
-              demo: '<header class="record-header"><strong>Live Pointer Vars · --mx / --my</strong><span class="record-status is-success">Fluid tracking</span></header><div class="record-content"><div class="record-row"><span>Interaction feel</span><strong class="is-success">A diffused sheen glides under the cursor and fades out cleanly</strong></div></div>',
+              label: "Follow cursor",
+              demo: '<header class="record-header"><strong>Cursor glow</strong><span class="record-status is-success">Subtle feel</span></header><div class="record-content"><div class="record-row"><span>Result</span><strong class="is-success">A diffused sheen glides softly under the pointer</strong></div></div>',
               caption:
-                "Desktop pointers update `--mx` and `--my` CSS custom properties smoothly so the stage reacts with subtle tactile feedback.",
+                "Move your pointer across the dark stage to feel the restrained light follow along.",
               action: {
-                label: "Compare flat unlit black",
+                label: "Compare unlit dark",
                 target: "spotlight-stage__flat",
               },
             },
             {
               id: "spotlight-stage__flat",
-              label: "Unlit black (control)",
-              demo: '<header class="record-header"><strong>Flat Unlit Charcoal · 0% Light</strong><span class="record-status">No focal pull</span></header><div class="record-content"><div class="record-row"><span>Takeaway</span><strong>Without light hierarchy, cards sit flat with no stage presence</strong></div></div>',
-              caption:
-                "Completely flat dark backgrounds feel lifeless and fail to anchor attention on the primary showcase.",
+              label: "Light off",
+              demo: '<header class="record-header"><strong>Unlit charcoal</strong><span class="record-status">Control</span></header><div class="record-content"><div class="record-row"><span>Result</span><strong>Without light hierarchy, the card sits flat</strong></div></div>',
+              caption: "A flat dark background lacks depth and fails to pull the eye to the card.",
             },
           ],
         },
       },
       {
         type: "plain-explanation",
-        title: "Three keys to a refined spotlight stage",
+        title: "Two keys to keeping it refined",
         items: [
           {
-            title: "Keep the glow wide and quiet",
-            text: "Use a generous radius (260px–420px) and cap center opacity at 8%–18% fading to `transparent 70%` so it never looks like a harsh flashlight.",
+            title: "Keep the light wide and quiet",
+            text: "A spotlight should feel like soft studio light, not a flashlight. Spread it wide and keep opacity low so white copy stays crisp.",
           },
           {
-            title: "Drive coordinates through CSS custom properties",
-            text: "Write `--mx` and `--my` directly inside `pointermove` instead of triggering React state updates on every pixel of movement.",
-          },
-          {
-            title: "Fall back to static top lighting on touch & reduced motion",
-            text: "Touch screens lack hover pointers and reduced-motion users prefer stillness; a default overhead beam keeps the stage looking intentional everywhere.",
+            title: "Use a calm top glow on mobile",
+            text: "Touch screens have no hover pointer, and reduced-motion users prefer stillness; a gentle static top beam looks finished everywhere.",
           },
         ],
       },
       {
         type: "boundary-note",
-        title: "Spotlight one hero, not every section",
-        text: "A spotlight works because it creates contrast against the surrounding dark. Lighting up ten unrelated blocks cancels the focal point and threatens `{c:contrast}`.",
+        title: "Light one hero, not every section",
+        text: "A spotlight works because the rest of the page stays dark. Lighting up several sections at once cancels the focal point and hurts `{c:contrast}`.",
       },
       {
         type: "learning-path",

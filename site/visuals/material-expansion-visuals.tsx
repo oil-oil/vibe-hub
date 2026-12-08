@@ -576,33 +576,29 @@ function TonalLayeringVisual({ locale }: { locale: Locale }) {
 /* ---- 4. Spotlight Stage (暗棚聚光灯) ---- */
 
 function SpotlightStageVisual({ locale }: { locale: Locale }) {
-  const [mode, setMode] = useState(1); // 0: flat black, 1: overhead beam, 2: pointer spotlight
-  const [coords, setCoords] = useState({ x: 52, y: 34 });
+  const [mode, setMode] = useState(1); // 0: off, 1: overhead beam, 2: pointer spotlight
   const stageRef = useRef<HTMLDivElement>(null);
-
-  const updatePointer = (xPct: number, yPct: number) => {
-    const clampedX = Math.max(8, Math.min(92, Math.round(xPct)));
-    const clampedY = Math.max(8, Math.min(92, Math.round(yPct)));
-    if (stageRef.current) {
-      stageRef.current.style.setProperty("--mx", `${clampedX}%`);
-      stageRef.current.style.setProperty("--my", `${clampedY}%`);
-    }
-    setCoords({ x: clampedX, y: clampedY });
-  };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (mode !== 2 || !stageRef.current) return;
     const rect = stageRef.current.getBoundingClientRect();
-    const xPct = ((e.clientX - rect.left) / rect.width) * 100;
-    const yPct = ((e.clientY - rect.top) / rect.height) * 100;
-    updatePointer(xPct, yPct);
+    const xPct = Math.max(
+      8,
+      Math.min(92, Math.round(((e.clientX - rect.left) / rect.width) * 100)),
+    );
+    const yPct = Math.max(
+      8,
+      Math.min(92, Math.round(((e.clientY - rect.top) / rect.height) * 100)),
+    );
+    stageRef.current.style.setProperty("--mx", `${xPct}%`);
+    stageRef.current.style.setProperty("--my", `${yPct}%`);
   };
 
   const modeClass = mode === 0 ? "is-flat" : mode === 1 ? "is-overhead" : "is-pointer";
 
   return (
     <VisualStage
-      label={t(locale, "暗棚聚光灯与鼠标跟随光斑演示", "Dark spotlight stage and cursor glow lab")}
+      label={t(locale, "暗棚聚光灯效果对比演示", "Dark spotlight stage comparison")}
       className="matx-stage"
       onPrevious={() => setMode((prev) => Math.max(0, prev - 1))}
       onNext={() => setMode((prev) => Math.min(2, prev + 1))}
@@ -610,93 +606,55 @@ function SpotlightStageVisual({ locale }: { locale: Locale }) {
       <div className="matx-toolbar">
         <SceneControls
           items={[
-            t(locale, "无光黑底", "Unlit black"),
-            t(locale, "顶部柔光棚", "Overhead beam"),
-            t(locale, "鼠标跟随聚光", "Pointer spotlight"),
+            t(locale, "关闭聚光", "Light off"),
+            t(locale, "顶部聚光灯", "Overhead light"),
+            t(locale, "随鼠标移动", "Follow cursor"),
           ]}
           value={mode}
           onChange={setMode}
         />
-        {mode === 2 && (
-          <div className="matx-toolbar-actions">
-            <button type="button" className="matx-toggle-btn" onClick={() => updatePointer(26, 38)}>
-              {t(locale, "聚光左卡", "Focus left")}
-            </button>
-            <button type="button" className="matx-toggle-btn" onClick={() => updatePointer(74, 42)}>
-              {t(locale, "聚光右卡", "Focus right")}
-            </button>
-          </div>
-        )}
       </div>
 
       <div
         ref={stageRef}
         className={`matx-spot-canvas ${modeClass}`}
-        style={{ ["--mx" as string]: `${coords.x}%`, ["--my" as string]: `${coords.y}%` }}
+        style={{ ["--mx" as string]: "50%", ["--my" as string]: "32%" }}
         onPointerMove={handlePointerMove}
       >
         <div className="matx-spot-overhead" aria-hidden="true" />
         <div className="matx-spot-cursor" aria-hidden="true" />
 
-        <div className="matx-spot-hud">
-          <span className="matx-spot-tag">
-            {mode === 0
-              ? t(locale, "LIGHT: OFF · 0%", "LIGHT: OFF · 0%")
-              : mode === 1
-                ? t(locale, "OVERHEAD BEAM · 15%", "OVERHEAD BEAM · 15%")
-                : `--mx: ${coords.x}% · --my: ${coords.y}% · 14%`}
-          </span>
-          {mode === 2 && (
-            <span className="matx-spot-hint">
-              {t(locale, "移动鼠标或点上方按钮移动光斑", "Move pointer or tap focus buttons")}
-            </span>
-          )}
-        </div>
-
-        <div className="matx-spot-cards">
-          <article className="matx-spot-card">
-            <span className="matx-spot-badge">01 · CORE</span>
-            <strong>{t(locale, "精准色彩管线", "Precision Color Pipeline")}</strong>
-            <p>
-              {t(
-                locale,
-                "大半径低不透明度顶光自然聚拢视线，白字对比度始终稳定。",
-                "Wide, low-opacity lighting draws focus while keeping white copy crisp.",
-              )}
-            </p>
-          </article>
-
-          <article className="matx-spot-card">
-            <span className="matx-spot-badge">02 · MOTION</span>
-            <strong>{t(locale, "零重排指针光斑", "Zero-Reflow Cursor Sheen")}</strong>
-            <p>
-              {t(
-                locale,
-                "通过 CSS 变量驱动径向渐变坐标，移动端自动退回静态顶光。",
-                "CSS variables drive radial coordinates smoothly and fall back to static light on touch.",
-              )}
-            </p>
-          </article>
-        </div>
+        <article className="matx-spot-hero-card">
+          <span className="matx-spot-kicker">STUDIO</span>
+          <h4>{t(locale, "在暗棚里只照亮主角", "Quiet focus in the dark")}</h4>
+          <p>
+            {t(
+              locale,
+              "一束淡淡的顶光就能让黑底立刻有空间感，白字依然清楚利落。",
+              "A soft overhead glow gives a dark surface instant depth while keeping text crisp.",
+            )}
+          </p>
+          <span className="matx-spot-cta">{t(locale, "了解更多 →", "Explore →")}</span>
+        </article>
       </div>
 
       <p className="matx-caption" role="status" aria-atomic="true">
         {mode === 0
           ? t(
               locale,
-              "完全无光的扁平黑底缺乏焦点引导，卡片像贴在黑板上的普通色块。",
-              "Flat unlit dark canvases lack focal pull and make hero cards feel inert.",
+              "关闭聚光时，纯黑底色显得沉闷平淡，卡片缺少视觉焦点。",
+              "With the light off, a flat dark background feels inert and lacks focus.",
             )
           : mode === 1
             ? t(
                 locale,
-                "顶部柔光棚（15% 冷白微蓝径向光）不依赖鼠标也能成立，是触屏与减少动效模式的最佳默认形态。",
-                "A diffused overhead beam (15% cool radial glow) works without a pointer and serves as the ideal touch and reduced-motion default.",
+                "顶部柔光不依赖鼠标就能成立，电脑和手机上看起来都很安静高级。",
+                "A soft overhead glow works on both desktop and mobile without relying on a cursor.",
               )
             : t(
                 locale,
-                "鼠标跟随聚光将中心透明度克制在 14%、半径放宽至 320px，既有影棚交互感又不冲淡文字对比度。",
-                "Capping cursor spotlight opacity at 14% with a generous 320px radius adds tactile stage feel without washing out copy.",
+                "在深色区域内滑动鼠标，柔光会轻轻跟着走，不会刺眼或遮挡文字。",
+                "Move your cursor across the dark stage to see the restrained glow follow smoothly.",
               )}
       </p>
     </VisualStage>

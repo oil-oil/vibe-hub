@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T04:00:30.854Z",
+  "generatedAt": "2026-12-08T04:51:23.594Z",
   "totalDays": 26,
   "totalTermsTracked": 430,
   "totalUpdatesTracked": 50,
@@ -13,8 +13,8 @@
           "cn": "编辑部不对称分栏",
           "name": "Editorial Split",
           "cat": "页面布局",
-          "tagline": "用非对称栏宽比例搭配克制留白，把核心叙事文字与主视觉区拉开主次层级的双栏布局。",
-          "enTagline": "A two-column layout that pairs asymmetric column widths with restrained whitespace to establish clear visual hierarchy between copy and focal media."
+          "tagline": "把左右两栏做成一窄一宽，让文字和主图自然分出主次的版式。",
+          "enTagline": "A two-column layout that pairs a narrow text column with a wider visual column to create clear hierarchy."
         },
         {
           "id": "bleed-type",
@@ -85,16 +85,16 @@
           "cn": "暗棚聚光灯",
           "name": "Spotlight Stage",
           "cat": "外观",
-          "tagline": "在暗色展示舞台上叠加柔和的径向顶部光束或随指针微动的光斑，将视线自然聚焦到核心产品或卡片上的布光手法。",
-          "enTagline": "A dark-stage lighting technique using diffused overhead radial beams or cursor-tracked glows to guide attention toward a focal product or card."
+          "tagline": "在深色背景上打一束柔和的顶光或鼠标跟随光晕，把视线自然带到主角身上的布光做法。",
+          "enTagline": "A dark-stage lighting effect using a soft overhead glow or subtle cursor light to guide attention to the main product."
         },
         {
           "id": "rolling-counter",
           "cn": "数值滚动变化",
           "name": "Rolling Counter",
           "cat": "动画",
-          "tagline": "在数值更新或首次呈现时，通过平滑插值或滚轮位移动画过渡到目标数字的动效。",
-          "enTagline": "An animation that smoothly interpolates or rolls digits to a new target value whenever a metric updates or enters view."
+          "tagline": "数字发生变化时，平滑过渡到新数值而不是瞬间跳变的动效。",
+          "enTagline": "An animation that smoothly rolls digits to a new value instead of snapping instantly."
         },
         {
           "id": "damped-drawer",
