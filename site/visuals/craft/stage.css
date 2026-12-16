@@ -1,0 +1,110 @@
+.craft {
+  container-type: inline-size;
+  color: var(--text);
+  background: var(--bg-soft);
+  border-radius: 18px;
+  padding: clamp(12px, 3vw, 28px);
+  --ink: var(--brand);
+  font-family: "Manrope Variable", sans-serif;
+}
+.craft-art {
+  min-height: clamp(220px, 50cqw, 330px);
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+.craft-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 18px;
+  align-items: center;
+}
+.craft button {
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+.craft-actions button {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  padding: 9px 14px;
+}
+.craft-actions button:hover {
+  background: var(--bg-hover);
+}
+.craft-actions button[aria-pressed="true"] {
+  color: var(--on-brand);
+  background: var(--brand);
+  border-color: transparent;
+}
+.craft button:focus-visible,
+.craft input:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+.craft-art > svg {
+  width: min(100%, 490px);
+  display: block;
+  fill: currentColor;
+}
+.craft-art svg text {
+  font-family: inherit;
+  font-size: 17px;
+}
+.craft input {
+  accent-color: var(--brand);
+  max-width: 90%;
+}
+.craft-chart {
+  width: min(100%, 440px);
+}
+.craft-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 35%;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: clamp(14px, 4cqw, 18px);
+}
+.craft-row svg {
+  width: 100%;
+}
+.craft-row:hover {
+  color: var(--ink);
+}
+.craft-heat {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+}
+.craft-heat i {
+  aspect-ratio: 1.6;
+  background: var(--ink);
+  border-radius: 4px;
+}
+.craft-heat i:hover {
+  outline: 2px solid currentColor;
+}
+.craft output {
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.craft-art svg [data-arc]:hover {
+  stroke: var(--text);
+}
+@media (prefers-reduced-motion: reduce) {
+  .craft * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

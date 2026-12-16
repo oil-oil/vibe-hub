@@ -202,3 +202,36 @@ export const WEB_MOTION_EXPANSION_VISUAL_ID_SET: ReadonlySet<string> = new Set(
   WEB_MOTION_EXPANSION_VISUAL_IDS,
 );
 export const GIT_EXPANSION_VISUAL_ID_SET: ReadonlySet<string> = new Set(GIT_EXPANSION_VISUAL_IDS);
+
+export const craftDomains = new Map<string, string>([
+  ...[
+    "data-ink-ratio",
+    "sparkline",
+    "small-multiples",
+    "sankey-diagram",
+    "heatmap",
+    "radial-chart",
+    "semantic-color-scale",
+  ].map((id) => [id, "charts"] as const),
+  ...[
+    "negative-space-logo",
+    "logo-lockup",
+    "logo-construction-grid",
+    "clear-space",
+    "monochrome-reversibility",
+    "brand-pattern",
+    "dynamic-identity",
+    "style-braun",
+    "style-risograph",
+  ].map((id) => [id, "identity"] as const),
+  ...[
+    "baseline-grid",
+    "modular-scale",
+    "counter-aperture",
+    "tracking-kerning",
+    "variable-font",
+  ].map((id) => [id, "lettering"] as const),
+  ...["squash-and-stretch", "anticipation", "follow-through", "smear-frame", "hitstop"].map(
+    (id) => [id, "movement"] as const,
+  ),
+]);

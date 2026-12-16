@@ -62,7 +62,12 @@ export const MACRO_GROUPS = [
     ],
   },
   { id: "git", zh: "Git", en: "Git", cats: ["Git"] },
-  { id: "design", zh: "设计风格", en: "Design Styles", cats: ["设计风格"] },
+  {
+    id: "design",
+    zh: "视觉与设计",
+    en: "Design & Visuals",
+    cats: ["设计风格", "数据可视化", "品牌标识"],
+  },
 ] as const satisfies readonly {
   readonly id: MacroId;
   readonly zh: string;
@@ -101,6 +106,8 @@ export const CATEGORY_LABELS_EN = {
   上线与排错: "Launch & Debugging",
   Git: "Git",
   设计风格: "Design Styles",
+  数据可视化: "Data Visualization",
+  品牌标识: "Brand Identity",
   开发工具: "Developer Tools",
   测试: "Testing",
   技术栈: "Tech Stack",

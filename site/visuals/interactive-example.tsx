@@ -9,10 +9,42 @@ import {
   LAYOUT_EXPANSION_VISUAL_ID_SET,
   MATERIAL_EXPANSION_VISUAL_ID_SET,
   MOTION_EXPANSION_VISUAL_ID_SET,
+  craftDomains,
   WEB_MOTION_EXPANSION_VISUAL_ID_SET,
   type GitExpansionVisualId,
 } from "./concept-visual-ids";
 
+const craftResources = new Map<
+  string,
+  ReturnType<typeof createPreloadedComponent<{ kind: string; locale: "zh" | "en" }>>
+>([
+  [
+    "charts",
+    createPreloadedComponent<{ kind: string; locale: "zh" | "en" }>(() => import("./craft/charts")),
+  ] as const,
+  [
+    "identity",
+    createPreloadedComponent<{ kind: string; locale: "zh" | "en" }>(
+      () => import("./craft/identity"),
+    ),
+  ] as const,
+  [
+    "lettering",
+    createPreloadedComponent<{ kind: string; locale: "zh" | "en" }>(
+      () => import("./craft/lettering"),
+    ),
+  ] as const,
+  [
+    "movement",
+    createPreloadedComponent<{ kind: string; locale: "zh" | "en" }>(
+      () => import("./craft/movement"),
+    ),
+  ] as const,
+]);
+function craftResource(kind?: string, example?: InteractiveExample) {
+  const id = kind || example?.steps[0]?.id.split("__")[0] || "";
+  return craftResources.get(craftDomains.get(id) ?? "");
+}
 const motionExpansionResource = createPreloadedComponent<{
   example: InteractiveExample;
   locale: "zh" | "en";
@@ -149,6 +181,8 @@ export function preloadInteractiveExampleVisual(
   kind: string | undefined,
   example?: InteractiveExample,
 ): Promise<void> {
+  const craft = craftResource(kind, example);
+  if (craft) return craft.preload().then(() => undefined);
   if (isMotionExpansionExample(example, kind)) {
     return motionExpansionResource.preload().then(() => undefined);
   }
@@ -171,6 +205,8 @@ export function isInteractiveExampleVisualReady(
   kind: string | undefined,
   example?: InteractiveExample,
 ): boolean {
+  const craft = craftResource(kind, example);
+  if (craft) return craft.isReady();
   if (isMotionExpansionExample(example, kind)) return motionExpansionResource.isReady();
   if (isLayoutExpansionExample(example, kind)) return layoutExpansionResource.isReady();
   if (isMaterialExpansionExample(example, kind)) return materialExpansionResource.isReady();
@@ -190,6 +226,17 @@ export default function InteractiveExampleVisual({
   const [index, setIndex] = useState(0);
   const panelId = useId();
   const controlsRef = useRef<HTMLDivElement>(null);
+  const Craft = craftResource(kind, example)?.Component;
+  if (Craft)
+    return (
+      <Suspense fallback={null}>
+        <Craft
+          key={kind}
+          kind={kind || example.steps[0]?.id.split("__")[0] || ""}
+          locale={locale}
+        />
+      </Suspense>
+    );
 
   if (isMotionExpansionExample(example, kind)) {
     return (
