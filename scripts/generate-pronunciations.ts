@@ -11,6 +11,9 @@ const forceRegeneration = process.argv.includes("--force");
 const allowMissingTts = process.argv.includes("--allow-missing-tts");
 
 const spokenOverrides: Readonly<Record<string, string>> = {
+  "pvd-coating": "P V D Coating",
+  "color-rule-60-30-10": "Sixty thirty ten color rule",
+  "monochromatic-accent": "Monochromatic plus accent",
   "ab-test": "A B test",
   api: "A P I",
   "api-key": "A P I key",

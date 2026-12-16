@@ -66,11 +66,42 @@ const galleryIds = new Set<string>([
   "vignette",
   "negative-prompt",
   "style-reference",
+  "anodized-aluminum",
+  "brushed-metal",
+  "chamfer-highlight",
+  "pvd-coating",
+  "ceramic-glaze",
+  "fluted-glass",
+  "liquid-metal",
+  "board-formed-concrete",
+  "louvered-light",
+  "cantilever",
+  "material-juxtaposition",
+  "diffused-skylight",
+  "teal-and-orange",
+  "high-low-key",
+  "negative-space",
+  "rule-of-thirds",
+  "golden-ratio",
+  "frame-within-a-frame",
+  "leading-lines",
+  "scale-contrast",
 ]);
 const galleryResource = createPreloadedComponent<{ kind: string; locale: Locale }>(
   () => import("./visuals/gallery"),
 );
 const Gallery = galleryResource.Component;
+const colorIds = new Set<string>([
+  "color-rule-60-30-10",
+  "monochromatic-accent",
+  "hue-shifting",
+  "split-complementary",
+  "muted-palette",
+]);
+const colorResource = createPreloadedComponent<{ kind: string; locale: Locale }>(
+  () => import("./visuals/craft/color"),
+);
+const ColorDemo = colorResource.Component;
 const foundationConceptResource = createPreloadedComponent<{ kind: string; locale?: Locale }>(
   () => import("./foundation-concept-visuals"),
 );
@@ -139,6 +170,7 @@ const AI_TOOLS_VISUAL_ID_SET: ReadonlySet<string> = new Set(AI_TOOLS_VISUAL_IDS)
 
 function resourceForVisualKind(kind: string): PreloadedComponentResource<never> | null {
   if (galleryIds.has(kind)) return galleryResource as PreloadedComponentResource<never>;
+  if (colorIds.has(kind)) return colorResource as PreloadedComponentResource<never>;
   if (BACKEND_SYSTEM_VISUAL_ID_SET.has(kind))
     return backendSystemResource as PreloadedComponentResource<never>;
   if (BACKEND_EXPANSION_VISUAL_ID_SET.has(kind))
@@ -233,6 +265,12 @@ export default function ConceptVisual({
   example?: InteractiveExample;
 }) {
   const normalizedLocale = locale === "en" ? "en" : "zh";
+  if (colorIds.has(kind))
+    return (
+      <Suspense fallback={null}>
+        <ColorDemo key={kind} kind={kind} locale={normalizedLocale} />
+      </Suspense>
+    );
   if (galleryIds.has(kind))
     return (
       <Suspense fallback={null}>

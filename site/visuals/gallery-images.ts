@@ -221,4 +221,210 @@ export const galleryImages = {
         "Swap only the subject to a portable speaker while lighting, backdrop, and color stay locked to the same studio session.",
     },
   ],
+  "anodized-aluminum": [
+    {
+      src: "/images/terms/anodized-aluminum.webp",
+      label: "阳极氧化铝",
+      label_en: "Anodized Aluminum",
+      caption: "细腻喷砂微粒让光线温柔晕开，克制哑光金属质感自然成立。",
+      caption_en: "Fine bead-blasted grain softens highlights into a calm, tactile satin sheen.",
+    },
+  ],
+  "brushed-metal": [
+    {
+      src: "/images/terms/brushed-metal.webp",
+      label: "拉丝金属",
+      label_en: "Brushed Metal",
+      caption: "同心圆与直纹细密拉丝把光线拉成丝绸般的方向性光带。",
+      caption_en:
+        "Concentric and linear hairline grooves stretch light into directional silky bands.",
+    },
+  ],
+  "chamfer-highlight": [
+    {
+      src: "/images/terms/chamfer-highlight.webp",
+      label: "倒角高光",
+      label_en: "Chamfer Highlight",
+      caption: "大面吸光哑黑配一道锋利极细的 45° 切边亮线，精工立体感立刻清晰。",
+      caption_en:
+        "One razor-thin gleaming bevel line brings precision depth to a quiet matte black block.",
+    },
+  ],
+  "pvd-coating": [
+    {
+      src: "/images/terms/pvd-coating.webp",
+      label: "PVD 镀膜",
+      label_en: "PVD Coating",
+      caption: "香槟铜与烟熏钛真空镀层深邃顺滑，兼顾克制色调与金属通透光泽。",
+      caption_en:
+        "Champagne-bronze and smoked-titanium PVD finishes combine muted tone with crisp metallic depth.",
+    },
+  ],
+  "ceramic-glaze": [
+    {
+      src: "/images/terms/ceramic-glaze.webp",
+      label: "陶瓷釉面",
+      label_en: "Ceramic Glaze",
+      caption: "厚润半透明釉层自带自然积釉与细微开片，柔光下满是手作温度。",
+      caption_en:
+        "Thick translucent glaze with natural pooling and fine crackle glows warmly under soft window light.",
+    },
+  ],
+  "fluted-glass": [
+    {
+      src: "/images/terms/fluted-glass.webp",
+      label: "长虹玻璃",
+      label_en: "Fluted Glass",
+      caption: "整齐竖向棱纹将背后的陶瓶与绿植拉成柔和发光的垂直色带，透光不透形。",
+      caption_en:
+        "Vertical glass ribs refract backlit forms behind them into luminous, painterly vertical bands.",
+    },
+  ],
+  "liquid-metal": [
+    {
+      src: "/images/terms/liquid-metal.webp",
+      label: "液态金属",
+      label_en: "Liquid Metal",
+      caption: "顺滑饱满的水银铬曲面在哑光石台上弯折出干净天光，张力与克制并存。",
+      caption_en:
+        "Smooth flowing chrome bends clean studio skylight curves above a calm matte stone base.",
+    },
+  ],
+  "board-formed-concrete": [
+    {
+      src: "/images/terms/board-formed-concrete.webp",
+      label: "清水混凝土",
+      label_en: "Architectural Concrete",
+      caption: "细腻素灰表面配整齐圆孔与柔和斜阳，安静厚重的极简建筑质感。",
+      caption_en:
+        "Silky smooth concrete, neat tie-rod geometry, and grazing daylight create serene architectural poise.",
+    },
+  ],
+  "louvered-light": [
+    {
+      src: "/images/terms/louvered-light.webp",
+      label: "百叶光影",
+      label_en: "Louvered Light",
+      caption: "阳光穿过木格栅投下整齐明暗光带，零多余道具却充满空间韵律。",
+      caption_en:
+        "Sunlight through timber louvers paints crisp rhythmic bands across quiet plaster and stone.",
+    },
+  ],
+  cantilever: [
+    {
+      src: "/images/terms/cantilever.webp",
+      label: "悬挑结构",
+      label_en: "Cantilever",
+      caption: "利落混凝土体块无柱悬空探出山谷，沉重感与轻盈张力一次成立。",
+      caption_en:
+        "A crisp concrete volume projecting column-free over the hillside creates poised anti-gravity tension.",
+    },
+  ],
+  "material-juxtaposition": [
+    {
+      src: "/images/terms/material-juxtaposition.webp",
+      label: "材质对撞",
+      label_en: "Material Juxtaposition",
+      caption: "素面混凝土、温润胡桃木、冷调金属与雾面玻璃干净交接，丰富却毫不杂乱。",
+      caption_en:
+        "Raw concrete, warm walnut, brushed steel, and frosted glass meet cleanly in poised tactile contrast.",
+    },
+  ],
+  "diffused-skylight": [
+    {
+      src: "/images/terms/diffused-skylight.webp",
+      label: "漫射天光",
+      label_en: "Diffused Skylight",
+      caption: "整片乳白透光顶棚均匀散射自然日光，呈现无硬影的美术馆纯净空间感。",
+      caption_en:
+        "A translucent skylight ceiling bathes limestone and plaster in calm, even museum daylight.",
+    },
+  ],
+  "teal-and-orange": [
+    {
+      src: "/images/terms/teal-and-orange.webp",
+      label: "青橙色调",
+      label_en: "Teal & Orange",
+      caption: "冷青暮色雨夜映衬温暖琥珀灯火，冷暖分离一秒拉满电影张力。",
+      caption_en:
+        "Cool teal rain shadows set warm amber lanterns glowing with effortless cinema depth.",
+    },
+  ],
+  "high-low-key": [
+    {
+      src: "/images/terms/high-key.webp",
+      label: "高调 High-Key",
+      label_en: "High-Key",
+      caption: "大面积明亮洁白与轻浅柔灰阴影，轻盈、纯净、通透。",
+      caption_en: "Luminous whites and whisper-soft pale shadows convey airy purity.",
+    },
+    {
+      src: "/images/terms/low-key.webp",
+      label: "低调 Low-Key",
+      label_en: "Low-Key",
+      caption: "深邃丝绒暗部托起一缕克制微光，沉静、神秘、高级。",
+      caption_en:
+        "Deep velvety shadows with one controlled highlight create quiet luxury and drama.",
+    },
+  ],
+  "negative-space": [
+    {
+      src: "/images/terms/negative-space.webp",
+      label: "留白构图",
+      label_en: "Negative Space",
+      caption: "80% 柔和日光素墙托起一隅小小陶瓶，高级呼吸感与排版空间同时成立。",
+      caption_en:
+        "Over 80% calm sunlit plaster frames one small terracotta bud vase with effortless poise.",
+    },
+  ],
+  "rule-of-thirds": [
+    {
+      src: "/images/terms/rule-of-thirds.webp",
+      label: "三分法构图",
+      label_en: "Rule of Thirds",
+      caption: "海平线贴合下三分线、灯塔稳立右三分交点，大片晨空舒展平衡。",
+      caption_en:
+        "The horizon hugs the lower third while the lighthouse anchors the right-third intersection.",
+    },
+  ],
+  "golden-ratio": [
+    {
+      src: "/images/terms/golden-ratio.webp",
+      label: "黄金比例构图",
+      label_en: "Golden Ratio",
+      caption: "石灰岩螺旋阶梯顺着黄金螺旋由宽收窄，将目光自然卷入深处焦点。",
+      caption_en:
+        "The limestone spiral coils gracefully inward along the golden ratio curve toward its focal eye.",
+    },
+  ],
+  "frame-within-a-frame": [
+    {
+      src: "/images/terms/frame-within-a-frame.webp",
+      label: "框中框构图",
+      label_en: "Frame Within a Frame",
+      caption: "幽暗石廊门框自然装裱远处的阳光橄榄树庭院，前后纵深层次分明。",
+      caption_en:
+        "A shaded stone doorway naturally frames the bright courtyard olive tree with layered spatial depth.",
+    },
+  ],
+  "leading-lines": [
+    {
+      src: "/images/terms/leading-lines.webp",
+      label: "引导线构图",
+      label_en: "Leading Lines",
+      caption: "栈桥护栏与木板纹路从底角笔直汇聚，将视线一路送向湖心木屋。",
+      caption_en:
+        "Converging pier planks and railings draw the eye smoothly from the foreground straight to the boathouse.",
+    },
+  ],
+  "scale-contrast": [
+    {
+      src: "/images/terms/scale-contrast.webp",
+      label: "大小对比构图",
+      label_en: "Scale Contrast",
+      caption: "巍峨混凝土巨墙脚下伫立一个极小独行身影，史诗体量感瞬间扑面而来。",
+      caption_en:
+        "One tiny solitary figure at the base of a soaring monolithic wall makes epic scale unmistakable.",
+    },
+  ],
 } as const;

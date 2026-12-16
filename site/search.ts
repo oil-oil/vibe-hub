@@ -427,7 +427,7 @@ function buildEntryIndex<Entry extends SearchEntry>(entry: Entry): SearchIndexEn
     category: normalizeSearchText(entry.cat || ""),
     tagline: normalizeSearchText(plain(entry.tagline)),
     description: normalizeSearchText(plain(entry.desc)),
-    learning: normalizeSearchText(plain(entry.learning?.outcome || "")),
+    learning: normalizeSearchText(plain(entry.learning?.outcome || entry.searchOutcome || "")),
     distinctions: normalizeSearchText(
       (entry.distinctions || []).map((item) => plain(item.text || item.label || "")).join(" "),
     ),

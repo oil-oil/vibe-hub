@@ -220,6 +220,13 @@ for (const id of [
 }
 
 const styleEntries = entries.filter((entry) => entry.cat === "设计风格");
+for (const cat of ["材质与肌理", "色彩与构图"] as const) {
+  for (const { id } of entries.filter((entry) => entry.cat === cat)) {
+    if (!createLessonDetail(id, { siteUrl })?.agentPrompt?.trim())
+      fail("Missing visual design prompt for " + id);
+  }
+}
+
 if (styleEntries.length !== 30) fail(`Expected 30 style lessons, found ${styleEntries.length}`);
 for (const entry of styleEntries) {
   if (!createLessonDetail(entry.id, { siteUrl })?.agentPrompt?.trim()) {

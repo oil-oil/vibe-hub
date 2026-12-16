@@ -1,16 +1,21 @@
 {
-  "generatedAt": "2026-12-16T03:36:29.594Z",
+  "generatedAt": "2026-12-16T03:59:52.413Z",
   "totalDays": 27,
-  "totalTermsTracked": 475,
-  "totalUpdatesTracked": 52,
+  "totalTermsTracked": 500,
+  "totalUpdatesTracked": 53,
   "days": [
     {
       "date": "2026-12-16",
       "milestone": {
-        "title": "视觉与设计新增数据可视化和品牌标识",
-        "titleEn": "Explore data visualization and brand identity"
+        "title": "图鉴收录 500 词，新增材质、配色与构图示例",
+        "titleEn": "500 terms to explore, including materials, color and composition"
       },
       "items": [
+        {
+          "icon": "sparkles",
+          "text": "新增 12 个材质与肌理词条、13 个色彩与构图词条。看金属和玻璃的细节，切换配色，还能打开构图线看看视线会落在哪里。",
+          "textEn": "Explore 12 terms on materials and surfaces and 13 on color and composition. Inspect metal and glass up close, compare palettes and toggle guides to see where your eye lands."
+        },
         {
           "icon": "sparkles",
           "text": "新增 17 个布光与镜头术语，以及负向提示词和风格参考。看实景图，比较硬光与柔光、广角与长焦。",
@@ -382,6 +387,206 @@
           "cat": "请求与输出",
           "tagline": "用同一张视觉锚点参考图和固定的布光、底色与质感语言，让 AI 生成的多张不同主题图片始终像出自同一套系列。",
           "enTagline": "Using a visual anchor image plus locked lighting, palette, and framing rules so multiple AI-generated visuals share one cohesive look."
+        },
+        {
+          "id": "anodized-aluminum",
+          "cn": "阳极氧化铝",
+          "name": "Anodized Aluminum",
+          "cat": "材质与肌理",
+          "tagline": "经过细微喷砂与氧化处理的金属表面，摸上去微哑细腻，光影过渡柔和克制，是现代高端硬件最经典的质感语言。",
+          "enTagline": "A finely bead-blasted matte metal finish whose soft, restrained light roll-off defines modern precision hardware."
+        },
+        {
+          "id": "brushed-metal",
+          "cn": "拉丝金属",
+          "name": "Anisotropic Brushed Metal",
+          "cat": "材质与肌理",
+          "tagline": "金属表面刻有极细的平行或同心圆纹路，让高光沿着垂直于纹路的方向拉长散开，呈现精密工业质感。",
+          "enTagline": "Fine directional hairline grooves machined into metal that stretch highlights into silky bands or sweeping fans."
+        },
+        {
+          "id": "chamfer-highlight",
+          "cn": "倒角高光",
+          "name": "Chamfer Highlight",
+          "cat": "材质与肌理",
+          "tagline": "在哑光物体棱角处切出极窄的 45 度抛光斜面，让光线精准捕捉出一道细如发丝的锐利亮边。",
+          "enTagline": "A narrow 45-degree polished bevel along a matte edge that catches a sharp, hairline specular gleam."
+        },
+        {
+          "id": "pvd-coating",
+          "cn": "PVD 镀膜",
+          "name": "PVD Coating",
+          "cat": "材质与肌理",
+          "tagline": "在真空环境下给金属覆上的超薄高密度镀层，呈现出深邃、均匀且带微妙色调光泽的高级金属感。",
+          "enTagline": "An ultra-thin vacuum-deposited metallic finish prized for deep, refined tones like smoked titanium and champagne bronze."
+        },
+        {
+          "id": "ceramic-glaze",
+          "cn": "陶瓷釉面",
+          "name": "Ceramic Glaze",
+          "cat": "材质与肌理",
+          "tagline": "覆在陶土上的半透明玻璃质釉层，自带温润柔和的光泽、自然的釉色深浅积聚与手作呼吸感。",
+          "enTagline": "A kiln-fired translucent glass layer over clay prized for soft luminous sheen and organic pooling."
+        },
+        {
+          "id": "fluted-glass",
+          "cn": "长虹玻璃",
+          "name": "Fluted Glass",
+          "cat": "材质与肌理",
+          "tagline": "表面带有整齐竖向凹凸条纹的玻璃，能让光线通透穿过，同时把背后景物折射成朦胧优雅的条状剪影。",
+          "enTagline": "Vertically ribbed translucent glass that passes light freely while refracting silhouettes behind it into rhythmic stripes."
+        },
+        {
+          "id": "liquid-metal",
+          "cn": "液态金属",
+          "name": "Liquid Metal",
+          "cat": "材质与肌理",
+          "tagline": "像流动水银或熔融镀铬一样光滑无缝的金属造型，兼具液体的有机张力与镜面的未来科幻光泽。",
+          "enTagline": "Seamless, mirror-like molten chrome forms combining fluid surface tension with sleek futuristic shine."
+        },
+        {
+          "id": "board-formed-concrete",
+          "cn": "清水混凝土",
+          "name": "Architectural Concrete",
+          "cat": "材质与肌理",
+          "tagline": "拆模后不再涂漆贴砖、直接展露素雅水泥本色、细微模板肌理与整齐孔洞的建筑美学材质。",
+          "enTagline": "Unpainted precision-cast concrete celebrated for its smooth matte surface, subtle formwork texture, and disciplined tie-hole geometry."
+        },
+        {
+          "id": "louvered-light",
+          "cn": "百叶光影",
+          "name": "Louvered Light",
+          "cat": "材质与肌理",
+          "tagline": "光线穿过整齐排列的百叶或格栅后，在墙面、地面或主体上投出富有韵律感的平行明暗光带。",
+          "enTagline": "Rhythmic parallel bands of light and shadow cast through slats or architectural louvers onto calm surfaces."
+        },
+        {
+          "id": "cantilever",
+          "cn": "悬挑结构",
+          "name": "Cantilever",
+          "cat": "材质与肌理",
+          "tagline": "结构一端牢牢固定、另一端大跨度水平伸出悬空且下方无柱支撑，制造强烈的轻盈感与张力。",
+          "enTagline": "A horizontal architectural projection anchored at one end and suspended freely with no columns beneath it."
+        },
+        {
+          "id": "material-juxtaposition",
+          "cn": "材质对撞",
+          "name": "Material Juxtaposition",
+          "cat": "材质与肌理",
+          "tagline": "刻意把冷与暖、粗与细、透与实等性格迥异的材质并置交接，用触觉反差制造丰富的层次与高级感。",
+          "enTagline": "Pairing contrasting surfaces—such as cool stone, warm wood, crisp metal, and translucent glass—to create rich tactile depth."
+        },
+        {
+          "id": "diffused-skylight",
+          "cn": "漫射天光",
+          "name": "Diffused Skylight",
+          "cat": "材质与肌理",
+          "tagline": "阳光经过大面积磨砂玻璃或半透顶棚均匀打散后洒下的无影自然光，呈现宁静纯净的美术馆级空间氛围。",
+          "enTagline": "Natural daylight scattered evenly through an expansive translucent ceiling for calm, shadowless museum illumination."
+        },
+        {
+          "id": "color-rule-60-30-10",
+          "cn": "60-30-10 配色法则",
+          "name": "60-30-10 Color Rule",
+          "cat": "色彩与构图",
+          "tagline": "把画面色彩按 60% 主底色、30% 辅助色、10% 强调色分配的经典比例法则，让页面既丰富又绝不花哨。",
+          "enTagline": "A classic color proportion rule—60% dominant neutral base, 30% secondary support, and 10% focal accent—for effortless visual balance."
+        },
+        {
+          "id": "monochromatic-accent",
+          "cn": "单色点缀",
+          "name": "Monochromatic + Accent",
+          "cat": "色彩与构图",
+          "tagline": "整张界面或画面几乎全部保持同一中性色阶，仅在唯一关键位置点上一抹鲜明强调色，制造极致聚焦。",
+          "enTagline": "An almost entirely neutral or single-hue canvas energized by one crisp, restrained accent color."
+        },
+        {
+          "id": "hue-shifting",
+          "cn": "色相偏移",
+          "name": "Hue Shifting",
+          "cat": "色彩与构图",
+          "tagline": "明暗变化时不单调叠加纯黑或纯白，而是顺势让亮部偏暖、暗部偏冷的调色技法，让色彩告别脏灰发闷。",
+          "enTagline": "Slightly rotating hue as color gets lighter or darker—rather than adding pure white or black—to keep gradients and shadows vibrant."
+        },
+        {
+          "id": "split-complementary",
+          "cn": "分裂互补色",
+          "name": "Split-Complementary",
+          "cat": "色彩与构图",
+          "tagline": "不直接配正对面的强硬对比色，而是挑主色对面左右相邻的两个颜色来搭，既有鲜活反差又不会刺眼打架。",
+          "enTagline": "Pairing one anchor hue with the two neighbors of its direct opposite for lively color tension without harsh clashing."
+        },
+        {
+          "id": "muted-palette",
+          "cn": "低饱和莫兰迪色",
+          "name": "Muted Palette",
+          "cat": "色彩与构图",
+          "tagline": "往每种颜色里轻轻掺入一层柔和灰调、降低刺眼鲜艳度的克制色盘，让多色同屏也能安静温润、久看不累。",
+          "enTagline": "A softly desaturated color palette tinted with subtle gray tones so multiple colors coexist with serene editorial elegance."
+        },
+        {
+          "id": "teal-and-orange",
+          "cn": "青橙色调",
+          "name": "Teal & Orange",
+          "cat": "色彩与构图",
+          "tagline": "将画面阴影压向冷峻深青蓝、把主体高光与肤色推向温暖琥珀橙的经典电影调色法，一秒拉满大片戏剧张力。",
+          "enTagline": "A signature cinema color grade pairing cool teal-blue shadows with warm amber-orange highlights and skin tones."
+        },
+        {
+          "id": "high-low-key",
+          "cn": "高调与低调",
+          "name": "High-Key & Low-Key",
+          "cat": "色彩与构图",
+          "tagline": "决定整张画面整体明暗情绪的两大基调：高调以大面积明亮浅灰营造轻盈纯净，低调以大片深暗营造神秘高级。",
+          "enTagline": "Two foundational brightness moods: high-key fills the frame with airy bright tones and delicate shadows, while low-key uses deep shadow for quiet drama."
+        },
+        {
+          "id": "negative-space",
+          "cn": "留白构图",
+          "name": "Negative Space",
+          "cat": "色彩与构图",
+          "tagline": "刻意把画面绝大部分面积留给纯净无干扰的背景空间，让小小主体自带强大气场与高级呼吸感。",
+          "enTagline": "Intentionally leaving most of the frame quiet and unobstructed so a small subject gains poise, elegance, and room for typography."
+        },
+        {
+          "id": "rule-of-thirds",
+          "cn": "三分法构图",
+          "name": "Rule of Thirds",
+          "cat": "色彩与构图",
+          "tagline": "把画面横竖各切三等分画出井字格，把地平线压在三分线上、把视觉焦点放在交点上的经典构图法。",
+          "enTagline": "Dividing the frame into a 3x3 grid and aligning horizons and focal points along the lines and intersections for natural balance."
+        },
+        {
+          "id": "golden-ratio",
+          "cn": "黄金比例构图",
+          "name": "Golden Ratio",
+          "cat": "色彩与构图",
+          "tagline": "依据自然界常见的 1:1.618 比例与黄金螺旋曲线编排元素轨迹，让观众视线沿着舒展弧线自然滑向核心焦点。",
+          "enTagline": "Guiding the viewer's eye along a natural 1:1.618 spiral curve from wide breathing space inward to a poised focal point."
+        },
+        {
+          "id": "frame-within-a-frame",
+          "cn": "框中框构图",
+          "name": "Frame Within a Frame",
+          "cat": "色彩与构图",
+          "tagline": "借用门廊、窗框、拱门或树枝在画面内部再搭出一个“小画框”，把观众视线牢牢锁在框里的主角身上。",
+          "enTagline": "Using real foreground structures like doorways, windows, or archways to frame your subject inside the image for instant depth."
+        },
+        {
+          "id": "leading-lines",
+          "cn": "引导线构图",
+          "name": "Leading Lines",
+          "cat": "色彩与构图",
+          "tagline": "利用画面中真实存在的栈桥、道路、走廊或栏杆线条向远方汇聚，像箭头一样把视线一路牵引到主角身上。",
+          "enTagline": "Using natural lines in a scene—paths, piers, corridors, or railings—to pull the viewer's gaze directly toward the main subject."
+        },
+        {
+          "id": "scale-contrast",
+          "cn": "大小对比构图",
+          "name": "Scale Contrast",
+          "cat": "色彩与构图",
+          "tagline": "在宏伟建筑、自然奇观或巨型装置旁放入一个极小的人物或熟悉物件作为尺子，一秒把宏大尺度感拉到极致。",
+          "enTagline": "Placing a tiny recognizable figure beside an immense architectural or natural mass to make epic scale immediately felt."
         }
       ]
     },

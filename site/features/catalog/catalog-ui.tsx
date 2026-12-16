@@ -285,6 +285,8 @@ const PREVIEW_CATEGORY_PROFILES = new Map([
   ["设计风格", "style"],
   ["数据可视化", "diagram"],
   ["品牌标识", "diagram"],
+  ["材质与肌理", "diagram"],
+  ["色彩与构图", "diagram"],
   ["官网区块", "site"],
   ["网页基础", "diagram"],
   ["小程序", "diagram"],

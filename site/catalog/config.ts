@@ -66,7 +66,7 @@ export const MACRO_GROUPS = [
     id: "design",
     zh: "视觉与设计",
     en: "Design & Visuals",
-    cats: ["设计风格", "数据可视化", "品牌标识", "布光与镜头"],
+    cats: ["设计风格", "数据可视化", "品牌标识", "布光与镜头", "材质与肌理", "色彩与构图"],
   },
 ] as const satisfies readonly {
   readonly id: MacroId;
@@ -109,6 +109,8 @@ export const CATEGORY_LABELS_EN = {
   数据可视化: "Data Visualization",
   品牌标识: "Brand Identity",
   布光与镜头: "Lighting & Optics",
+  材质与肌理: "Materials & Surfaces",
+  色彩与构图: "Color & Composition",
   开发工具: "Developer Tools",
   测试: "Testing",
   技术栈: "Tech Stack",

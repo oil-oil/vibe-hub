@@ -63,6 +63,8 @@ export const CATEGORY_IDS = [
   "数据可视化",
   "品牌标识",
   "布光与镜头",
+  "材质与肌理",
+  "色彩与构图",
 ] as const;
 export type CategoryId = (typeof CATEGORY_IDS)[number];
 
@@ -486,6 +488,7 @@ export interface LocalizedFlowEntry extends Omit<FlowEntry, "anatomy" | "variant
 export type LocalizedEntry = LocalizedComponentEntry | LocalizedConceptEntry | LocalizedFlowEntry;
 
 export interface CatalogListItem {
+  readonly searchOutcome?: string;
   readonly id: string;
   readonly name: string;
   readonly cn: string;
@@ -508,6 +511,7 @@ export interface CatalogListItem {
 export type CatalogDetail = Partial<
   Pick<
     ComponentSourceEntry,
+    | "learning"
     | "sceneUI"
     | "sceneUI_en"
     | "anatomy"
