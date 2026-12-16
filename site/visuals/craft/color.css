@@ -1,0 +1,17 @@
+.craft-art .color-study {
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 8%));
+}
+.craft-art .color-study .color-small {
+  font-size: 25px;
+  font-weight: 600;
+}
+.craft-art .color-study .color-serif {
+  font:
+    60px Georgia,
+    serif;
+}
+.craft-art .color-study .color-heading {
+  font:
+    46px Georgia,
+    serif;
+}

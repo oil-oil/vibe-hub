@@ -76,9 +76,9 @@ type LegacyFlowLesson = {
 };
 
 const EXPECTED = {
-  count: 475,
-  idDigest: "264753e2b58f46320c7d871cbf4a36fb39a24d8ccae609dc174a209f5b3cdb82",
-  zhDigest: "b7c2921d5c4101a5cbfc93c3b809b2844f63520389dcaec1b7a2f92fd05d1f71",
+  count: 500,
+  idDigest: "04195f2f7b46a0a18b91d1bf5a1c8a21db804278520708a22675ffb3f64c831f",
+  zhDigest: "5729618a9701ce1099709241638a2205be231f55b54813888e1067a064e94a26",
   categoryCounts: {
     网页基础: 16,
     小程序: 6,
@@ -122,6 +122,8 @@ const EXPECTED = {
     数据可视化: 7,
     品牌标识: 7,
     布光与镜头: 17,
+    材质与肌理: 12,
+    色彩与构图: 13,
   },
 };
 

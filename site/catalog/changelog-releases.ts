@@ -3,9 +3,15 @@ import type { ChangelogItem, ChangelogMilestone } from "./changelog.ts";
 
 export const changelogReleases: Record<string, ChangelogMilestone & { items: ChangelogItem[] }> = {
   "2026-12-16": {
-    title: "视觉与设计新增数据可视化和品牌标识",
-    titleEn: "Explore data visualization and brand identity",
+    title: "图鉴收录 500 词，新增材质、配色与构图示例",
+    titleEn: "500 terms to explore, including materials, color and composition",
     items: [
+      {
+        icon: "sparkles",
+        text: "新增 12 个材质与肌理词条、13 个色彩与构图词条。看金属和玻璃的细节，切换配色，还能打开构图线看看视线会落在哪里。",
+        textEn:
+          "Explore 12 terms on materials and surfaces and 13 on color and composition. Inspect metal and glass up close, compare palettes and toggle guides to see where your eye lands.",
+      },
       {
         icon: "sparkles",
         text: "新增 17 个布光与镜头术语，以及负向提示词和风格参考。看实景图，比较硬光与柔光、广角与长焦。",

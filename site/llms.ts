@@ -32,8 +32,8 @@ export function buildLlmsTxt(): string {
   const lines: string[] = [
     "# VibeHub — Visual Glossary & Prompt Guide for Vibe Coding",
     "",
-    `> VibeHub (${siteUrl}) is a free, bilingual (Chinese & English) visual glossary for Vibe Coding. It explains ${totalTerms} frontend, backend, product, testing, tech-stack, AI, Git, and design terms including lighting and optics with interactive demos and image galleries, clear usage boundaries, ready-to-copy AI Agent prompts (for Cursor, Claude Code, Codex, Windsurf, etc.), ${practiceCount} scenario judgment questions, and the free VibeHub Skill.`,
-    `> VibeHub（${siteUrl}）是面向所有 Vibe Coding 用户的免费中英双语可视化术语图鉴：用实景图和交互示例、使用场景与误用边界讲清 ${totalTerms} 个前端、后端、产品、测试、技术栈、AI、Git 与视觉设计术语，提供可直接复制给 AI Agent 的结构化 Prompt、${practiceCount} 道场景判断练习题，以及免费的 VibeHub Skill。`,
+    `> VibeHub (${siteUrl}) is a free, bilingual (Chinese & English) visual glossary for Vibe Coding. It explains ${totalTerms} frontend, backend, product, testing, tech-stack, AI, Git, and design terms including lighting, optics, materials, surfaces, color and composition with interactive demos and image galleries, clear usage boundaries, ready-to-copy AI Agent prompts (for Cursor, Claude Code, Codex, Windsurf, etc.), ${practiceCount} scenario judgment questions, and the free VibeHub Skill.`,
+    `> VibeHub（${siteUrl}）是面向所有 Vibe Coding 用户的免费中英双语可视化术语图鉴：用材质特写、构图参考线、配色演示等实景图和交互示例、使用场景与误用边界讲清 ${totalTerms} 个前端、后端、产品、测试、技术栈、AI、Git 与视觉设计术语，提供可直接复制给 AI Agent 的结构化 Prompt、${practiceCount} 道场景判断练习题，以及免费的 VibeHub Skill。`,
     "",
     "## Core Entry Points / 核心入口",
     `- Home (ZH): ${canonicalUrl("/", siteUrl)} — 中文首页（全部 ${totalTerms} 个可视化术语图鉴）`,

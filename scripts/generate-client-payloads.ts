@@ -38,6 +38,12 @@ function clone<T>(value: T): T {
 function splitEntry(entry: SplitEntry): { list: SplitEntry; detail: Record<string, unknown> } {
   const list = clone(entry);
   const detail: Record<string, unknown> = {};
+  // Search ranks the outcome. The full learning goal belongs to the detail payload.
+  if (list.learning) {
+    detail.learning = list.learning;
+    list.searchOutcome = (list.learning as { outcome: string }).outcome;
+    delete list.learning;
+  }
 
   for (const key of DETAIL_ONLY_KEYS) {
     if (list[key] !== undefined) {

@@ -587,6 +587,7 @@ const CatalogListTranslationSchema = z
 
 export const CatalogListItemSchema = z
   .object({
+    searchOutcome: NonEmptyStringSchema.optional(),
     id: NonEmptyStringSchema,
     name: NonEmptyStringSchema,
     cn: NonEmptyStringSchema,
@@ -608,6 +609,7 @@ export const CatalogListItemSchema = z
 
 export const CatalogDetailSchema = z
   .object({
+    learning: LearningGoalSchema.optional(),
     sceneUI: z.array(NonEmptyStringSchema).optional(),
     sceneUI_en: z.array(NonEmptyStringSchema).optional(),
     anatomy: AnatomySchema.optional(),
