@@ -46,6 +46,31 @@ function preloadedVisualRegistry(
   );
 }
 
+const galleryIds = new Set<string>([
+  "rembrandt-lighting",
+  "butterfly-lighting",
+  "rim-lighting",
+  "chiaroscuro",
+  "volumetric-lighting",
+  "caustics",
+  "fresnel-effect",
+  "ambient-occlusion",
+  "hard-soft-light",
+  "bokeh",
+  "tilt-shift",
+  "anamorphic-flare",
+  "focal-length-perspective",
+  "dolly-zoom",
+  "macro-photography",
+  "chromatic-aberration",
+  "vignette",
+  "negative-prompt",
+  "style-reference",
+]);
+const galleryResource = createPreloadedComponent<{ kind: string; locale: Locale }>(
+  () => import("./visuals/gallery"),
+);
+const Gallery = galleryResource.Component;
 const foundationConceptResource = createPreloadedComponent<{ kind: string; locale?: Locale }>(
   () => import("./foundation-concept-visuals"),
 );
@@ -113,6 +138,7 @@ const InteractiveExampleVisual = interactiveExampleResource.Component;
 const AI_TOOLS_VISUAL_ID_SET: ReadonlySet<string> = new Set(AI_TOOLS_VISUAL_IDS);
 
 function resourceForVisualKind(kind: string): PreloadedComponentResource<never> | null {
+  if (galleryIds.has(kind)) return galleryResource as PreloadedComponentResource<never>;
   if (BACKEND_SYSTEM_VISUAL_ID_SET.has(kind))
     return backendSystemResource as PreloadedComponentResource<never>;
   if (BACKEND_EXPANSION_VISUAL_ID_SET.has(kind))
@@ -207,6 +233,12 @@ export default function ConceptVisual({
   example?: InteractiveExample;
 }) {
   const normalizedLocale = locale === "en" ? "en" : "zh";
+  if (galleryIds.has(kind))
+    return (
+      <Suspense fallback={null}>
+        <Gallery key={kind} kind={kind} locale={normalizedLocale} />
+      </Suspense>
+    );
   if (example)
     return (
       <Suspense fallback={null}>

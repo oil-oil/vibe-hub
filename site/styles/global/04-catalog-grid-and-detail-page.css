@@ -627,3 +627,13 @@ html[data-vh-embed="1"] .detail-hero {
   }
 }
 
+.card-demo:has(.gallery-thumb) {
+  padding: 0;
+}
+.card-demo .gallery-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+}

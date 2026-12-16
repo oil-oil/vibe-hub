@@ -394,7 +394,7 @@ function CatalogCardPreview({ entry, html }: { entry: AppEntry; html: string }) 
   const canvasRef = useRef<HTMLDivElement | null>(null);
   const compact = COMPACT_LIST_PREVIEW_IDS.has(entry.id);
   const profile =
-    compact || NATURAL_LIST_PREVIEW_IDS.has(entry.id)
+    compact || html.includes("gallery-thumb") || NATURAL_LIST_PREVIEW_IDS.has(entry.id)
       ? null
       : PREVIEW_CATEGORY_PROFILES.get(entry.cat) || null;
   const scaled = Boolean(profile);

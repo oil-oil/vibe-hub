@@ -62,6 +62,7 @@ export const CATEGORY_IDS = [
   "设计风格",
   "数据可视化",
   "品牌标识",
+  "布光与镜头",
 ] as const;
 export type CategoryId = (typeof CATEGORY_IDS)[number];
 

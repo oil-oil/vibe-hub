@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-16T02:58:03.414Z",
+  "generatedAt": "2026-12-16T03:36:29.594Z",
   "totalDays": 27,
-  "totalTermsTracked": 456,
-  "totalUpdatesTracked": 51,
+  "totalTermsTracked": 475,
+  "totalUpdatesTracked": 52,
   "days": [
     {
       "date": "2026-12-16",
@@ -11,6 +11,11 @@
         "titleEn": "Explore data visualization and brand identity"
       },
       "items": [
+        {
+          "icon": "sparkles",
+          "text": "新增 17 个布光与镜头术语，以及负向提示词和风格参考。看实景图，比较硬光与柔光、广角与长焦。",
+          "textEn": "Explore 17 lighting and optics terms, negative prompts and style references. Compare hard and soft shadows or wide and telephoto perspectives."
+        },
         {
           "icon": "sparkles",
           "text": "新增 26 个交互示例。试试精简图表、找出标志里的负空间，或拖动滑块改变字重。",
@@ -225,6 +230,158 @@
           "cat": "动画",
           "tagline": "在碰撞、锁死或关键确认的一瞬间刻意暂停极短的一两帧，用一刹那的静止反衬爆发力与份量感的动效手法。",
           "enTagline": "A brief, deliberate freeze of a few frames at the exact moment of impact or lock-in to amplify tactile weight and punch."
+        },
+        {
+          "id": "rembrandt-lighting",
+          "cn": "伦勃朗光",
+          "name": "Rembrandt Lighting",
+          "cat": "布光与镜头",
+          "tagline": "光源位于主体侧上方 45 度，让半张脸落入阴影并在暗侧眼睛下方留下标志性倒三角亮区的经典布光法。",
+          "enTagline": "A classic studio lighting setup angled from 45 degrees front-side and above, leaving one cheek in shadow except for a distinct triangle of light under the eye."
+        },
+        {
+          "id": "butterfly-lighting",
+          "cn": "蝴蝶光",
+          "name": "Butterfly Lighting",
+          "cat": "布光与镜头",
+          "tagline": "光源架在主体正前方偏高位置，在鼻尖正下方投出一小片对称蝶形阴影的经典正面人像布光。",
+          "enTagline": "Symmetrical front-overhead portrait lighting that sculpts cheekbones and casts a compact butterfly-shaped shadow directly beneath the nose."
+        },
+        {
+          "id": "rim-lighting",
+          "cn": "轮廓逆光",
+          "name": "Rim Lighting",
+          "cat": "布光与镜头",
+          "tagline": "从主体背后偏侧方打出的光线，在物体外轮廓镶上一道细亮边缘，把它干净地从暗底背景里剥离出来。",
+          "enTagline": "Back-angled light that carves a thin luminous edge along a subject's silhouette to separate it cleanly from a dark background."
+        },
+        {
+          "id": "chiaroscuro",
+          "cn": "明暗对照法",
+          "name": "Chiaroscuro",
+          "cat": "布光与镜头",
+          "tagline": "用大面积深邃暗部去反衬极小一块精准受光主体的强烈明暗对比美学。",
+          "enTagline": "Strong dramatic contrast where generous deep shadows surround a small, tightly illuminated focal area."
+        },
+        {
+          "id": "volumetric-lighting",
+          "cn": "体积光 / 丁达尔光束",
+          "name": "Volumetric Lighting",
+          "cat": "布光与镜头",
+          "tagline": "光线穿过空气中的薄雾、尘埃或水汽时发生散射，在空中显现出清晰可见的立体光柱效果。",
+          "enTagline": "Visible three-dimensional beams of light formed as rays scatter through light mist, dust, or atmospheric haze."
+        },
+        {
+          "id": "caustics",
+          "cn": "焦散光斑",
+          "name": "Caustics",
+          "cat": "布光与镜头",
+          "tagline": "光线穿过透明曲面（如水杯、波纹水面、香水瓶或棱镜）折射汇聚后，在桌面或墙面投出的明亮锐利光纹。",
+          "enTagline": "Bright, crisp patterns of concentrated light cast onto a surface after rays refract through curved glass, liquid, or ripples."
+        },
+        {
+          "id": "fresnel-effect",
+          "cn": "菲涅尔反射",
+          "name": "Fresnel Effect",
+          "cat": "布光与镜头",
+          "tagline": "视线越斜着掠过光滑曲面边缘、表面反射就越强的真实光学现象——正看通透，侧边缘发亮。",
+          "enTagline": "The real-world optical behavior where glossy surfaces reflect much more light at shallow grazing edges than when viewed straight on."
+        },
+        {
+          "id": "ambient-occlusion",
+          "cn": "环境光遮蔽",
+          "name": "Ambient Occlusion",
+          "cat": "布光与镜头",
+          "tagline": "两个物体紧贴、凹槽或墙角缝隙处因为环境散射光进不去而自然产生的柔和局部压暗。",
+          "enTagline": "Soft, directionless darkening naturally formed in tight corners, crevices, and contact seams where surrounding ambient light cannot easily reach."
+        },
+        {
+          "id": "hard-soft-light",
+          "cn": "硬光与柔光",
+          "name": "Hard vs. Soft Light",
+          "cat": "布光与镜头",
+          "tagline": "光源越小越直射，影子边缘就越像刀切般锐利（硬光）；光源面积越大越漫射，影子过渡就越像丝绒般柔和（柔光）。",
+          "enTagline": "Small direct lights cast razor-sharp shadows (hard light), while large diffused sources create smooth, feathered shadow transitions (soft light)."
+        },
+        {
+          "id": "bokeh",
+          "cn": "浅景深与焦外散景",
+          "name": "Shallow DoF & Bokeh",
+          "cat": "布光与镜头",
+          "tagline": "只让画面里一小段距离清晰合焦、把前后景自然虚化的镜头效果（浅景深），以及远处点光源虚化出的柔和光斑（散景）。",
+          "enTagline": "A narrow zone of sharp focus that separates the subject from a softly blurred background, turning distant points of light into smooth glowing orbs."
+        },
+        {
+          "id": "tilt-shift",
+          "cn": "移轴微缩",
+          "name": "Tilt-Shift",
+          "cat": "布光与镜头",
+          "tagline": "通过倾斜镜头焦平面，只保留一条极窄清晰带、将上下方快速虚化，从而把真实大场景拍出玩具微缩模型感的光学手法。",
+          "enTagline": "Tilting the lens focal plane from a high viewpoint so only a narrow strip stays sharp while top and bottom blur, making real scenes look like toy miniatures."
+        },
+        {
+          "id": "anamorphic-flare",
+          "cn": "变形宽银幕眩光",
+          "name": "Anamorphic Lens Flare",
+          "cat": "布光与镜头",
+          "tagline": "电影变形宽银幕镜头遇强点光源时，横向拉出一道细长冷蓝或暖金光丝的标志性光学眩光。",
+          "enTagline": "The signature horizontal streak of light—often cool blue—produced when a strong point light hits a cinema anamorphic lens."
+        },
+        {
+          "id": "focal-length-perspective",
+          "cn": "广角畸变与长焦压缩",
+          "name": "Wide-Angle vs. Telephoto",
+          "cat": "布光与镜头",
+          "tagline": "广角近拍夸大“近大远小”制造强烈视觉冲击（广角畸变）；长焦远拍拉近前后景距离让背景显得巨大紧凑（长焦压缩）。",
+          "enTagline": "Wide-angle lenses exaggerate near-far perspective for dramatic depth, while telephoto lenses compress distant layers close together."
+        },
+        {
+          "id": "dolly-zoom",
+          "cn": "推轨变焦 / 希区柯克变焦",
+          "name": "Dolly Zoom",
+          "cat": "布光与镜头",
+          "tagline": "拍摄时镜头向前移动同时把焦段往广角拉（或向后退同时推长焦），让主角在画面里的大小不变、背景空间却骤然拉伸或压迫过来的电影技法。",
+          "enTagline": "Moving the camera forward while zooming out (or vice versa) so the subject stays the same size while background perspective warps dramatically."
+        },
+        {
+          "id": "macro-photography",
+          "cn": "微距特写",
+          "name": "Macro Photography",
+          "cat": "布光与镜头",
+          "tagline": "极近距离放大拍摄微小物体或局部表面肌理，把肉眼容易忽略的材质工艺和微观细节拍成主角的摄影手法。",
+          "enTagline": "Extreme close-up photography that magnifies tiny subjects or craftsmanship textures with wafer-thin depth of field."
+        },
+        {
+          "id": "chromatic-aberration",
+          "cn": "光学色散",
+          "name": "Chromatic Aberration",
+          "cat": "布光与镜头",
+          "tagline": "光线穿过镜头镜片时不同颜色折射角度略有差异，在画面边缘高反差轮廓旁产生的极细青蓝/洋红彩边。",
+          "enTagline": "Subtle cyan-and-magenta color fringing along high-contrast edges near frame corners caused by wavelengths bending slightly differently through glass."
+        },
+        {
+          "id": "vignette",
+          "cn": "暗角压边",
+          "name": "Vignette",
+          "cat": "布光与镜头",
+          "tagline": "让画面四周和四个角落自然柔和地略微变暗，无声地把视线往中间主体收拢的光学构图手法。",
+          "enTagline": "A gentle, gradual darkening toward the outer corners of a frame that quietly guides attention back to the center."
+        },
+        {
+          "id": "negative-prompt",
+          "cn": "负向提示词",
+          "name": "Negative Prompt",
+          "cat": "请求与输出",
+          "tagline": "在 AI 生图和创作中，专门写明“绝对不要出现哪些元素、风格或瑕疵”的排除清单。",
+          "enTagline": "An explicit list of unwanted artifacts, styles, or elements to exclude from an AI-generated image."
+        },
+        {
+          "id": "style-reference",
+          "cn": "风格参考与一致性",
+          "name": "Style Reference",
+          "cat": "请求与输出",
+          "tagline": "用同一张视觉锚点参考图和固定的布光、底色与质感语言，让 AI 生成的多张不同主题图片始终像出自同一套系列。",
+          "enTagline": "Using a visual anchor image plus locked lighting, palette, and framing rules so multiple AI-generated visuals share one cohesive look."
         }
       ]
     },

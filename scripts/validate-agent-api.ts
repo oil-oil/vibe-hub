@@ -219,7 +219,7 @@ for (const id of [
   }
 }
 
-const styleEntries = entries.filter((entry) => entry.id.startsWith("style-"));
+const styleEntries = entries.filter((entry) => entry.cat === "设计风格");
 if (styleEntries.length !== 30) fail(`Expected 30 style lessons, found ${styleEntries.length}`);
 for (const entry of styleEntries) {
   if (!createLessonDetail(entry.id, { siteUrl })?.agentPrompt?.trim()) {
