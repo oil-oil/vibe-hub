@@ -8,6 +8,12 @@ export const changelogReleases: Record<string, ChangelogMilestone & { items: Cha
     items: [
       {
         icon: "sparkles",
+        text: "新增 17 个布光与镜头术语，以及负向提示词和风格参考。看实景图，比较硬光与柔光、广角与长焦。",
+        textEn:
+          "Explore 17 lighting and optics terms, negative prompts and style references. Compare hard and soft shadows or wide and telephoto perspectives.",
+      },
+      {
+        icon: "sparkles",
         text: "新增 26 个交互示例。试试精简图表、找出标志里的负空间，或拖动滑块改变字重。",
         textEn:
           "Try 26 interactive examples. Simplify a chart, find the hidden shape in a logo, or slide between font weights.",
