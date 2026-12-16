@@ -2,6 +2,18 @@
 import type { ChangelogItem, ChangelogMilestone } from "./changelog.ts";
 
 export const changelogReleases: Record<string, ChangelogMilestone & { items: ChangelogItem[] }> = {
+  "2026-12-16": {
+    title: "视觉与设计新增数据可视化和品牌标识",
+    titleEn: "Explore data visualization and brand identity",
+    items: [
+      {
+        icon: "sparkles",
+        text: "新增 26 个交互示例。试试精简图表、找出标志里的负空间，或拖动滑块改变字重。",
+        textEn:
+          "Try 26 interactive examples. Simplify a chart, find the hidden shape in a logo, or slide between font weights.",
+      },
+    ],
+  },
   "2026-12-03": {
     title: "新增「棘轮」词条，补充「夹具」中文称呼与检索",
     titleEn: "Added Ratchet entry and Chinese Fixture (夹具) search aliases",

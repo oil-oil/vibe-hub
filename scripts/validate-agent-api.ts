@@ -220,7 +220,7 @@ for (const id of [
 }
 
 const styleEntries = entries.filter((entry) => entry.id.startsWith("style-"));
-if (styleEntries.length !== 28) fail(`Expected 28 style lessons, found ${styleEntries.length}`);
+if (styleEntries.length !== 30) fail(`Expected 30 style lessons, found ${styleEntries.length}`);
 for (const entry of styleEntries) {
   if (!createLessonDetail(entry.id, { siteUrl })?.agentPrompt?.trim()) {
     fail(`${entry.id}: legacy style prompt is missing from Agent API`);

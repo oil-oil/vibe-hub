@@ -76,9 +76,9 @@ type LegacyFlowLesson = {
 };
 
 const EXPECTED = {
-  count: 430,
-  idDigest: "575bc4eb3f1d241ab30113ea3ba77d0b580845a76641cf11f22b5c3f1ef65094",
-  zhDigest: "70a8146f78852044a8b2868db16170791df638404449ad06f45a0c7527737193",
+  count: 456,
+  idDigest: "71899c86e0cb097cb265772da1ccdb9e01597c3ccc59efe4beb6e175d7446855",
+  zhDigest: "9420d13cde151f587b6c53177e9cf7fc5add1f0bae41ba1c4af4ccdc828f101f",
   categoryCounts: {
     网页基础: 16,
     小程序: 6,
@@ -90,9 +90,9 @@ const EXPECTED = {
     官网区块: 10,
     页面布局: 15,
     "CSS 布局": 13,
-    文字: 4,
+    文字: 9,
     外观: 17,
-    动画: 19,
+    动画: 24,
     鼠标: 8,
     网络与地址: 13,
     接口与数据: 10,
@@ -118,7 +118,9 @@ const EXPECTED = {
     权限与运行: 4,
     性能与成本: 4,
     Git: 20,
-    设计风格: 28,
+    设计风格: 30,
+    数据可视化: 7,
+    品牌标识: 7,
   },
 };
 

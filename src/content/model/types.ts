@@ -60,6 +60,8 @@ export const CATEGORY_IDS = [
   "性能与成本",
   "Git",
   "设计风格",
+  "数据可视化",
+  "品牌标识",
 ] as const;
 export type CategoryId = (typeof CATEGORY_IDS)[number];
 

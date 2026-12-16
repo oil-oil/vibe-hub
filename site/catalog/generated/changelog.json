@@ -1,9 +1,233 @@
 {
-  "generatedAt": "2026-12-08T04:51:23.594Z",
-  "totalDays": 26,
-  "totalTermsTracked": 430,
-  "totalUpdatesTracked": 50,
+  "generatedAt": "2026-12-16T02:58:03.414Z",
+  "totalDays": 27,
+  "totalTermsTracked": 456,
+  "totalUpdatesTracked": 51,
   "days": [
+    {
+      "date": "2026-12-16",
+      "milestone": {
+        "title": "视觉与设计新增数据可视化和品牌标识",
+        "titleEn": "Explore data visualization and brand identity"
+      },
+      "items": [
+        {
+          "icon": "sparkles",
+          "text": "新增 26 个交互示例。试试精简图表、找出标志里的负空间，或拖动滑块改变字重。",
+          "textEn": "Try 26 interactive examples. Simplify a chart, find the hidden shape in a logo, or slide between font weights."
+        }
+      ],
+      "terms": [
+        {
+          "id": "style-braun",
+          "cn": "博朗功能主义",
+          "name": "Braun Functionalism",
+          "cat": "设计风格",
+          "tagline": "以迪特·拉姆斯“少即更好”为核心的德国功能主义设计风格，靠精密刻度、清晰分组和单点功能色表达秩序。",
+          "enTagline": "German functionalism rooted in Dieter Rams's 'less, but better'—matte neutrals, precision grids and markings, and color reserved strictly for function."
+        },
+        {
+          "id": "style-risograph",
+          "cn": "孔版 / 丝网印刷风格",
+          "name": "Risograph",
+          "cat": "设计风格",
+          "tagline": "模拟孔版与丝网手工印制质感的设计风格，靠 2–3 种鲜明专色叠印、微颗粒纸纹和轻微套印错位营造温暖艺术感。",
+          "enTagline": "A print-inspired visual style using 2–3 vibrant spot inks, multiply overprint overlaps, soft paper grain, and subtle misregistration."
+        },
+        {
+          "id": "data-ink-ratio",
+          "cn": "数据墨水比",
+          "name": "Data-Ink Ratio",
+          "cat": "数据可视化",
+          "tagline": "图表里真正用来表达数据的笔画占全部视觉元素的比例，比例越高越容易一眼读懂。",
+          "enTagline": "The share of ink in a chart dedicated to real data rather than decoration—the higher it is, the faster people read the numbers."
+        },
+        {
+          "id": "sparkline",
+          "cn": "微型火花线",
+          "name": "Sparkline",
+          "cat": "数据可视化",
+          "tagline": "不带坐标轴和边框、直接嵌在数字或表格行旁的迷你趋势折线。",
+          "enTagline": "A tiny, word-sized trend line placed right beside a number or table row with no axes or border box."
+        },
+        {
+          "id": "small-multiples",
+          "cn": "小多图矩阵",
+          "name": "Small Multiples",
+          "cat": "数据可视化",
+          "tagline": "用完全相同的坐标标尺，把多组数据拆成一排并列小图方便横向对比的排法。",
+          "enTagline": "A grid of repeated mini charts that share the same axes and scale so multiple series can be compared cleanly side by side."
+        },
+        {
+          "id": "sankey-diagram",
+          "cn": "桑基图",
+          "name": "Sankey Diagram",
+          "cat": "数据可视化",
+          "tagline": "用连线宽窄直接表示数量多少，用来展示流量、资金或资源如何分流与汇总的流向图。",
+          "enTagline": "A flow chart where ribbon width directly represents quantity, showing how traffic, money, or resources split and merge across stages."
+        },
+        {
+          "id": "heatmap",
+          "cn": "热力矩阵",
+          "name": "Heatmap",
+          "cat": "数据可视化",
+          "tagline": "用格子颜色的深浅代替密密麻麻的数字，帮人一眼扫出规律、峰值和空白区的矩阵图。",
+          "enTagline": "A grid that encodes values through color intensity so patterns, peaks, and quiet zones stand out at a glance."
+        },
+        {
+          "id": "radial-chart",
+          "cn": "径向图",
+          "name": "Radial Chart",
+          "cat": "数据可视化",
+          "tagline": "围绕一个圆心按角度或同心半径展开的数据图形，适合展示周期循环或少量核心进度。",
+          "enTagline": "A circular chart arranged around a center point by angle or concentric radius—best for cyclical data or 1–3 core progress rings."
+        },
+        {
+          "id": "semantic-color-scale",
+          "cn": "语义色阶与异常高亮",
+          "name": "Semantic Color Scale",
+          "cat": "数据可视化",
+          "tagline": "把颜色当成含义和警报而不是装饰：常规项保持中性灰，只用直觉语义色点亮涨跌或异常点。",
+          "enTagline": "Using color strictly for meaning and focus: quiet neutral grays for normal baseline data, and clear semantic accents only for anomalies or directional changes."
+        },
+        {
+          "id": "negative-space-logo",
+          "cn": "负空间双关标志",
+          "name": "Negative Space Logo",
+          "cat": "品牌标识",
+          "tagline": "利用主体轮廓围出来的空白区域，在同一个简洁图形里同时藏进两层含义的标志手法。",
+          "enTagline": "A logo technique that turns the empty space carved inside a solid mark into a second recognizable image."
+        },
+        {
+          "id": "logo-lockup",
+          "cn": "徽标锁合",
+          "name": "Logo Lockup",
+          "cat": "品牌标识",
+          "tagline": "把品牌图形标和品牌文字按固定比例、间距和对齐方式锁定在一起的成套组合方案。",
+          "enTagline": "A fixed arrangement pairing a brand symbol and wordmark with locked proportions, alignment, and spacing for different layouts."
+        },
+        {
+          "id": "logo-construction-grid",
+          "cn": "标志几何制图网格",
+          "name": "Logo Construction Grid",
+          "cat": "品牌标识",
+          "tagline": "用同心圆、等距线和固定比例格校准标志的弧度、粗细与对齐关系的底层参考网格。",
+          "enTagline": "An underlying system of circles, angles, and unit squares used to unify a logo's stroke weights, radii, and proportions."
+        },
+        {
+          "id": "clear-space",
+          "cn": "标志最小安全净空",
+          "name": "Clear Space",
+          "cat": "品牌标识",
+          "tagline": "规定在品牌标志四周必须留出的最小空白保护区，任何文字、边框或图案都不得侵入。",
+          "enTagline": "A protected buffer of empty space required around all sides of a logo so nearby text, borders, or badges never crowd it."
+        },
+        {
+          "id": "monochrome-reversibility",
+          "cn": "单色与反白测试",
+          "name": "Monochrome & Reversed",
+          "cat": "品牌标识",
+          "tagline": "剥掉渐变和彩色、只用纯黑和纯白在浅深底色上检验标志轮廓是否依然清晰成立的底线测试。",
+          "enTagline": "Testing a logo in pure single-ink black and reversed white to verify its silhouette works without relying on color or gradients."
+        },
+        {
+          "id": "brand-pattern",
+          "cn": "品牌辅助图形",
+          "name": "Brand Pattern",
+          "cat": "品牌标识",
+          "tagline": "从品牌标志里提炼出局部几何元素，放大、裁切或重复排列后用于页面背景和物料的识别纹样。",
+          "enTagline": "A supporting visual motif derived from a logo's geometry—cropped, scaled, or repeated subtly across backgrounds and covers."
+        },
+        {
+          "id": "dynamic-identity",
+          "cn": "动态标识",
+          "name": "Dynamic Identity",
+          "cat": "品牌标识",
+          "tagline": "保持核心轮廓不变，同时能随交互、声音、数据或加载状态实时变形呼吸的活标志。",
+          "enTagline": "A living brand mark that keeps its core silhouette recognizable while adapting smoothly to interaction, sound, or system state."
+        },
+        {
+          "id": "baseline-grid",
+          "cn": "基线网格",
+          "name": "Baseline Grid",
+          "cat": "文字",
+          "tagline": "一整套等距水平隐形参考线，让整页不同字号的文字底边和段间距按统一节拍严丝合缝对齐。",
+          "enTagline": "An invisible stack of evenly spaced horizontal guides that aligns text baselines and vertical spacing across columns."
+        },
+        {
+          "id": "modular-scale",
+          "cn": "字体模数阶梯",
+          "name": "Modular Scale",
+          "cat": "文字",
+          "tagline": "从正文字号出发，按同一个固定倍率向上向下算出整套标题与辅助字号的和谐比例阶梯。",
+          "enTagline": "A harmonious progression of font sizes generated from a base body size using a single consistent ratio."
+        },
+        {
+          "id": "counter-aperture",
+          "cn": "字怀与字腔",
+          "name": "Counter & Aperture",
+          "cat": "文字",
+          "tagline": "笔画围出来的内部封闭空间叫字怀（如 o、口里面），半开放的开口叫字腔（如 c、e、s 的缺口），直接决定小字清不清楚。",
+          "enTagline": "The enclosed spaces inside letters (counters, as in o or d) and semi-open gaps (apertures, as in c, e, s) that govern small-text legibility."
+        },
+        {
+          "id": "tracking-kerning",
+          "cn": "整体字距与字偶距",
+          "name": "Tracking & Kerning",
+          "cat": "文字",
+          "tagline": "整段文字统一调松紧叫整体字距（Tracking），微调某两个特定字母之间的空隙叫字偶距（Kerning）。",
+          "enTagline": "Tracking adjusts spacing evenly across a whole span of text, while kerning fine-tunes the gap between one specific pair of letters."
+        },
+        {
+          "id": "variable-font",
+          "cn": "可变字体",
+          "name": "Variable Font",
+          "cat": "文字",
+          "tagline": "把细体、常规、粗体甚至宽窄和斜度打包进同一个字体文件里，支持连续无级调节的现代字体格式。",
+          "enTagline": "A single font file that contains continuous axes—such as weight, width, or slant—instead of separate static files for each style."
+        },
+        {
+          "id": "squash-and-stretch",
+          "cn": "挤压与拉伸",
+          "name": "Squash and Stretch",
+          "cat": "动画",
+          "tagline": "物体在加速、撞击或按压瞬间轻微拉长或压扁、同时保持视觉体积不变，借此赋予界面重量与弹性的经典动效原则。",
+          "enTagline": "Slightly compressing an object on impact and stretching it along its motion path while keeping visual volume constant to give animation weight and life."
+        },
+        {
+          "id": "anticipation",
+          "cn": "预备动作",
+          "name": "Anticipation",
+          "cat": "动画",
+          "tagline": "物体发力前先朝反方向做一个极短的轻微回撤或下蹲，帮视线提前做好准备的自然起势动作。",
+          "enTagline": "A brief, subtle reverse pull-back right before the main motion starts, giving the eye a cue and making the launch feel natural."
+        },
+        {
+          "id": "follow-through",
+          "cn": "跟随与重叠动作",
+          "name": "Follow-Through",
+          "cat": "动画",
+          "tagline": "主体停下之后，附着在它上面的次要元素因惯性顺着方向再多滑半拍才落定，让多部分联动更真实自然。",
+          "enTagline": "Inner or attached elements continuing slightly past the main object's stop before settling cleanly, adding physical depth to motion."
+        },
+        {
+          "id": "smear-frame",
+          "cn": "速度拉伸",
+          "name": "Smear Frame",
+          "cat": "动画",
+          "tagline": "物体高速掠过画面时，顺着运动方向短暂拉长形态模拟动态模糊，让快动作既顺滑又不丢视线。",
+          "enTagline": "Briefly stretching an element along its travel axis at peak velocity to bridge fast jumps smoothly without visual flicker."
+        },
+        {
+          "id": "hitstop",
+          "cn": "顿帧冲击",
+          "name": "Hitstop",
+          "cat": "动画",
+          "tagline": "在碰撞、锁死或关键确认的一瞬间刻意暂停极短的一两帧，用一刹那的静止反衬爆发力与份量感的动效手法。",
+          "enTagline": "A brief, deliberate freeze of a few frames at the exact moment of impact or lock-in to amplify tactile weight and punch."
+        }
+      ]
+    },
     {
       "date": "2026-12-07",
       "items": [],
