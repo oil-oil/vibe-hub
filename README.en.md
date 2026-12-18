@@ -16,10 +16,10 @@ VibeHub is a bilingual (English & Chinese) visual glossary for people building s
 ## What You Can Learn
 
 <p align="center">
-  <img src="./assets/readme/showcase.svg" width="100%" alt="Three core VibeHub modules: 413 illustrated terms across UI, AI, and Git, judgment practice and Avoid AI Slop rules, and Agent API with companion Skill">
+  <img src="./assets/readme/showcase.svg" width="100%" alt="Three core VibeHub modules: 500 illustrated terms across UI, AI, Git, and Design & Visuals, judgment practice and Avoid AI Slop rules, and Agent API with companion Skill">
 </p>
 
-- **413 Bilingual Terms Across 8 Domains**: Frontend, Backend, Product, Testing, Tech Stack, AI, Git, and Design Styles — with stable URLs under `/<id>` (Chinese) and `/en/<id>` (English).
+- **500 Bilingual Terms Across 8 Domains**: Frontend, Backend, Product, Testing, Tech Stack, AI, Git, and Design & Visuals — with stable URLs under `/<id>` (Chinese) and `/en/<id>` (English).
 - **Plain-Language Quote → Visual → Prompt**: Each entry connects a real user phrase ("You might say...") to an interactive diagram, boundary distinctions, judgment quiz, and structured AI Agent prompt.
 - **Practice & Avoid AI Slop**: Interactive scenario judgment drills (`/en/practice`) and a dedicated field guide for recurring writing/UI/UX AI defaults (`/en/anti-ai-flavor`).
 - **Machine-Readable Agent Surfaces**: Versioned read-only JSON API (`/api/agent/v1/*`), `/llms.txt`, `/llms-full.txt`, `/.well-known/vibehub.json`, and an exportable companion Agent Skill (`skills/vibehub/`).

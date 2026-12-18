@@ -16,10 +16,10 @@ VibeHub 是面向 AI 编程初学者的双语（中英文）视觉术语站。�
 ## 核心学习模块
 
 <p align="center">
-  <img src="./assets/readme/showcase-zh.svg" width="100%" alt="VibeHub 三大核心模块图解：413 个可视化术语库、辨析练习与防 AI 味儿、Agent 接口与配套 Skill">
+  <img src="./assets/readme/showcase-zh.svg" width="100%" alt="VibeHub 三大核心模块图解：500 个可视化术语库、辨析练习与防 AI 味儿、Agent 接口与配套 Skill">
 </p>
 
-- **413 个双语术语 · 8 大领域**：覆盖前端、后端、产品、测试、技术栈、AI、Git 与设计风格，中文路径 `/<id>`、英文路径 `/en/<id>` 保持稳定。
+- **500 个双语术语 · 8 大领域**：覆盖前端、后端、产品、测试、技术栈、AI、Git 以及视觉与设计，中文路径 `/<id>`、英文路径 `/en/<id>` 保持稳定。
 - **口语需求 → 概念图解 → AI 提示词**：把「你可能会说」的自然语言映射到真实交互演示、易混概念辨析、判断练习和可直接复制给 Cursor / Claude Code / Codex 的结构化 Prompt。
 - **分类练习与防止 AI 味儿**：提供场景辨析题库（`/practice`）和常见 AI 写作/界面/交互模式诊断（`/anti-ai-flavor`）。
 - **面向 Agent 的标准接口**：提供版本化只读 JSON API（`/api/agent/v1/*`）、`/llms.txt`、`/llms-full.txt`、`/.well-known/vibehub.json` 及可独立导出的配套 Agent Skill（`skills/vibehub/`）。

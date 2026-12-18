@@ -2,7 +2,7 @@
      width="1200" height="456" viewBox="0 0 1200 456"
      role="img" aria-labelledby="hero-zh-title hero-zh-desc">
   <title id="hero-zh-title">VibeHub — Vibe Coding 双语视觉术语网站</title>
-  <desc id="hero-zh-desc">VibeHub 用真实界面卡片、新手口语问题与交互图示，帮助 Vibe Coding 初学者快速理解 413 个前后端与 AI 核心术语。</desc>
+  <desc id="hero-zh-desc">VibeHub 用真实界面卡片、新手口语问题与交互图示，帮助 Vibe Coding 初学者快速理解 500 个前后端、AI 与视觉设计核心术语。</desc>
 
   <defs>
     <!-- Whisper-soft card elevation matching VibeHub web UI -->
@@ -54,7 +54,7 @@
     <g transform="translate(0 214)">
       <rect x="0" y="0" width="114" height="36" rx="9" fill="#ffffff" stroke="#e5e8ef" stroke-width="1"/>
       <text x="57" y="23.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
-            font-size="15.5" font-weight="600" fill="#18181b">413 术语</text>
+            font-size="15.5" font-weight="600" fill="#18181b">500 术语</text>
 
       <rect x="126" y="0" width="114" height="36" rx="9" fill="#ffffff" stroke="#e5e8ef" stroke-width="1"/>
       <text x="183" y="23.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"

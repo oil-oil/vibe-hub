@@ -2,7 +2,7 @@
      width="1200" height="390" viewBox="0 0 1200 390"
      role="img" aria-labelledby="sc-en-title sc-en-desc">
   <title id="sc-en-title">What You Learn on VibeHub</title>
-  <desc id="sc-en-desc">Three airy visual cards illustrating VibeHub's 413 interactive term diagrams across 8 domains, Avoid AI Slop practice checks, and the Agent API with companion Skill.</desc>
+  <desc id="sc-en-desc">Three airy visual cards illustrating VibeHub's 500 interactive term diagrams across 8 domains, Avoid AI Slop practice checks, and the Agent API with companion Skill.</desc>
 
   <defs>
     <filter id="sc-shadow-en" x="-8%" y="-8%" width="116%" height="122%">
@@ -23,7 +23,7 @@
     <text x="24" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
           font-size="14" font-weight="600" fill="#3559d8">01  VISUAL TERMS</text>
     <text x="24" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-          font-size="21" font-weight="700" fill="#18181b">413 Illustrated Concepts</text>
+          font-size="21" font-weight="700" fill="#18181b">500 Illustrated Concepts</text>
 
     <!-- Mini 1: Hover state -->
     <g transform="translate(22 88)">

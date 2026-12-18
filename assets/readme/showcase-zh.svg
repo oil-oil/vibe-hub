@@ -2,7 +2,7 @@
      width="1200" height="390" viewBox="0 0 1200 390"
      role="img" aria-labelledby="sc-zh-title sc-zh-desc">
   <title id="sc-zh-title">VibeHub 的三大核心模块</title>
-  <desc id="sc-zh-desc">三张清爽官网风格模块图展示 VibeHub 的 413 个可视化术语、判断练习与防 AI 味儿对照、Agent 接口与配套 Skill。</desc>
+  <desc id="sc-zh-desc">三张清爽官网风格模块图展示 VibeHub 的 500 个可视化术语、判断练习与防 AI 味儿对照、Agent 接口与配套 Skill。</desc>
 
   <defs>
     <filter id="sc-shadow-zh" x="-8%" y="-8%" width="116%" height="122%">
@@ -17,13 +17,13 @@
   <!-- Airy Outer Canvas -->
   <rect x="0.5" y="0.5" width="1199" height="389" rx="20" fill="#f9fafc" stroke="#ebedf0" stroke-width="1"/>
 
-  <!-- COLUMN 1: 413 Visual Terms -->
+  <!-- COLUMN 1: 500 Visual Terms -->
   <g id="card-terms" transform="translate(30 28)">
     <rect x="0" y="0" width="366" height="334" rx="14" fill="#ffffff" stroke="#e5e8ef" stroke-width="1" filter="url(#sc-shadow-zh)"/>
     <text x="24" y="38" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
           font-size="14.5" font-weight="600" fill="#3559d8">01  可视化术语库</text>
     <text x="24" y="68" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
-          font-size="21" font-weight="700" fill="#18181b">413 个前后端与 AI 概念</text>
+          font-size="21" font-weight="700" fill="#18181b">500 个研发与视觉概念</text>
 
     <!-- Mini 1: Hover -->
     <g transform="translate(22 88)">
