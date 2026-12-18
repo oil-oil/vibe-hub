@@ -66,7 +66,7 @@ property of their respective trademark owners.
 Generated Pronunciation Audio (`public/audio/pronunciations/*.mp3`)
 ================================================================================
 
-The 413 English term pronunciation clips in `public/audio/pronunciations/*.mp3`
+The 500 English term pronunciation clips in `public/audio/pronunciations/*.mp3`
 were generated locally on macOS using Apple's built-in `say` text-to-speech
 engine (Samantha voice) and transcoded to MP3 with `ffmpeg` via
 `scripts/generate-pronunciations.ts`.
